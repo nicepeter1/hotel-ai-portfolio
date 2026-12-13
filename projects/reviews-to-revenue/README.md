@@ -33,6 +33,7 @@ LLM prompting with structured JSON output · JavaScript single-page app · bilin
 - [ ] Rate suggestions linked to review trends
 - [ ] Public review/tourism data from Korea Tourism Data Lab where licensing allows
 
-## What I learned so far
-- Letting the model rank priorities gave unstable results between runs; moving the ranking to a fixed formula made the output explainable.
-- Asking for an evidence quote per tag makes wrong tags easy to spot.
+## Design choices
+- The model tags reviews; a fixed formula ranks priorities, so the same input always gives the same order and every rank can be explained.
+- Each tag carries a short evidence quote from the review, so a wrong tag is easy to spot and correct.
+- Reply drafts are suggestions only: the owner reviews them before posting.
