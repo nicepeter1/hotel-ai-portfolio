@@ -1,7 +1,7 @@
 # Reviews to Revenue | 리뷰를 매출로
 
 **Live demo:** https://claude.ai/artifact/P1r5pF3ws9DBCiVVPqL48C
-Status: Phase 1 MVP · being refined. All properties and reviews are fictional.
+Status: Phase 2 · evaluation set + human-approval agent added (Dec 2026). All properties and reviews are fictional.
 
 ## Problem
 Small hotels and guesthouses read their reviews but rarely turn them into decisions:
@@ -24,11 +24,65 @@ Ranking is deterministic, not left to the model, so it stays explainable between
 LLM prompting with structured JSON output · JavaScript single-page app · bilingual UI (Korean / English)
 
 ## Data
-[`data/sample_reviews.csv`](data/sample_reviews.csv) — 20 fictional reviews for a fictional seaside guesthouse.
+[`data/sample_reviews.csv`](data/sample_reviews.csv) — 20 fictional reviews for a fictional seaside guesthouse.  
+[`data/eval_set.csv`](data/eval_set.csv) — 50 fictional labelled reviews for evaluation.
+
+## Phase 2: measured, and a person approves every reply | 측정하고, 사람이 승인한다
+
+### 1. Evaluation set | 평가 세트
+[`data/eval_set.csv`](data/eval_set.csv): 50 fictional reviews (Korean + English) with gold labels
+(aspect + polarity), split into **dev (30)** for building the tagger and **test (20)** held out until the rules were frozen.
+Includes hard cases on purpose: negation ("시끄럽지 않고"), mixed reviews, English reviews,
+and room-assignment complaints that only look like a "view" problem.
+
+### 2. Results: rule-based baseline | 규칙 기반 기준선 결과
+| Metric | Dev (30) | Test (20, held out) |
+|---|---|---|
+| Aspect F1 | 97% | 92% |
+| Polarity accuracy | 100% | 97% |
+| Review fully correct | 93% | **75%** |
+
+Full reports with every miss: [`reports/eval_rules_dev.md`](reports/eval_rules_dev.md) · [`reports/eval_rules_test.md`](reports/eval_rules_test.md)
+
+**What the numbers say | 해석**
+- Dev 93% → test 75%: the rules fit the data they were written on and generalise less well. That gap is the reason to measure on a held-out split.
+- Error analysis on dev led to two fixes: generic words like "room/방" now count as the room aspect only when nothing more specific is in the clause, and a place named inside a noise complaint ("바비큐장에서 떠드는 소리") is treated as the noise source, not a facilities complaint. Dev went from 80% to 93% fully correct.
+- Remaining misses need meaning, not keywords: "교체 요청했는데 그대로였어요" is a service failure; "저렴한데 시설이 낡았어요" is good value with old facilities. This is where the LLM tagger should earn its place.
+- A spot check on the 20 unlabelled sample reviews showed the same pattern ("방은 깔끔했어요" missed as cleanliness; "벽이 얇아서… 다 들립니다" not tagged at all).
+- Caveat: the same author wrote the reviews, labels and rules, so even the test score is likely optimistic. Labels are AI-assisted drafts, reviewed by hand.
+
+**Next | 다음:** run the same harness on the LLM tagger (`--tagger llm`, needs an API key) and compare with the baseline on the test split.
+
+### 3. Agent with human approval | 사람 승인 단계가 있는 에이전트
+```
+reviews.csv → tag (rules or LLM) → rank by revenue impact → draft replies → review_queue.json
+                                                                   ↓
+                                    manager: approve / edit / reject (approve.py)
+                                                                   ↓
+                                          approved_replies.md → posted by a person
+```
+Guardrails | 안전장치 — these never get an auto draft; a manager writes the reply:
+- refund or compensation requests · property damage · personal data · hygiene or safety (bugs, mould)
+- reviews where the tagger found no aspect at all (so a generic reply is never sent to an unhappy guest)
+
+The agent never posts anything. 에이전트는 어떤 것도 자동 게시하지 않습니다.
+
+### Run it | 실행 방법
+```bash
+cd projects/reviews-to-revenue
+python src/evaluate.py --split test          # score the baseline
+python src/agent.py                          # build the approval queue from data/sample_reviews.csv
+python src/approve.py list                   # review drafts
+python src/approve.py approve 3              # or: edit 3 "my wording" / reject 3 "reason"
+python src/approve.py export                 # approved replies → outbox/approved_replies.md
+```
+Python 3.10+, standard library only (the optional LLM tagger needs `pip install anthropic`).
+Example output: [`outbox/review_queue.json`](outbox/review_queue.json)
 
 ## Roadmap
-- [ ] Evaluation set: hand-labelled aspects for the sample reviews, to measure tagging accuracy
-- [ ] Agent version: collect → classify → draft → **human approval** → publish, with guardrails
+- [x] Evaluation set: 50 labelled reviews, dev/test split, baseline measured
+- [x] Agent version: classify → rank → draft → **human approval** → export, with guardrails
+- [ ] LLM tagger measured on the same test split
 - [ ] Multi-property comparison
 - [ ] Rate suggestions linked to review trends
 - [ ] Public review/tourism data from Korea Tourism Data Lab where licensing allows

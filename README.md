@@ -19,7 +19,7 @@ No employer, client or guest data is ever stored in this repository.
 | Project | What it does | Status |
 |---|---|---|
 | [Reviews to Revenue](projects/reviews-to-revenue/) | Turns guest reviews into listing copy and a fix list ranked by revenue impact | MVP · live demo · being refined |
-| Review agent with evals | Upgrades Reviews to Revenue into an agent with tool use, human approval and an evaluation set | Planned |
+| [Review agent with evals](projects/reviews-to-revenue/#phase-2-measured-and-a-person-approves-every-reply--측정하고-사람이-승인한다) | Adds a 50-review evaluation set (held-out test: 75% fully correct for the rule baseline) and a human-approval reply queue with guardrails | In progress · LLM comparison next |
 | Hotel operations RAG assistant | Answers staff questions from hotel SOPs and FAQs with cited sources | Planned |
 | Korea tourism data analysis | SQL/Python analysis of public accommodation and tourism data, with experiment design | Planned |
 

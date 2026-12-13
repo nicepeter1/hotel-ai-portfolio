@@ -1,0 +1,51 @@
+id,split,rating,channel,text,gold
+1,dev,5,Yanolja,"바다 뷰가 정말 최고였어요. 침구도 뽀송뽀송했습니다.",view:+;room:+
+2,dev,4,Yeogieottae,"위치 좋고 깨끗해요. 다만 주차 공간이 좁아서 한참 돌았어요.",location:+;cleanliness:+;facilities:-
+3,dev,2,Naver,"옆방 소리가 다 들려서 잠을 거의 못 잤어요. 뷰는 좋았지만 다시 갈지는 모르겠네요.",noise:-;view:+
+4,dev,5,Yanolja,"사장님이 너무 친절하시고 근처 맛집도 추천해 주셨어요. 조식 토스트도 맛있었어요.",service:+;breakfast:+
+5,dev,3,Agoda,"가격 대비 방이 좁아요. 그래도 청소 상태는 괜찮았습니다.",value:-;room:-;cleanliness:+
+6,dev,1,Naver,"욕실 배수구에 머리카락이 있었고 수건에서 냄새가 났어요.",cleanliness:-
+7,dev,4,Yeogieottae,"체크인이 빨라서 좋았어요. 해변까지 걸어서 3분이에요.",checkin:+;location:+
+8,dev,2,Yanolja,"체크인 시간에 갔는데 방 준비가 안 돼서 40분 기다렸어요. 직원분 응대도 퉁명스러웠어요.",checkin:-;service:-
+9,dev,5,Agoda,"Great ocean view and very clean room. Staff were helpful.",view:+;cleanliness:+;service:+
+10,dev,3,Naver,"조식 메뉴가 매일 똑같아서 아쉬웠어요.",breakfast:-
+11,dev,4,Yeogieottae,"시끄럽지 않고 조용해서 푹 잤어요.",noise:+
+12,dev,2,Agoda,"에어컨이 고장 나서 밤새 더웠어요. 프런트에 말했는데 다음 날까지 안 고쳐줬어요.",room:-;service:-
+13,dev,5,Yanolja,"가족 여행으로 왔는데 넓은 방과 바비큐장이 좋았어요.",room:+;facilities:+
+14,dev,3,Naver,"위치는 좋은데 이 가격이면 다른 데 가겠어요.",location:+;value:-
+15,dev,1,Yeogieottae,"예약한 오션뷰 방이 아니라 주차장 뷰 방을 줬어요. 환불 요청합니다.",view:-;checkin:-
+16,dev,4,Agoda,"Good value for money. Breakfast was simple but fine.",value:+;breakfast:+
+17,dev,5,Yanolja,"침대가 정말 편하고 샤워 수압도 좋아요.",room:+
+18,dev,2,Naver,"벽지에 곰팡이가 있었어요. 아이랑 같이 가서 더 신경 쓰였어요.",cleanliness:-
+19,dev,4,Yeogieottae,"직원분들이 친절해요. 주차는 무료라 편했어요.",service:+;facilities:+
+20,dev,3,Yanolja,"새벽까지 바비큐장에서 떠드는 소리가 들렸어요.",noise:-
+21,dev,5,Agoda,"Quiet, clean, and the beach is right in front.",noise:+;cleanliness:+;location:+
+22,dev,2,Naver,"온수가 잘 안 나와서 찬물로 씻었어요.",room:-
+23,dev,4,Yanolja,"조식이 생각보다 푸짐하고 맛있었어요.",breakfast:+
+24,dev,3,Yeogieottae,"방은 깨끗했지만 방음이 너무 안 돼요.",cleanliness:+;noise:-
+25,dev,1,Agoda,"The staff was rude and the room smelled of smoke.",service:-;cleanliness:-
+26,dev,5,Naver,"노을 질 때 루프탑 풍경이 예술이에요.",view:+;facilities:+
+27,dev,4,Yanolja,"체크아웃이 11시라 여유로웠어요. 가성비 좋아요.",checkin:+;value:+
+28,dev,2,Yeogieottae,"엘리베이터가 없어서 4층까지 캐리어 들고 올라갔어요.",facilities:-
+29,dev,3,Naver,"역에서 멀어서 택시를 타야 해요. 숙소 자체는 무난했어요.",location:-
+30,dev,5,Yanolja,"직원분이 생일이라고 케이크를 준비해 주셨어요. 감동이었어요.",service:+
+31,test,2,Agoda,"Overpriced for such a small room.",value:-;room:-
+32,test,4,Naver,"주변이 조용하고 산책하기 좋아요.",noise:+;location:+
+33,test,1,Yeogieottae,"침대 시트에 얼룩이 있었어요. 교체 요청했는데 그대로였어요.",cleanliness:-;service:-
+34,test,3,Yanolja,"조식은 별로였지만 직원분들은 친절했어요.",breakfast:-;service:+
+35,test,5,Agoda,"Easy self check-in and spotless bathroom.",checkin:+;cleanliness:+
+36,test,2,Naver,"주차장이 너무 좁고 차가 긁혔어요.",facilities:-
+37,test,4,Yeogieottae,"방에서 바다가 보여서 아침마다 행복했어요. 객실이 조금 오래된 느낌은 있어요.",view:+;room:-
+38,test,3,Yanolja,"가격은 저렴한데 그만큼 시설이 낡았어요.",value:+;facilities:-
+39,test,5,Naver,"편의점이 바로 앞이라 편했어요.",location:+
+40,test,2,Yeogieottae,"체크인할 때 예약 내역이 없다고 해서 30분 넘게 확인했어요.",checkin:-
+41,test,4,Agoda,"Comfortable beds, friendly host, a bit noisy from the road.",room:+;service:+;noise:-
+42,test,1,Yanolja,"벌레가 나왔어요. 다시는 안 갑니다.",cleanliness:-
+43,test,5,Naver,"와이파이 빠르고 업무 보기 좋았어요.",facilities:+
+44,test,3,Yeogieottae,"뷰는 사진과 달라요. 옆 건물에 가려져요.",view:-
+45,test,4,Yanolja,"깨끗하고 직원분이 친절해요. 재방문 의사 있어요.",cleanliness:+;service:+
+46,test,2,Agoda,"Breakfast was cold and the coffee machine was broken.",breakfast:-
+47,test,5,Naver,"가격 대비 최고예요. 오션뷰에 이 가격이면 감사하죠.",value:+;view:+
+48,test,3,Yanolja,"윗집 발소리가 좀 들렸어요. 그 외에는 괜찮아요.",noise:-
+49,test,4,Yeogieottae,"체크인 안내 문자가 친절하게 와서 찾아가기 쉬웠어요.",checkin:+
+50,test,1,Naver,"직원이 제 개인정보를 큰 소리로 말해서 불쾌했어요. 사과도 없었어요.",service:-

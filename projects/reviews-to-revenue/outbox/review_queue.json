@@ -1,0 +1,214 @@
+{
+  "created": "2026-12-13",
+  "tagger": "rules",
+  "average_rating": 3.7,
+  "priorities": [
+    {
+      "aspect": "noise",
+      "complaints": 2,
+      "share": 0.1,
+      "rating_gap": 1.7,
+      "impact": 0.17,
+      "action": "소음 민원 객실 배정 기준 마련, 야간 바비큐장 이용 시간 안내"
+    },
+    {
+      "aspect": "cleanliness",
+      "complaints": 2,
+      "share": 0.1,
+      "rating_gap": 1.2,
+      "impact": 0.12,
+      "action": "객실 점검 체크리스트에 욕실·침구 항목 추가, 하우스키핑 샘플 검수 주 2회"
+    },
+    {
+      "aspect": "room",
+      "complaints": 2,
+      "share": 0.1,
+      "rating_gap": 1.2,
+      "impact": 0.12,
+      "action": "고장·노후 설비 목록화 후 수리 우선순위 지정"
+    },
+    {
+      "aspect": "location",
+      "complaints": 1,
+      "share": 0.05,
+      "rating_gap": 0.7,
+      "impact": 0.035,
+      "action": "OTA 소개 문구에 교통·도보 안내 보강(역·정류장에서 오는 방법)"
+    },
+    {
+      "aspect": "value",
+      "complaints": 1,
+      "share": 0.05,
+      "rating_gap": 0.7,
+      "impact": 0.035,
+      "action": "가격 대비 포함 혜택을 OTA 소개 문구에 명확히 표기, 요금 재검토"
+    },
+    {
+      "aspect": "checkin",
+      "complaints": 1,
+      "share": 0.05,
+      "rating_gap": 0.7,
+      "impact": 0.035,
+      "action": "체크인 전 객실 준비 완료 기준과 예약 확인 절차 점검"
+    },
+    {
+      "aspect": "facilities",
+      "complaints": 3,
+      "share": 0.15,
+      "rating_gap": 0.03,
+      "impact": 0.005,
+      "action": "주차·엘리베이터 등 시설 제약을 예약 전 안내 문구에 명시"
+    }
+  ],
+  "items": [
+    {
+      "id": 2,
+      "date": "2026-10-25",
+      "channel": "Yeogieottae",
+      "rating": 4,
+      "review": "위치 좋고 깨끗해요. 다만 주차 공간이 좁아서 한참 돌았어요.",
+      "tags": {
+        "location": "+",
+        "cleanliness": "+",
+        "facilities": "-"
+      },
+      "flags": [],
+      "draft": "소중한 후기 남겨 주셔서 감사합니다. 위치, 청결 부분을 좋게 봐 주셔서 기쁩니다. 부대시설 부분에서 불편을 드려 죄송합니다. 말씀해 주신 내용은 담당 부서와 공유해 개선하겠습니다. 다음 방문 때는 더 편안하게 머무르실 수 있도록 준비하겠습니다.",
+      "status": "pending",
+      "note": ""
+    },
+    {
+      "id": 3,
+      "date": "2026-10-22",
+      "channel": "Naver",
+      "rating": 2,
+      "review": "옆방 소리가 다 들려서 잠을 거의 못 잤어요. 뷰는 좋았지만 다시 갈지는 모르겠네요.",
+      "tags": {
+        "noise": "-",
+        "view": "+"
+      },
+      "flags": [],
+      "draft": "소중한 후기 남겨 주셔서 감사합니다. 전망 부분을 좋게 봐 주셔서 기쁩니다. 소음 부분에서 불편을 드려 죄송합니다. 말씀해 주신 내용은 담당 부서와 공유해 개선하겠습니다. 다음 방문 때는 더 편안하게 머무르실 수 있도록 준비하겠습니다.",
+      "status": "pending",
+      "note": ""
+    },
+    {
+      "id": 5,
+      "date": "2026-10-18",
+      "channel": "Yeogieottae",
+      "rating": 3,
+      "review": "가격 대비 무난합니다. 화장실 배수구에 머리카락이 있어서 아쉬웠어요.",
+      "tags": {
+        "value": "-",
+        "cleanliness": "-"
+      },
+      "flags": [],
+      "draft": "소중한 후기 남겨 주셔서 감사합니다. 가격 대비 만족, 청결 부분에서 불편을 드려 죄송합니다. 말씀해 주신 내용은 담당 부서와 공유해 개선하겠습니다. 다음 방문 때는 더 편안하게 머무르실 수 있도록 준비하겠습니다.",
+      "status": "pending",
+      "note": ""
+    },
+    {
+      "id": 7,
+      "date": "2026-10-12",
+      "channel": "Naver",
+      "rating": 2,
+      "review": "밤늦게까지 앞 도로 차 소리가 심해요. 방음이 너무 안 됩니다.",
+      "tags": {
+        "noise": "-"
+      },
+      "flags": [],
+      "draft": "소중한 후기 남겨 주셔서 감사합니다. 소음 부분에서 불편을 드려 죄송합니다. 말씀해 주신 내용은 담당 부서와 공유해 개선하겠습니다. 다음 방문 때는 더 편안하게 머무르실 수 있도록 준비하겠습니다.",
+      "status": "pending",
+      "note": ""
+    },
+    {
+      "id": 10,
+      "date": "2026-10-05",
+      "channel": "Yanolja",
+      "rating": 3,
+      "review": "체크인할 때 20분 넘게 기다렸어요. 방은 깔끔했어요.",
+      "tags": {
+        "checkin": "-",
+        "room": "-"
+      },
+      "flags": [],
+      "draft": "소중한 후기 남겨 주셔서 감사합니다. 체크인, 객실 부분에서 불편을 드려 죄송합니다. 말씀해 주신 내용은 담당 부서와 공유해 개선하겠습니다. 다음 방문 때는 더 편안하게 머무르실 수 있도록 준비하겠습니다.",
+      "status": "pending",
+      "note": ""
+    },
+    {
+      "id": 11,
+      "date": "2026-10-02",
+      "channel": "Naver",
+      "rating": 1,
+      "review": "벽이 얇아서 옆방 대화가 다 들립니다. 주말에는 비추해요.",
+      "tags": {},
+      "flags": [
+        "태그 미검출(분석기가 주제를 찾지 못함)"
+      ],
+      "draft": null,
+      "status": "escalated",
+      "note": "매니저가 직접 작성해야 함: 태그 미검출(분석기가 주제를 찾지 못함)"
+    },
+    {
+      "id": 12,
+      "date": "2026-09-29",
+      "channel": "Yeogieottae",
+      "rating": 4,
+      "review": "침대가 편하고 침구가 깨끗했어요. 주차가 불편한 건 아쉬워요.",
+      "tags": {
+        "room": "+",
+        "cleanliness": "+",
+        "facilities": "-"
+      },
+      "flags": [],
+      "draft": "소중한 후기 남겨 주셔서 감사합니다. 객실, 청결 부분을 좋게 봐 주셔서 기쁩니다. 부대시설 부분에서 불편을 드려 죄송합니다. 말씀해 주신 내용은 담당 부서와 공유해 개선하겠습니다. 다음 방문 때는 더 편안하게 머무르실 수 있도록 준비하겠습니다.",
+      "status": "pending",
+      "note": ""
+    },
+    {
+      "id": 14,
+      "date": "2026-09-22",
+      "channel": "Agoda",
+      "rating": 3,
+      "review": "Nice location but thin walls, could hear neighbors all night.",
+      "tags": {
+        "location": "-"
+      },
+      "flags": [],
+      "draft": "소중한 후기 남겨 주셔서 감사합니다. 위치 부분에서 불편을 드려 죄송합니다. 말씀해 주신 내용은 담당 부서와 공유해 개선하겠습니다. 다음 방문 때는 더 편안하게 머무르실 수 있도록 준비하겠습니다.",
+      "status": "pending",
+      "note": ""
+    },
+    {
+      "id": 16,
+      "date": "2026-09-15",
+      "channel": "Yanolja",
+      "rating": 2,
+      "review": "에어컨에서 냄새가 나고 청소 상태가 기대 이하였어요.",
+      "tags": {
+        "cleanliness": "-",
+        "room": "-"
+      },
+      "flags": [],
+      "draft": "소중한 후기 남겨 주셔서 감사합니다. 청결, 객실 부분에서 불편을 드려 죄송합니다. 말씀해 주신 내용은 담당 부서와 공유해 개선하겠습니다. 다음 방문 때는 더 편안하게 머무르실 수 있도록 준비하겠습니다.",
+      "status": "pending",
+      "note": ""
+    },
+    {
+      "id": 19,
+      "date": "2026-09-05",
+      "channel": "Yanolja",
+      "rating": 3,
+      "review": "뷰는 좋은데 엘리베이터가 없어서 짐 들고 4층까지 올라가기 힘들었어요.",
+      "tags": {
+        "view": "+",
+        "facilities": "-"
+      },
+      "flags": [],
+      "draft": "소중한 후기 남겨 주셔서 감사합니다. 전망 부분을 좋게 봐 주셔서 기쁩니다. 부대시설 부분에서 불편을 드려 죄송합니다. 말씀해 주신 내용은 담당 부서와 공유해 개선하겠습니다. 다음 방문 때는 더 편안하게 머무르실 수 있도록 준비하겠습니다.",
+      "status": "pending",
+      "note": ""
+    }
+  ]
+}
