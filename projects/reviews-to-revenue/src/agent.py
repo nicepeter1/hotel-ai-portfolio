@@ -35,6 +35,17 @@ ACTION = {"cleanliness": "객실 점검 체크리스트에 욕실·침구 항목
           "view": "객실 타입별 실제 전망 사진으로 OTA 사진 교체",
           "checkin": "체크인 전 객실 준비 완료 기준과 예약 확인 절차 점검"}
 
+ACTION_EN = {"cleanliness": "Add bathroom and bedding checks to the room inspection list; spot-check housekeeping twice a week",
+             "location": "Add clear directions from the nearest station and bus stop to the OTA listing",
+             "room": "List broken or worn in-room items and set a repair order",
+             "breakfast": "Rotate the breakfast menu by weekday; set a refill rule 30 minutes before closing",
+             "noise": "Set a room-assignment rule for noise-sensitive guests; post quiet hours for the BBQ area",
+             "service": "Review the response script and set a target time to resolve complaints",
+             "value": "Show what is included in the rate on the OTA listing; review pricing",
+             "facilities": "State parking and elevator limits before booking",
+             "view": "Replace OTA photos with the real view for each room type",
+             "checkin": "Check the room-ready standard before check-in and the booking confirmation steps"}
+
 # Guardrails: these reviews need a manager to write the reply personally.
 ESCALATE = {"보상·환불 요청": ["환불", "보상", "refund", "compensat"],
             "물적 피해": ["긁혔", "파손", "damage"],
@@ -79,6 +90,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--input", default=os.path.join(HERE, "data", "sample_reviews.csv"))
     ap.add_argument("--tagger", choices=["rules", "llm"], default="rules")
+    ap.add_argument("--lang", choices=["ko", "en"], default="ko", help="language of the console summary")
     a = ap.parse_args()
     if a.tagger == "rules":
         from tagger_rules import tag
@@ -116,8 +128,9 @@ def main():
     print(f"Reviews: {len(rows)} · average rating {overall:.2f}")
     print("\nFix first (by revenue impact):")
     for p in priorities[:5]:
-        print(f"  {LABEL_KO[p['aspect']]:<8} complaints {p['complaints']}  "
-              f"impact {p['impact']:.3f}  → {p['action']}")
+        name = p["aspect"] if a.lang == "en" else LABEL_KO[p["aspect"]]
+        act = ACTION_EN[p["aspect"]] if a.lang == "en" else p["action"]
+        print(f"  {name:<12} complaints {p['complaints']}  impact {p['impact']:.3f}  → {act}")
     pend = sum(q["status"] == "pending" for q in queue)
     esc = sum(q["status"] == "escalated" for q in queue)
     print(f"\nQueue: {pend} reply drafts waiting for approval, {esc} escalated to a manager.")
