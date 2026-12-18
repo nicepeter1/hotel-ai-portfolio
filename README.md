@@ -11,17 +11,16 @@ AI tools for a hotel's commercial team (Sales, Marketing, Revenue and F&B), by *
 
 ## Data principle | 데이터 원칙
 
-Every project here uses **public data** (e.g. Korea Tourism Data Lab, public data portals) or **fictional sample data** only.
+Every project here uses **public data** (e.g. Korea Tourism Data Lab, public data portals) or **synthetic (fictional) data** only.
 No employer, client or guest data is ever stored in this repository.
 
-모든 프로젝트는 공개 데이터(한국관광 데이터랩, 공공데이터포털 등) 또는 가상 데이터만 사용합니다. 회사·고객 데이터는 절대 포함하지 않습니다.
+모든 프로젝트는 공공 데이터(한국관광 데이터랩, 공공데이터포털 등) 또는 가상 데이터만 사용합니다. 회사·고객 데이터는 절대 포함하지 않습니다.
 
 ## Projects
 
 | Project | What it does | Status |
 |---|---|---|
-| [Reviews to Revenue](projects/reviews-to-revenue/) | Turns guest reviews into listing copy and a fix list ranked by revenue impact | MVP · live demo · being refined |
-| [Review agent with evals](projects/reviews-to-revenue/#phase-2-measured-and-a-person-approves-every-reply--측정하고-사람이-승인한다) | Adds a 50-review evaluation set (held-out test: LLM 95% vs rule baseline 75% fully correct) and a human-approval reply queue with guardrails | Phase 2 done · larger eval set next |
+| [Reviews to Revenue](projects/reviews-to-revenue/) | Tags guest reviews, ranks fixes by revenue impact and queues reply drafts for manager approval. Held-out test: LLM 95% vs keyword baseline 75% fully correct | ✅ Phase 2 · measured |
 | Revenue demand alerts | Flags dates when group, business or leisure demand is likely to rise, using public demand signals, and hands each alert to Sales and Marketing with a suggested action | Planned · next |
 | Sales 3-month target & action tracker | Sets 3-month targets for rooms, catering and F&B, schedules actions and tracks their results | Planned |
 | Marketing pillar tracker | Get found → Get booked → Get loved: actions and results per category | Planned |
@@ -32,7 +31,7 @@ Full roadmap and module design: [VISION.md](VISION.md)
 
 ## How I build
 
-1. **Problem first** — start from a recurring task that wastes time, and define what "good" looks like.
-2. **Prototype in days** — build the first version with AI coding assistants.
-3. **Measure** — track accuracy, time saved and real use, and write down what failed.
-4. **Keep data safe** — public or fictional data only.
+1. **One workflow at a time** — start from one recurring task that loses time or revenue, and define what "good" looks like.
+2. **Prototype in days** — build the first version with AI coding assistants, then change it based on how people actually work.
+3. **Measure** — a labelled test set and published scores for every project, including what failed.
+4. **A person approves, data stays safe** — nothing reaches a guest without approval; public or synthetic data only.
