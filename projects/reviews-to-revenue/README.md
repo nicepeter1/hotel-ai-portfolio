@@ -1,7 +1,7 @@
 # Reviews to Revenue | 리뷰를 매출로
 
 **Live demo:** https://claude.ai/artifact/P1r5pF3ws9DBCiVVPqL48C
-Status: Phase 2 · evaluation set + human-approval agent added (Dec 2026). All properties and reviews are fictional.
+Status: Phase 2 · evaluation set, LLM vs rules comparison and human-approval agent (Dec 2026). All properties and reviews are fictional.
 
 ## Problem
 Small hotels and guesthouses read their reviews but rarely turn them into decisions:
@@ -51,7 +51,27 @@ Full reports with every miss: [`reports/eval_rules_dev.md`](reports/eval_rules_d
 - A spot check on the 20 unlabelled sample reviews showed the same pattern ("방은 깔끔했어요" missed as cleanliness; "벽이 얇아서… 다 들립니다" not tagged at all).
 - Caveat: the same author wrote the reviews, labels and rules, so even the test score is likely optimistic. Labels are AI-assisted drafts, reviewed by hand.
 
-**Next | 다음:** run the same harness on the LLM tagger (`--tagger llm`, needs an API key) and compare with the baseline on the test split.
+### 2b. Results: LLM tagger vs baseline | LLM 분석기 비교 결과
+Same harness, same 20 held-out reviews, model `claude-sonnet-5-5` (run on Dec 18, 2026):
+
+| Metric (test, 20) | Rules | LLM |
+|---|---|---|
+| Aspect F1 | 92% | 98% |
+| Polarity accuracy | 97% | 100% |
+| Review fully correct | 75% (15/20) | **95% (19/20)** |
+
+Side-by-side misses: [`reports/compare_test.md`](reports/compare_test.md) · full reports: [`reports/eval_llm_test.md`](reports/eval_llm_test.md), [`reports/eval_llm_dev.md`](reports/eval_llm_dev.md) (dev: 100%)
+
+**What changed | 무엇이 달라졌나**
+- The LLM fixed the four misses that needed meaning: "교체 요청했는데 그대로였어요" → service failure, "저렴한데 시설이 낡았어요" → good value + old facilities, "Overpriced for such a small room" → room size, and "개인정보를 큰 소리로" → a service/privacy problem, not noise.
+- Its one miss (#49) is arguable: "친절한 안내 문자" tagged as service as well as check-in. That is a labelling-guideline question, which is worth writing down before scaling up.
+
+**Why this is not the end | 한계**
+- 20 reviews is small: 95% vs 75% is 19 vs 15 correct. A bigger, independently labelled set is the next step.
+- The gold labels were drafted with help from an AI model from the same family, so the LLM may share its labelling habits. Labels from a second human reviewer would make the comparison fairer.
+- Cost and speed matter in production: the rules run free and instantly; the LLM costs a small amount per review. A sensible design is rules first, LLM for reviews the rules can't tag or that score low, with a person approving every reply either way.
+
+Run it yourself: `bash run_llm_eval.command` (asks for your own API key; the key is never saved).
 
 ### 3. Agent with human approval | 사람 승인 단계가 있는 에이전트
 ```
@@ -82,7 +102,8 @@ Example output: [`outbox/review_queue.json`](outbox/review_queue.json)
 ## Roadmap
 - [x] Evaluation set: 50 labelled reviews, dev/test split, baseline measured
 - [x] Agent version: classify → rank → draft → **human approval** → export, with guardrails
-- [ ] LLM tagger measured on the same test split
+- [x] LLM tagger measured on the same test split (95% vs 75% fully correct)
+- [ ] Larger eval set with a second human labeller
 - [ ] Multi-property comparison
 - [ ] Rate suggestions linked to review trends
 - [ ] Public review/tourism data from Korea Tourism Data Lab where licensing allows

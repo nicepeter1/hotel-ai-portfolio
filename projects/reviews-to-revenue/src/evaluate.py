@@ -26,13 +26,15 @@ def load(split):
     return [r for r in rows if split == "all" or r["split"] == split]
 
 
-def run(tagger, rows):
+def run(tagger, rows, preds=None):
     tp = fp = fn = pol_ok = pol_n = exact = 0
     per = {a: [0, 0, 0] for a in ASPECTS}  # tp, fp, fn
     errors = []
     for r in rows:
         gold = parse_gold(r["gold"])
         pred = tagger(r["text"], int(r["rating"]))
+        if preds is not None:
+            preds[r["id"]] = pred
         g, p = set(gold), set(pred)
         for a in g & p:
             tp += 1; per[a][0] += 1
@@ -77,12 +79,18 @@ if __name__ == "__main__":
     ap.add_argument("--tagger", choices=["rules", "llm"], default="rules")
     ap.add_argument("--split", choices=["dev", "test", "all"], default="dev")
     ap.add_argument("--report")
+    ap.add_argument("--dump", help="write raw predictions as JSON")
     a = ap.parse_args()
     if a.tagger == "rules":
         from tagger_rules import tag
     else:
         from tagger_llm import tag
-    m = run(tag, load(a.split))
+    preds = {}
+    m = run(tag, load(a.split), preds)
+    if a.dump:
+        import json
+        with open(os.path.join(HERE, a.dump), "w", encoding="utf-8") as f:
+            json.dump(preds, f, ensure_ascii=False, indent=1)
     text = report(a.tagger, a.split, m)
     if a.report:
         with open(os.path.join(HERE, a.report), "w", encoding="utf-8") as f:

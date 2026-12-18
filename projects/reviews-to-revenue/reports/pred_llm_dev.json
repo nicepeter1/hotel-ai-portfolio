@@ -1,0 +1,115 @@
+{
+ "1": {
+  "view": "+",
+  "room": "+"
+ },
+ "2": {
+  "location": "+",
+  "cleanliness": "+",
+  "facilities": "-"
+ },
+ "3": {
+  "noise": "-",
+  "view": "+"
+ },
+ "4": {
+  "service": "+",
+  "breakfast": "+"
+ },
+ "5": {
+  "value": "-",
+  "room": "-",
+  "cleanliness": "+"
+ },
+ "6": {
+  "cleanliness": "-"
+ },
+ "7": {
+  "checkin": "+",
+  "location": "+"
+ },
+ "8": {
+  "checkin": "-",
+  "service": "-"
+ },
+ "9": {
+  "view": "+",
+  "cleanliness": "+",
+  "service": "+"
+ },
+ "10": {
+  "breakfast": "-"
+ },
+ "11": {
+  "noise": "+"
+ },
+ "12": {
+  "room": "-",
+  "service": "-"
+ },
+ "13": {
+  "room": "+",
+  "facilities": "+"
+ },
+ "14": {
+  "location": "+",
+  "value": "-"
+ },
+ "15": {
+  "view": "-",
+  "checkin": "-"
+ },
+ "16": {
+  "value": "+",
+  "breakfast": "+"
+ },
+ "17": {
+  "room": "+"
+ },
+ "18": {
+  "cleanliness": "-"
+ },
+ "19": {
+  "service": "+",
+  "facilities": "+"
+ },
+ "20": {
+  "noise": "-"
+ },
+ "21": {
+  "noise": "+",
+  "cleanliness": "+",
+  "location": "+"
+ },
+ "22": {
+  "room": "-"
+ },
+ "23": {
+  "breakfast": "+"
+ },
+ "24": {
+  "cleanliness": "+",
+  "noise": "-"
+ },
+ "25": {
+  "service": "-",
+  "cleanliness": "-"
+ },
+ "26": {
+  "view": "+",
+  "facilities": "+"
+ },
+ "27": {
+  "checkin": "+",
+  "value": "+"
+ },
+ "28": {
+  "facilities": "-"
+ },
+ "29": {
+  "location": "-"
+ },
+ "30": {
+  "service": "+"
+ }
+}

@@ -23,14 +23,23 @@ Rating: {rating}
 Review: {text}"""
 
 
+_client = None
+
+
 def tag(text, rating):
+    global _client
     import anthropic  # imported here so the rule baseline runs without it
-    client = anthropic.Anthropic()
-    msg = client.messages.create(
-        model=MODEL, max_tokens=200,
+    if _client is None:
+        _client = anthropic.Anthropic(max_retries=4)
+    msg = _client.messages.create(
+        model=MODEL, max_tokens=2000,
         messages=[{"role": "user", "content": PROMPT.format(
             aspects=", ".join(ASPECTS), rating=rating, text=text)}])
-    raw = msg.content[0].text.strip()
+    # Newer models may return a thinking block before the answer: keep text blocks only.
+    raw = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text").strip()
     raw = raw[raw.find("{"): raw.rfind("}") + 1]
-    data = json.loads(raw)
+    try:
+        data = json.loads(raw)
+    except ValueError:
+        return {}
     return {k: v for k, v in data.items() if k in ASPECTS and v in ("+", "-")}
