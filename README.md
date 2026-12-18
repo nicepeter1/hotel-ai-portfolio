@@ -1,8 +1,10 @@
 # Hotel AI Portfolio
 
-AI and data projects for hotels and travel, by **Peter (Yousok) Joun** — a hospitality commercial leader (12+ years in hotels, OTA and travel tech) who builds his own tools with AI.
+AI tools for a hotel's commercial team (Sales, Marketing, Revenue and F&B), by **Peter (Yousok) Joun**: a hotel Director of Sales & Marketing (12+ years in hotels, OTA and travel tech) who keeps building and testing the AI his work needs.
 
-호텔·여행 업계 현장의 문제를 데이터와 AI로 해결하는 프로젝트 모음입니다.
+호텔 커머셜 팀(세일즈·마케팅·레비뉴·식음)을 위한 AI 도구를, 현직 세일즈·마케팅 디렉터가 직접 만들고 테스트하는 저장소입니다.
+
+**Where this is going → [VISION.md](VISION.md)**: one connected set of tools that sets targets, says which action to take and when, tracks results, and starts from one hotel before growing to a regional view.
 
 - Portfolio: https://claude.ai/artifact/7dygksXiT6ssHJKzZBj4c4
 - LinkedIn: https://www.linkedin.com/in/nicepeter/
@@ -20,8 +22,13 @@ No employer, client or guest data is ever stored in this repository.
 |---|---|---|
 | [Reviews to Revenue](projects/reviews-to-revenue/) | Turns guest reviews into listing copy and a fix list ranked by revenue impact | MVP · live demo · being refined |
 | [Review agent with evals](projects/reviews-to-revenue/#phase-2-measured-and-a-person-approves-every-reply--측정하고-사람이-승인한다) | Adds a 50-review evaluation set (held-out test: LLM 95% vs rule baseline 75% fully correct) and a human-approval reply queue with guardrails | Phase 2 done · larger eval set next |
-| Hotel operations RAG assistant | Answers staff questions from hotel SOPs and FAQs with cited sources | Planned |
-| Korea tourism data analysis | SQL/Python analysis of public accommodation and tourism data, with experiment design | Planned |
+| Revenue demand alerts | Flags dates when group, business or leisure demand is likely to rise, using public demand signals, and hands each alert to Sales and Marketing with a suggested action | Planned · next |
+| Sales 3-month target & action tracker | Sets 3-month targets for rooms, catering and F&B, schedules actions and tracks their results | Planned |
+| Marketing pillar tracker | Get found → Get booked → Get loved: actions and results per category | Planned |
+| F&B outlet pace & review insights | Outlet reservations vs target and history, plus review strengths and fixes | Planned |
+| Weekly commercial brief | Joins the four modules into one brief, then a regional multi-hotel view | Planned |
+
+Full roadmap and module design: [VISION.md](VISION.md)
 
 ## How I build
 
