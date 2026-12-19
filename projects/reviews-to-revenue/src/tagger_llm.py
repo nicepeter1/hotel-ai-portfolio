@@ -34,7 +34,7 @@ def tag(text, rating):
     msg = _client.messages.create(
         model=MODEL, max_tokens=2000,
         messages=[{"role": "user", "content": PROMPT.format(
-            aspects=", ".join(ASPECTS), rating=rating, text=text)}])
+            aspects=", ".join(ASPECTS), rating=rating if rating is not None else "not given", text=text)}])
     # Newer models may return a thinking block before the answer: keep text blocks only.
     raw = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text").strip()
     raw = raw[raw.find("{"): raw.rfind("}") + 1]

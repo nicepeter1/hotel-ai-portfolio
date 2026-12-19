@@ -17,6 +17,13 @@ QUEUE = os.path.join(HERE, "outbox", "review_queue.json")
 OUT = os.path.join(HERE, "outbox", "approved_replies.md")
 
 
+
+def stars(it):
+    """'★2/10' on the channel's own scale, or 'no rating' (Naver)."""
+    if it.get("rating") in (None, ""):
+        return "no rating"
+    return f"★{it['rating']}/{it['scale']}" if it.get("scale") else f"★{it['rating']}"
+
 def load():
     with open(QUEUE, encoding="utf-8") as f:
         return json.load(f)
@@ -44,7 +51,7 @@ def main(argv):
     cmd, q = argv[0], load()
     if cmd == "list":
         for it in q["items"]:
-            print(f"[{it['id']:>2}] {it['status']:<9} ★{it['rating']} {it['review'][:40]}")
+            print(f"[{it['id']:>2}] {it['status']:<9} {it.get('channel', ''):<12} {stars(it)} {it['review'][:40]}")
             if it["flags"]:
                 print(f"      ⚠ {it['note']}")
             elif it.get("draft"):
@@ -54,7 +61,7 @@ def main(argv):
         ok = [it for it in q["items"] if it["status"] == "approved"]
         lines = ["# Approved replies (ready to post manually)", ""]
         for it in ok:
-            lines += [f"## #{it['id']} · {it['channel']} · ★{it['rating']}",
+            lines += [f"## #{it['id']} · {it['channel']} · {stars(it)}",
                       f"> {it['review']}", "", it["final_reply"], ""]
         with open(OUT, "w", encoding="utf-8") as f:
             f.write("\n".join(lines))

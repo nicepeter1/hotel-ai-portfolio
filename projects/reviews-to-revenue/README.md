@@ -1,7 +1,7 @@
 # Reviews to Revenue | 리뷰를 매출로
 
 **Live demo:** https://claude.ai/artifact/P1r5pF3ws9DBCiVVPqL48C
-Status: Phase 2 · evaluation set, LLM vs rules comparison and human-approval agent (Dec 2026). All properties and reviews are fictional.
+Status: Phase 3 · reviews grouped and highlighted by sales channel (8 channels) on top of the Phase 2 evaluation and human-approval agent (Dec 2026). All properties and reviews are fictional.
 
 ## Problem
 Small hotels and guesthouses read their reviews but rarely turn them into decisions:
@@ -23,7 +23,35 @@ Ranking is deterministic, not left to the model, so it stays explainable between
 ## Built with
 LLM prompting with structured JSON output · JavaScript single-page app · bilingual UI (Korean / English)
 
+## Phase 3: by sales channel | 판매채널별 분석
+Guests on different channels say different things, so the same reviews are now grouped by where they came from:
+
+| Group | Channels | Rating scale |
+|---|---|---|
+| Domestic OTAs 국내 OTA | Yanolja 야놀자, Yeogi Eottae 여기어때 | 5, 10 |
+| Global OTAs 글로벌 OTA | Agoda 아고다, Trip.com 트립닷컴, Booking.com 부킹닷컴, Expedia 익스피디아 | 10, 5, 10, 10 |
+| Search & maps 검색·지도 | Google 구글, Naver 네이버 | 5, none |
+
+- **One scale.** Each channel rates on its own scale, so every rating is converted to 5 points before averages and the impact score ([`src/channels.py`](src/channels.py)). Naver reviews have no star rating: they count as mentions but stay out of rating averages, and the rule tagger does not guess their polarity from a rating.
+- **Highlights per channel.** For each channel: review count, average rating (native and /5), what guests praise most and complain about most, plus a channel × aspect table of positive − negative mentions → `outbox/channel_report.md`.
+- **Where complaints come from.** Every fix-first item lists the channels its complaints came from, so the action can go to the right listing.
+- **Filter.** `python src/agent.py --channel global_ota` (or `domestic_ota`, `search_maps`, or one channel such as `agoda`).
+- **No scraping.** Reviews come in as a CSV exported from each channel's partner centre or typed in — the agent never collects reviews from OTA sites, in line with their terms. Input: `channel, rating, date, text` (+ optional `scale`).
+
+Sample run on 26 fictional reviews across all 8 channels:
+```
+By channel (top praise / top complaint):
+  야놀자           4 reviews  4.0/5      + 전망             - 소음
+  여기어때          4 reviews  4.0/5      + 청결             - 부대시설
+  ...
+  네이버           4 reviews  no rating  + 서비스            - 소음
+Fix first (by revenue impact):
+  소음   complaints 3  impact 0.178  [야놀자 1, 부킹닷컴 1, 네이버 1]  → ...
+```
+Known limit of the rule baseline on this sample: "thin walls" is not caught as noise and "체크인 대기가 길었어요" has no cue word, so one review is escalated with no tags. The LLM tagger covers these; the evaluation numbers above are unchanged.
+
 ## Data
+[`data/sample_reviews_multichannel.csv`](data/sample_reviews_multichannel.csv) — 26 fictional reviews across 8 channels, ratings on each channel's own scale (default input).  
 [`data/sample_reviews.csv`](data/sample_reviews.csv) — 20 fictional reviews for a fictional seaside guesthouse.  
 [`data/eval_set.csv`](data/eval_set.csv) — 50 fictional labelled reviews for evaluation.
 
@@ -91,7 +119,7 @@ The agent never posts anything. 에이전트는 어떤 것도 자동 게시하�
 ```bash
 cd projects/reviews-to-revenue
 python src/evaluate.py --split test          # score the baseline
-python src/agent.py                          # build the approval queue from data/sample_reviews.csv
+python src/agent.py                          # build the approval queue from the 8-channel sample
 python src/approve.py list                   # review drafts
 python src/approve.py approve 3              # or: edit 3 "my wording" / reject 3 "reason"
 python src/approve.py export                 # approved replies → outbox/approved_replies.md

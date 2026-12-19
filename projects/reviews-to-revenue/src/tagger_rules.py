@@ -56,6 +56,8 @@ def polarity(clause, rating):
         return "+"
     if neg and not pos:
         return "-"
+    if rating is None:   # unrated (e.g. Naver) and no cue word: don't guess
+        return None
     return "+" if rating >= 4 else "-"
 
 
@@ -69,7 +71,7 @@ SOURCE_OF_NOISE = {"facilities"}
 
 
 def tag(text, rating):
-    """Return {aspect: '+' or '-'} for one review."""
+    """Return {aspect: '+' or '-'} for one review. rating may be None (no star rating)."""
     out = {}
     for c in clauses(text):
         low = c.lower()
@@ -80,5 +82,7 @@ def tag(text, rating):
             found = ["room"]
         for asp in found:
             if asp not in out:
-                out[asp] = polarity(c, rating)
+                pol = polarity(c, rating)
+                if pol:
+                    out[asp] = pol
     return out
