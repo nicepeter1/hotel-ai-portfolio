@@ -84,13 +84,18 @@ def leads(today, horizon_days=200):
             out.append({"type": "event_block", "date": d, "who": r["title"].split(" (")[0] + " 조직위·참가단", "what": r["title"],
                         "why": "대형 국제 행사 → 조기 블록 확보", "why_en": "Large international event → secure a block early",
                         "value": 400 * ADR["rooms_group"], "source": r["source"]})
-    for r in _read("g2b_sample.csv"):
+    real = os.path.exists(os.path.join(DATA, "g2b_notices.csv"))
+    for r in _read("g2b_notices.csv" if real else "g2b_sample.csv"):
+        if real:
+            r = {"deadline": r["deadline"] or r["posted"], "org": r["demand_org"] or r["org"], "title": r["title"],
+                 "region": "충청권", "budget_krw": r["budget_krw"] or 0, "link": r["link"]}
         d = date.fromisoformat(r["deadline"])
         if d >= today - timedelta(days=3):
             out.append({"type": "tender_pitch", "date": d, "who": f"{r['org']} · 행사 대행사", "what": r["title"],
-                        "why": f"나라장터 {r['region']} 공고 (예산 {int(r['budget_krw']) // 1_000_000}백만원)",
-                        "why_en": f"Public tender in {r['region']} (budget KRW {int(r['budget_krw']) // 1_000_000}m)",
-                        "value": int(int(r["budget_krw"]) * 0.25), "source": "나라장터 형식 예시 (가상) — API 키 연결 시 실제 공고로 대체"})
+                        "why": f"나라장터 {r['region']} 공고 (예산 {int(float(r['budget_krw'] or 0)) // 1_000_000}백만원)",
+                        "why_en": f"Public tender in {r['region']} (budget KRW {int(float(r['budget_krw'] or 0)) // 1_000_000}m)",
+                        "value": int(float(r["budget_krw"] or 0) * 0.25),
+                        "source": r.get("link") or "나라장터 형식 예시 (가상) — API 키 연결 시 실제 공고로 대체"})
     return out
 
 
