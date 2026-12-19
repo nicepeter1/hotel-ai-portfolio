@@ -8,7 +8,7 @@ Writes:
   outbox/weekly_brief.md     Monday brief for the sales team
   outbox/tracker_*.csv       team tracker tabs (actions, accounts, targets, log)
   reports/backtest.md        does ranking by expected value find the business?
-  web/index.html             manager dashboard
+  web/hotel.html             single-hotel view (synthetic); web/index.html is the regional market view (src/market.py)
 """
 import argparse
 import csv
@@ -162,7 +162,7 @@ def main():
     if os.path.exists(tpl):
         with open(tpl, encoding="utf-8") as f:
             html = f.read().replace("__DATA__", json.dumps(payload, ensure_ascii=False))
-        with open(os.path.join(HERE, "web", "index.html"), "w", encoding="utf-8") as f:
+        with open(os.path.join(HERE, "web", "hotel.html"), "w", encoding="utf-8") as f:
             f.write(html)
 
     print(f"Leads → actions: {len(acts)} ({sum(x['overdue'] for x in acts)} overdue), due this week: {len(soon)}")

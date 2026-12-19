@@ -1,3 +1,24 @@
+# Regional sales opportunity radar · Sejong–Daejeon–Cheongju
+
+**Live view:** `web/index.html` (built by [`src/market.py`](src/market.py)) — public signals grouped by market trend, each with *when to act, whom to contact, what to offer*. **No hotel data is used**: the view is for any hotel sales team in the region.
+
+| Market trend | Signals | When | To whom → what |
+|---|---|---|---|
+| International congresses won by Daejeon | PIERS 2027, ICOLD 2027, Carbon 2027 (DCC) | 150–45 days before | Organising committee / PCO → official room block, banquet |
+| Major international sport | 2027 FISU World University Games | 365–120 days before | Organising committee, teams, sponsors → room blocks |
+| Convention-centre events | DCC public calendar, events of 2+ days | 45–7 days before | Organisers, exhibitors → room blocks |
+| Conferences held in the region | 2027 society calendars | 120–30 days before | Secretariat / PCO → delegate block |
+| Conferences with no venue yet | 2027 society calendars | 180–90 days before | Secretariat → pitch to host |
+| Cheongju airport routes | New routes, winter schedule | 60 days before to 30 after | Travel agents → route packages |
+| Public tenders | 나라장터 (collector: `src/g2b.py`) | Posting → deadline | Buying agency / event agency → bid or supply |
+| Holidays and school breaks | 2027 national calendar | 45–7 days before | Families, local guests → packages |
+
+Lead times are working assumptions and live in `RULES` in `src/market.py`. Status per opportunity: **late** (usual moment passed, event still ahead), **now**, **soon** (starts within 30 days), **later**.
+
+---
+
+The earlier single-hotel version (synthetic hotel, targets, expected value, backtest) is kept below and still builds `web/hotel.html`.
+
 # Sales 3-month Target & Action Tracker | 세일즈 3개월 목표·액션 트래커
 
 **Live dashboard:** https://claude.ai/artifact/53mzpsyokti7dmv924V7EJ
