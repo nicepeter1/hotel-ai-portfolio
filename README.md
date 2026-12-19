@@ -21,7 +21,7 @@ No employer, client or guest data is ever stored in this repository.
 | Project | What it does | Status |
 |---|---|---|
 | [Reviews to Revenue](projects/reviews-to-revenue/) | Tags guest reviews from 8 sales channels (Yanolja, Yeogi Eottae, Agoda, Trip.com, Booking.com, Expedia, Google, Naver), highlights each channel, ranks fixes by revenue impact and queues reply drafts for manager approval. Held-out test: LLM 95% vs keyword baseline 75% fully correct | ✅ Phase 3 · by channel |
-| Revenue demand alerts | Flags dates when group, business or leisure demand is likely to rise, using public demand signals, and hands each alert to Sales and Marketing with a suggested action | Planned · next |
+| [Demand alerts](projects/demand-alerts/) | Joins public event and holiday calendars (COEX, BEXCO, DCC, ICC Jeju) with booking pace for 3 fictional hotels and flags the next 90 nights: review rate up, sales push, find the cause, soft demand. Backtest: signals + pace catch 80% of spike nights at 71% precision; the business hotel shows what public calendars miss | ✅ Phase 1 · measured |
 | Sales 3-month target & action tracker | Sets 3-month targets for rooms, catering and F&B, schedules actions and tracks their results | Planned |
 | Marketing pillar tracker | Get found → Get booked → Get loved: actions and results per category | Planned |
 | F&B outlet pace & review insights | Outlet reservations vs target and history, plus review strengths and fixes | Planned |

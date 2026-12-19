@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수요 알림</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e8ecee);--mute:light-dark(#5b6168,#9aa4aa);--rule:light-dark(#d9dcdf,#26343a);--field:light-dark(#f6f7f8,#121d20);
+--raise:light-dark(#b8430f,#f0864f);--raisebg:light-dark(#fbeee6,#3a2015);--sell:light-dark(#7a4fb0,#b99be0);--sellbg:light-dark(#f2ecfa,#2a2238);--check:light-dark(#0b5d63,#4fb3b9);--checkbg:light-dark(#e6f1f1,#12302f);--soft:light-dark(#6b7280,#9aa4aa);--softbg:light-dark(#eef0f2,#1c2528)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px)}
+h1,h2{font-family:"Noto Serif KR",Georgia,serif;margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,44px)} h2{font-size:21px;margin-bottom:4px}
+.lede{color:var(--mute);max-width:72ch;margin:10px 0 0}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:none;color:var(--ink);font:500 14px Inter,"Noto Sans KR",sans-serif;padding:0 16px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 6px}
+.tabs button{border:1px solid var(--rule);background:none;color:var(--ink);border-radius:10px;padding:10px 14px;font:500 14px Inter,"Noto Sans KR",sans-serif;cursor:pointer;text-align:left}
+.tabs button small{display:block;color:var(--mute);font-weight:400}
+.tabs button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+section{border-top:1px solid var(--rule);padding:22px 0 6px;margin-top:22px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.figs div{padding:14px 12px 16px 0}.figs b{display:block;font:600 clamp(22px,3vw,32px)/1.1 Inter,sans-serif}.figs span{font-size:13px;color:var(--mute)}
+@media(max-width:620px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:8px 0 12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow{font-size:12px;color:var(--mute);text-align:center}
+.day{border-radius:6px;min-height:52px;padding:4px 5px;font-size:11px;border:1px solid transparent;cursor:pointer;background:var(--field);position:relative;text-align:left;color:var(--ink);font-family:inherit}
+.day .d{font-weight:600}.day .m{color:var(--mute);font-weight:400}
+.day .tag{position:absolute;left:5px;bottom:4px;font-size:10px;font-weight:600}
+.day.raise{background:var(--raisebg)}.day.raise .tag{color:var(--raise)}
+.day.sell{background:var(--sellbg)}.day.sell .tag{color:var(--sell)}
+.day.check{background:var(--checkbg)}.day.check .tag{color:var(--check)}
+.day.soft{background:var(--softbg)}.day.soft .tag{color:var(--soft)}
+.day.sel{border-color:var(--ink)}
+.bar{position:absolute;right:5px;top:6px;width:5px;bottom:6px;border-radius:3px;background:var(--rule);overflow:hidden}
+.bar i{position:absolute;left:0;right:0;bottom:0;background:var(--ink);opacity:.55}
+.detail{background:var(--field);border-radius:10px;padding:14px 16px;margin-top:12px;font-size:14px}
+.detail h3{margin:0 0 6px;font-size:16px}
+.detail ul{margin:6px 0 0;padding-left:18px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{border-left:4px solid var(--rule);padding:10px 14px;border-radius:0 8px 8px 0;background:var(--field)}
+.item.raise{border-color:var(--raise)}.item.sell{border-color:var(--sell)}.item.check{border-color:var(--check)}.item.soft{border-color:var(--soft)}
+.item b{display:block}.item .why{color:var(--mute);font-size:13px}.item .act{font-size:14px;margin-top:4px}
+svg text{fill:var(--mute);font:11px Inter,sans-serif}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:6px 8px;border-radius:6px;display:none;z-index:5;max-width:260px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--mute);font-weight:600;font-size:13px;border-bottom:1px solid var(--rule);padding:8px 8px 8px 0}td{border-bottom:1px solid var(--rule);padding:9px 8px 9px 0}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+footer{color:var(--mute);font-size:13px;margin-top:30px}
+.note{font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><h1 id="t-title"></h1><p class="lede" id="t-lede"></p></div>
+    <div class="seg"><button id="ko" aria-pressed="true">한국어</button><button id="en" aria-pressed="false">English</button></div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div id="main"></div>
+  <footer id="foot"></footer>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+const DATA = __DATA__;
+const BT = __BACKTEST__;
+const SOURCES = __SOURCES__;
+let lang='ko', cur='seoul', sel=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L={
+ ko:{title:'수요 알림', lede:'공공 행사·공휴일 정보와 예약 속도를 합쳐, 앞으로 90일 동안 "가격을 올릴 날"과 "세일즈가 잡을 행사"를 알려 줍니다. 호텔은 가상이고, 예약 숫자는 가상 데이터입니다.',
+  raise:'가격 인상 검토', sell:'세일즈 집중', check:'원인 확인', soft:'약세 대응',
+  act:{raise:'수요 신호와 예약 속도가 모두 높음 → BAR 인상·최소 숙박일수 검토, 할인 채널 닫기',sell:'행사가 있는데 예약이 아직 느림 → 주최측·참가사 대상 단체 블록·기업 요금 제안',check:'공개 신호는 없는데 예약이 빠름 → 단체·숨은 행사 확인 후 가격 조정',soft:'수요 약세(공휴일·예약 부진) → 패키지·프로모션, 지역 고객 대상 판매'},
+  f:['향후 90일 알림','가격 인상 검토','세일즈 집중','30일 예약 속도 (전년 대비)'],
+  calT:'90일 수요 달력', calSub:'칸을 누르면 그날의 근거가 보입니다. 오른쪽 막대 = 수요 신호 점수.',
+  paceT:'예약 현황 vs 전년 같은 시점', paceSub:'선 = 오늘 기준 예약된 객실 비율(OTB). 회색 = 전년 같은 리드타임의 예약 비율.', otb:'올해 OTB', ly:'전년 같은 시점',
+  listT:'앞으로 4주 알림', listSub:'연속된 날은 묶어서 보여 줍니다.',
+  btT:'얼마나 맞히나 (백테스트)', btSub:'가상 호텔의 "실제 수요 급증일"(점유율 +8%p 이상)을 알림이 얼마나 잡았는지. 진짜 호텔 예측 정확도가 아니라 방법이 설계대로 동작하는지 보는 숫자입니다.',
+  btH:['호텔','급증일','신호만: 정밀도','재현율','신호+예약속도: 정밀도','재현율'],
+  srcT:'수요 신호 출처 (공공 데이터)', srcSub:'행사 일정은 각 컨벤션센터 공개 일정에서, 공휴일은 우주항공청 월력요항에서 가져왔습니다.',
+  srcH:['지역','출처','행사 수'], score:'신호 점수', pace:'예약 속도', none:'공개 신호 없음', noAlert:'알림 없음',
+  foot:'모든 데이터는 공공 데이터와 가상 데이터로 만들고 테스트했습니다. 고객·호텔·회사 데이터는 사용하지 않습니다.',
+  dows:['월','화','수','목','금','토','일'], kind:{business:'비즈니스',city:'시티',resort:'리조트'}},
+ en:{title:'Demand alerts', lede:'Public events and holidays combined with booking pace: for the next 90 nights, which dates to price up and which events Sales should chase. Hotels are fictional; booking numbers are synthetic.',
+  raise:'Review rate up', sell:'Sales push', check:'Find the cause', soft:'Soft demand',
+  act:{raise:'Signals and pace both high → raise BAR, consider min stay, close discount channels',sell:'Event ahead but bookings lag → pitch group blocks and corporate rates to organisers and exhibitors',check:'No public signal but bookings are fast → find the group or unlisted event, then adjust rate',soft:'Soft night (holiday or slow pickup) → packages, promotions, local market'},
+  f:['Alerts, next 90 nights','Review rate up','Sales push','30-day pace vs last year'],
+  calT:'90-night demand calendar', calSub:'Click a day to see why. The bar on the right is the signal score.',
+  paceT:'On the books vs last year at the same point', paceSub:'Line = share of rooms booked as of today (OTB). Grey = last year at the same lead time.', otb:'OTB this year', ly:'Last year, same lead',
+  listT:'Alerts for the next 4 weeks', listSub:'Consecutive nights are grouped.',
+  btT:'How well it catches spikes (backtest)', btSub:'How many of the fictional hotels’ real demand spikes (+8 occupancy points or more) the alerts caught. It shows the method works as designed, not forecast accuracy for a real hotel.',
+  btH:['Hotel','Spike nights','Signals only: precision','recall','Signals + pace: precision','recall'],
+  srcT:'Where the signals come from (public data)', srcSub:'Event dates from each convention centre’s public calendar; public holidays from the official 2027 calendar.',
+  srcH:['Region','Source','Events'], score:'Signal score', pace:'Pace', none:'No public signal', noAlert:'No alert',
+  foot:'All data is public or synthetic. No guest, hotel or company data is used.',
+  dows:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], kind:{business:'Business',city:'City',resort:'Resort'}}
+};
+const T=()=>L[lang];
+const hn=h=>lang==='en'?h.name_en:h.name;
+const pct=x=>(x>=0?'+':'')+Math.round(x*100)+'%';
+function reasons(n){
+  if(n.alert==='soft'){const neg=n.why.filter(w=>w[1]<0).map(w=>w[0]);return neg.length?neg:[lang==='en'?'slow pickup':'예약 부진'];}
+  return n.why.filter(w=>w[1]>0).map(w=>w[0]);
+}
+function tabs(){
+  $('tabs').innerHTML=Object.entries(DATA.hotels).map(([k,h])=>`<button data-k="${k}" aria-pressed="${k===cur}">${esc(hn(h))}<small>${T().kind[h.kind]} · ${h.rooms}${lang==='en'?' rooms':'실'}</small></button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.k;sel=null;render();});
+}
+function groups(nights){
+  const out=[];
+  for(const n of nights){ if(!n.alert) continue;
+    const g=out.at(-1);
+    if(g&&g.alert===n.alert&&(new Date(n.date)-new Date(g.end))===864e5){g.end=n.date;g.pace.push(n.pace);reasons(n).forEach(r=>g.why.add(r));}
+    else out.push({alert:n.alert,start:n.date,end:n.date,pace:[n.pace],why:new Set(reasons(n))});
+  } return out;
+}
+const md=s=>s.slice(5).replace('-','/');
+function render(){
+  const t=T(), h=DATA.hotels[cur], N=h.nights;
+  document.documentElement.lang=lang; document.title=t.title;
+  $('t-title').textContent=t.title; $('t-lede').textContent=t.lede; $('foot').textContent=t.foot;
+  $('ko').setAttribute('aria-pressed',lang==='ko'); $('en').setAttribute('aria-pressed',lang==='en');
+  tabs();
+  const cnt=k=>N.filter(n=>n.alert===k).length;
+  const n30=N.slice(0,30), p30=n30.reduce((s,n)=>s+n.otb,0)/n30.reduce((s,n)=>s+n.otb_ly,0)-1;
+  // calendar
+  const first=new Date(N[0].date), off=(first.getDay()+6)%7;
+  let cal=t.dows.map(d=>`<div class="dow">${d}</div>`).join('')+'<div></div>'.repeat(off);
+  const maxS=Math.max(3,...N.map(n=>n.score));
+  N.forEach((n,i)=>{const d=new Date(n.date);const lab=(d.getDate()===1||i===0)?`<span class="m">${d.getMonth()+1}/</span>`:'';
+    const sh=Math.max(0,n.score)/maxS*100;
+    cal+=`<button class="day ${n.alert||''} ${sel===i?'sel':''}" data-i="${i}" aria-label="${n.date}"><span class="d">${lab}${d.getDate()}</span><span class="bar"><i style="height:${sh}%"></i></span>${n.alert?`<span class="tag">${esc(t[n.alert])}</span>`:''}</button>`;});
+  const s=sel!=null?N[sel]:null;
+  const detail=s?`<div class="detail"><h3>${s.date} · ${s.alert?esc(t[s.alert]):t.noAlert}</h3><div>${t.score} ${s.score} · ${t.pace} ${pct(s.pace)} · OTB ${Math.round(s.otb*100)}% / LY ${Math.round(s.otb_ly*100)}%</div>${s.alert?`<div style="margin-top:6px">→ ${esc(t.act[s.alert])}</div>`:''}<ul>${s.why.length?s.why.map(w=>`<li>${esc(w[0])} <span class="note">(${w[1]>0?'+':''}${w[1]})</span></li>`).join(''):`<li>${t.none}</li>`}</ul></div>`:'';
+  const end4=N[27].date;
+  const gl=groups(N.filter(n=>n.date<=end4));
+  $('main').innerHTML=`
+  <div class="figs">
+    <div><b>${N.filter(n=>n.alert).length}</b><span>${t.f[0]}</span></div>
+    <div><b style="color:var(--raise)">${cnt('raise')}</b><span>${t.f[1]}</span></div>
+    <div><b style="color:var(--sell)">${cnt('sell')}</b><span>${t.f[2]}</span></div>
+    <div><b>${pct(p30)}</b><span>${t.f[3]}</span></div>
+  </div>
+  <section><h2>${t.calT}</h2><p class="sub">${t.calSub}</p>
+    <div class="legend">${['raise','sell','check','soft'].map(k=>`<span><i style="background:var(--${k}bg);border:1px solid var(--${k})"></i>${t[k]}</span>`).join('')}</div>
+    <div class="cal">${cal}</div>${detail}</section>
+  <section><h2>${t.listT}</h2><p class="sub">${t.listSub}</p><div class="list">${gl.map(g=>{const pv=g.pace.reduce((a,b)=>a+b,0)/g.pace.length;const why=[...g.why].join(', ')||t.none;
+    return `<div class="item ${g.alert}"><b>${md(g.start)}${g.end!==g.start?'–'+md(g.end):''} · ${esc(t[g.alert])} · ${t.pace} ${pct(pv)}</b><div class="why">${esc(why.length>160?why.slice(0,160)+'…':why)}</div><div class="act">→ ${esc(t.act[g.alert])}</div></div>`}).join('')||`<p class="note">${t.noAlert}</p>`}</div></section>
+  <section><h2>${t.paceT}</h2><p class="sub">${t.paceSub}</p><div id="chart"></div>
+    <div class="legend"><span><i style="background:var(--ink)"></i>${t.otb}</span><span><i style="background:var(--rule)"></i>${t.ly}</span></div></section>
+  <section><h2>${t.btT}</h2><p class="sub">${t.btSub}</p><div class="scroll"><table><thead><tr>${t.btH.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>
+    ${BT.rows.map(r=>`<tr><td>${esc(lang==='en'?DATA.hotels[r.region].name_en:DATA.hotels[r.region].name)}</td><td class="n">${r.spikes}</td><td class="n">${r.a_p}</td><td class="n">${r.a_r}</td><td class="n">${r.b_p}</td><td class="n">${r.b_r}</td></tr>`).join('')}
+    <tr><td><b>${lang==='en'?'All':'전체'}</b></td><td class="n"><b>${BT.all.spikes}</b></td><td class="n"><b>${BT.all.a_p}</b></td><td class="n"><b>${BT.all.a_r}</b></td><td class="n"><b>${BT.all.b_p}</b></td><td class="n"><b>${BT.all.b_r}</b></td></tr></tbody></table></div></section>
+  <section><h2>${t.srcT}</h2><p class="sub">${t.srcSub}</p><div class="scroll"><table><thead><tr>${t.srcH.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>
+    ${SOURCES.map(r=>`<tr><td>${esc(lang==='en'?DATA.hotels[r.region]?.name_en?.split('(')[1]?.replace(')','')||r.region:r.region_ko)}</td><td><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a></td><td class="n">${r.n}</td></tr>`).join('')}</tbody></table></div></section>`;
+  $('main').querySelectorAll('.day').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sel=sel===i?null:i;render();document.querySelector('.detail')?.scrollIntoView({block:'nearest'});});
+  chart(N);
+}
+function chart(N){
+  const el=$('chart'), W=Math.max(300,el.clientWidth), H=220, m={l:34,r:8,t:10,b:24};
+  const x=i=>m.l+i*(W-m.l-m.r)/(N.length-1), y=v=>m.t+(1-v)*(H-m.t-m.b);
+  const path=k=>N.map((n,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(n[k]).toFixed(1)).join('');
+  let g='';[0,.25,.5,.75,1].forEach(v=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)" stroke-width="1"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v*100}%</text>`;});
+  N.forEach((n,i)=>{if(i%14===0)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${md(n.date)}</text>`;});
+  el.innerHTML=`<svg width="${W}" height="${H}" role="img" aria-label="OTB vs last year">${g}<path d="${path('otb_ly')}" fill="none" stroke="var(--rule)" stroke-width="2.5"/><path d="${path('otb')}" fill="none" stroke="var(--ink)" stroke-width="2"/><rect id="hov" x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent"/></svg>`;
+  const tip=$('tip');
+  el.querySelector('#hov').onmousemove=e=>{const r=e.target.getBoundingClientRect();const i=Math.round((e.clientX-r.left)/(r.width)*(N.length-1));const n=N[Math.max(0,Math.min(N.length-1,i))];
+    tip.style.display='block';tip.textContent=`${n.date} · OTB ${Math.round(n.otb*100)}% · LY ${Math.round(n.otb_ly*100)}% · ${pct(n.pace)}`;
+    tip.style.left=Math.min(innerWidth-270,e.clientX+12)+'px';tip.style.top=(e.clientY+12)+'px';};
+  el.querySelector('#hov').onmouseleave=()=>tip.style.display='none';
+}
+$('ko').onclick=()=>{lang='ko';render();}; $('en').onclick=()=>{lang='en';render();};
+addEventListener('resize',()=>chart(DATA.hotels[cur].nights));
+render();
+</script>
+</body>
+</html>
