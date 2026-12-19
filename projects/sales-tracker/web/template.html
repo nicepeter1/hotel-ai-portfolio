@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세일즈 3개월 목표·액션 트래커</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e8ecee);--mute:light-dark(#5b6168,#9aa4aa);--rule:light-dark(#d9dcdf,#26343a);--field:light-dark(#f6f7f8,#121d20);
+--bad:light-dark(#b8430f,#f0864f);--badbg:light-dark(#fbeee6,#3a2015);--good:light-dark(#0b5d63,#4fb3b9);--goodbg:light-dark(#e6f1f1,#12302f);--acc:light-dark(#7a4fb0,#b99be0)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px)}
+h1,h2{font-family:"Noto Serif KR",Georgia,serif;margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,42px)} h2{font-size:21px;margin-bottom:4px}
+.lede{color:var(--mute);max-width:74ch;margin:10px 0 0}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:none;color:var(--ink);font:500 14px Inter,"Noto Sans KR",sans-serif;padding:0 16px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:22px 0 0}
+.steps a{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink);font-size:13px}
+.steps a b{display:block;font-size:15px}
+@media(max-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+section{border-top:1px solid var(--rule);padding:22px 0 6px;margin-top:24px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin-top:24px}
+.figs div{padding:14px 12px 16px 0}.figs b{display:block;font:600 clamp(22px,3vw,32px)/1.1 Inter,sans-serif}.figs span{font-size:13px;color:var(--mute)}
+@media(max-width:620px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mute);font-weight:600;font-size:13px;border-bottom:1px solid var(--rule);padding:8px 8px 8px 0;white-space:nowrap}
+td{border-bottom:1px solid var(--rule);padding:9px 8px 9px 0;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gapbar{display:inline-block;width:80px;height:8px;background:var(--field);border-radius:4px;overflow:hidden;vertical-align:middle;margin-right:6px}
+.gapbar i{display:block;height:100%;background:var(--bad)}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.bad{background:var(--badbg);color:var(--bad)}.pill.good{background:var(--goodbg);color:var(--good)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.chips button{border:1px solid var(--rule);background:none;color:var(--ink);border-radius:999px;font:500 13px Inter,"Noto Sans KR",sans-serif;min-height:34px;padding:0 12px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.act{display:grid;grid-template-columns:86px minmax(0,1fr) 110px;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.act .d{font-variant-numeric:tabular-nums;color:var(--mute)}.act .d.over{color:var(--bad);font-weight:600}
+.act b{display:block}.act .why{color:var(--mute);font-size:13px}
+.act .ev{text-align:right;font-variant-numeric:tabular-nums}.act .ev small{display:block;color:var(--mute)}
+@media(max-width:560px){.act{grid-template-columns:70px minmax(0,1fr)}.act .ev{grid-column:2;text-align:left}}
+.funnel{display:flex;flex-direction:column;gap:6px;max-width:560px}
+.funnel div{display:grid;grid-template-columns:80px minmax(0,1fr) 50px;gap:8px;align-items:center;font-size:14px}
+.funnel i{display:block;height:14px;border-radius:4px;background:var(--ink);opacity:.75}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.note{font-size:13px;color:var(--mute)}
+footer{color:var(--mute);font-size:13px;margin-top:30px}
+a{color:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><h1 id="t-title"></h1><p class="lede" id="t-lede"></p></div>
+    <div class="seg"><button id="ko" aria-pressed="true">한국어</button><button id="en" aria-pressed="false">English</button></div>
+  </div>
+  <div class="steps" id="steps"></div>
+  <div id="main"></div>
+  <footer id="foot"></footer>
+</div>
+<script>
+const D = __DATA__;
+let lang='ko', owner='all';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L={
+ ko:{title:'세일즈 3개월 목표·액션 트래커', lede:`${D.hotel.name} · ${D.today} 기준 향후 3개월. 목표를 세그먼트별로 세우고, 공공 데이터 신호를 언제·누가·무엇을 할지로 바꾸고, 결과를 기록해 다음 액션을 추천합니다. 호텔·거래처·실적은 가상입니다.`,
+  steps:[['① 목표','세그먼트별 3개월'],['② 신호','학회·행사·입찰·항공'],['③ 액션','기한·담당·기대값'],['④ 추적','리드→제안→예약'],['⑤ 다음 액션','후속·재제안·정리']],
+  f:['3개월 목표 미달 칸','이번 주 할 일','지연된 액션','상위 30% 액션이 잡은 예약'],
+  tT:'① 목표 대비 예상', tS:'예상 = 현재 예약 + 전년 같은 시점 이후의 픽업. 부족분이 크고 예약 속도가 느린 칸부터 액션으로 넘어갑니다.',
+  th:['월','세그먼트','전년','목표','현재 예약','예상','부족','예약 속도','담당'],
+  aT:'②·③ 신호에서 나온 액션 플랜', aS:'기한 = 그 비즈니스가 결정되는 시점에서 역산 (학회 90일 전, 행사 블록 30일 전, 노선 패키지 21일 전, 입찰은 마감 전). 기대값 = 성사 확률 × 가치.', all:'전체', due:'기한', over:'지연', ev:'기대값', p:'확률',
+  kT:'④ 진행 현황 (최근 8개월)', kS:'액션 360건의 단계별 현재 상태 (가상 로그).', stage:{lead:'리드',proposal:'제안',booked:'예약',lost:'실패'},
+  wT:'액션 유형별 성사율', wS:'결과가 난 건 중 예약으로 끝난 비율. 다음 기대값 계산에 그대로 쓰입니다.',
+  nT:'⑤ 다음 액션 추천', nS:'규칙: 7일 무응답 → 후속 연락 · 가격 때문에 실패 → 가치 중심 재제안 · 날짜 때문에 실패 → 대체 날짜 · 장기 무응답 → 90일 보류 · 최근 예약 → 연회·식음 업셀.',
+  bT:'백테스트: 무엇부터 하면 예약을 더 잡나', bS:'90일 이전 결과로 성사율을 배우고, 그 뒤 결과가 난 액션을 순서별로 상위 30%만 했을 때 실제 예약 가치의 몇 %를 잡는지 비교.',
+  bH:['순서','상위 30%가 잡은 예약 가치'], bR:[['기대값 순 (이 도구)','ev'],['큰 건 먼저','value'],['오래된 것 먼저','date']],
+  bNote:'기대값 순은 오래된 순보다 훨씬 낫지만, 큰 건 먼저와는 비슷합니다. 유형별 성사율만으로는 부족하고, 거래처별 이력까지 배워야 차이가 납니다 — 다음 단계.',
+  srcT:'신호 출처', src:['학회: 대한의학회 회원학회 홈페이지 공개 일정 (2027)','행사: 대전컨벤션센터 공개 행사 일정','항공: 청주공항 신규 노선 기사 (에어로케이 마쓰야마·항저우)','대형 행사: 2027 충청 하계 세계대학경기대회, ICOLD 2027 대전','나라장터: 형식 예시 (가상) — 공공데이터포털 API 키 연결 시 실제 공고로 대체'],
+  foot:'모든 데이터는 공공 데이터와 가상 데이터로 만들고 테스트했습니다. 고객·호텔·회사 데이터는 사용하지 않습니다.', m:'백만원', rn:'실박'},
+ en:{title:'Sales 3-month target & action tracker', lede:`${D.hotel.name_en} · next 3 months from ${D.today}. Sets targets by segment, turns public signals into who-does-what-when, logs results and suggests the next step. The hotel, accounts and results are fictional.`,
+  steps:[['① Target','3 months by segment'],['② Signal','Conferences, events, tenders, flights'],['③ Action','Due date, owner, expected value'],['④ Track','Lead → proposal → booking'],['⑤ Next','Follow up, re-offer, close']],
+  f:['Month×segment cells short of target','Actions this week','Overdue actions','Booked value reached by top 30%'],
+  tT:'① Target vs forecast', tS:'Forecast = on the books + last year’s pickup from this point. Cells with the biggest gap and slowest pace become actions first.',
+  th:['Month','Segment','Last year','Target','On the books','Forecast','Gap','Pace','Owner'],
+  aT:'②·③ Action plan from signals', aS:'Due date works back from when the business is decided (conferences 90 days ahead, event blocks 30, route packages 21, tenders before the deadline). Expected value = chance to book × value.', all:'All', due:'Due', over:'Overdue', ev:'Expected', p:'Chance',
+  kT:'④ Pipeline (last 8 months)', kS:'Current stage of 360 logged actions (synthetic).', stage:{lead:'Lead',proposal:'Proposal',booked:'Booked',lost:'Lost'},
+  wT:'Booking rate by action type', wS:'Share of closed actions that booked. Feeds the next expected-value ranking.',
+  nT:'⑤ Suggested next steps', nS:'Rules: no reply for 7 days → follow up · lost on price → re-offer on value · lost on date → alternative dates · long silence → park 90 days · recent booking → upsell catering and F&B.',
+  bT:'Backtest: what order books more?', bS:'Learn booking rates from results older than 90 days, then for newer closed actions compare how much booked value the top 30% reaches in each order.',
+  bH:['Order','Booked value reached by the top 30%'], bR:[['Expected value (this tool)','ev'],['Largest deal first','value'],['Oldest first','date']],
+  bNote:'Expected value beats oldest-first by far but only matches largest-first. Rates by action type are not enough; learning per account is the next step.',
+  srcT:'Signal sources', src:['Conferences: public 2027 calendars of Korean medical societies','Events: Daejeon Convention Center public calendar','Flights: news on new Cheongju routes (Aero K to Matsuyama, Hangzhou)','Large events: 2027 FISU World University Games (Chungcheong), ICOLD 2027 Daejeon','Public tenders: sample format (fictional) — replaced by real notices once a data.go.kr API key is connected'],
+  foot:'All data is public or synthetic. No guest, hotel or company data is used.', m:'m', rn:'RN'}
+};
+const T=()=>L[lang];
+const team=id=>{const t=D.team.find(x=>x.id===id);return lang==='en'?t.en:t.ko};
+const typ=k=>lang==='en'?D.types[k].en:D.types[k].ko;
+const seg=k=>lang==='en'?D.segments[k].en:D.segments[k].ko;
+const mkrw=v=>lang==='en'?`KRW ${(v/1e6).toFixed(1)}m`:`${(v/1e6).toFixed(1)}백만원`;
+const unit=(s,v)=>D.segments[s].unit==='RN'?`${Math.round(v).toLocaleString()} ${T().rn}`:mkrw(v);
+const pct=x=>(x>=0?'+':'')+Math.round(x*100)+'%';
+function render(){
+  const t=T(); document.documentElement.lang=lang; document.title=t.title;
+  $('t-title').textContent=t.title; $('t-lede').textContent=t.lede; $('foot').textContent=t.foot;
+  $('ko').setAttribute('aria-pressed',lang==='ko'); $('en').setAttribute('aria-pressed',lang==='en');
+  $('steps').innerHTML=t.steps.map((s,i)=>`<a href="#s${i+1}"><b>${s[0]}</b>${s[1]}</a>`).join('');
+  const today=new Date(D.today), wk=new Date(today.getTime()+7*864e5);
+  const short=D.gaps.filter(g=>g.gap>0), soon=D.actions.filter(a=>new Date(a.due)<=wk), over=D.actions.filter(a=>a.overdue);
+  const maxGap=Math.max(...short.map(g=>g.gap/g.target));
+  const acts=D.actions.filter(a=>owner==='all'||a.owner===owner).sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:b.ev-a.ev).slice(0,30);
+  const fun=D.funnel, ftot=Object.values(fun).reduce((a,b)=>a+b,0);
+  const nexts=D.log.filter(x=>['follow_up','change_offer','upsell','drop'].includes(x.next)).sort((a,b)=>b.value-a.value).slice(0,12);
+  $('main').innerHTML=`
+  <div class="figs">
+    <div><b style="color:var(--bad)">${short.length}/${D.gaps.length}</b><span>${t.f[0]}</span></div>
+    <div><b>${soon.length}</b><span>${t.f[1]}</span></div>
+    <div><b style="color:var(--bad)">${over.length}</b><span>${t.f[2]}</span></div>
+    <div><b>${Math.round(D.backtest.ev*100)}%</b><span>${t.f[3]}</span></div>
+  </div>
+  <section id="s1"><h2>${t.tT}</h2><p class="sub">${t.tS}</p><div class="scroll"><table><thead><tr>${t.th.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>
+  ${D.gaps.map(g=>`<tr><td>${g.month}</td><td>${esc(seg(g.segment))}</td><td class="n">${unit(g.segment,g.ly)}</td><td class="n">${unit(g.segment,g.target)}</td><td class="n">${unit(g.segment,g.otb)}</td><td class="n">${unit(g.segment,g.forecast)}</td>
+    <td class="n">${g.gap>0?`<span class="gapbar"><i style="width:${g.gap/g.target/maxGap*100}%"></i></span>${unit(g.segment,g.gap)}`:'—'}</td><td class="n"><span class="pill ${g.pace<0?'bad':'good'}">${pct(g.pace)}</span></td><td>${esc(team(g.owner))}</td></tr>`).join('')}
+  </tbody></table></div></section>
+  <section id="s2"><h2>${t.aT}</h2><p class="sub">${t.aS}</p>
+    <div class="chips"><button data-o="all" aria-pressed="${owner==='all'}">${t.all}</button>${D.team.map(m=>`<button data-o="${m.id}" aria-pressed="${owner===m.id}">${esc(lang==='en'?m.en:m.ko)}</button>`).join('')}</div>
+    ${acts.map(a=>`<div class="act"><div class="d ${a.overdue?'over':''}">${a.due.slice(5).replace('-','/')}${a.overdue?`<br>${t.over}`:''}</div>
+      <div><b>${esc(typ(a.type))} · ${esc(a.who)}</b>${esc(a.what)}<div class="why">${esc(lang==='en'?a.why_en:a.why)} · ${esc(team(a.owner))}</div></div>
+      <div class="ev">${mkrw(a.ev)}<small>${t.p} ${Math.round(a.p*100)}% × ${mkrw(a.value)}</small></div></div>`).join('')}
+    <p class="note">${D.actions.length} ${lang==='en'?'actions in total; showing the next 30.':'건 중 가까운 30건 표시'}</p></section>
+  <section id="s4"><div class="cols"><div><h2>${t.kT}</h2><p class="sub">${t.kS}</p><div class="funnel">
+    ${['lead','proposal','booked','lost'].map(s=>`<div><span>${t.stage[s]}</span><i style="width:${fun[s]/ftot*100}%;${s==='lost'?'background:var(--bad)':s==='booked'?'background:var(--good);opacity:1':''}"></i><span class="n">${fun[s]}</span></div>`).join('')}
+  </div></div><div><h2>${t.wT}</h2><p class="sub">${t.wS}</p><table><tbody>
+    ${Object.entries(D.won_by_type).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${esc(typ(k))}</td><td class="n">${Math.round(v*100)}%</td></tr>`).join('')}</tbody></table></div></div></section>
+  <section id="s5"><h2>${t.nT}</h2><p class="sub">${t.nS}</p><div class="scroll"><table><thead><tr><th>ID</th><th>${lang==='en'?'Owner':'담당'}</th><th>${lang==='en'?'Action':'액션'}</th><th>${lang==='en'?'Stage':'단계'}</th><th>${lang==='en'?'Value':'가치'}</th><th>${lang==='en'?'Next step':'다음 액션'}</th></tr></thead><tbody>
+    ${nexts.map(x=>`<tr><td>${x.id}</td><td>${esc(team(x.owner))}</td><td>${esc(typ(x.type))}</td><td>${t.stage[x.stage]}</td><td class="n">${mkrw(x.value)}</td><td>${esc(lang==='en'?x.next_en:x.next_ko)}</td></tr>`).join('')}</tbody></table></div></section>
+  <section><h2>${t.bT}</h2><p class="sub">${t.bS}</p><table><thead><tr>${t.bH.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>
+    ${t.bR.map(([n,k])=>`<tr><td>${k==='ev'?`<b>${n}</b>`:n}</td><td class="n">${Math.round(D.backtest[k]*100)}%</td></tr>`).join('')}</tbody></table>
+    <p class="note">n = ${D.backtest.n} · ${t.bNote}</p></section>
+  <section><h2>${t.srcT}</h2><ul class="note">${t.src.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></section>`;
+  $('main').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{owner=b.dataset.o;render();document.getElementById('s2').scrollIntoView({block:'start'});});
+}
+$('ko').onclick=()=>{lang='ko';render();}; $('en').onclick=()=>{lang='en';render();};
+render();
+</script>
+</body>
+</html>

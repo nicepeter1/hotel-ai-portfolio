@@ -126,7 +126,7 @@ Public sources are used within their terms of use. Anything that would need hote
 |---|---|---|
 | 0 | **Reviews to Revenue**: review tagging, eval set, approval queue | ✅ Done ([results](projects/reviews-to-revenue/)) |
 | 1 | **Revenue demand alerts** on public demand signals + synthetic hotel history | ✅ First version ([results](projects/demand-alerts/)) |
-| 2 | **Sales 3-month target & action tracker** (single hotel) | Planned |
+| 2 | **Sales 3-month target & action tracker** (single hotel) | ✅ First version, Sejong–Daejeon–Cheongju ([results](projects/sales-tracker/)) |
 | 3 | **Marketing pillar tracker** (3 pillars, categories, KPIs) | Planned |
 | 4 | **F&B outlet pace + review insights** | Planned |
 | 5 | **Weekly commercial brief** joining all four modules | Planned |
