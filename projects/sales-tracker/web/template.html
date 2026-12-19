@@ -50,6 +50,36 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
 .note{font-size:13px;color:var(--mute)}
+.board{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+.row{display:grid;grid-template-columns:270px minmax(0,1fr);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.row.bad{border-left:6px solid var(--bad)}.row.ok{border-left:6px solid var(--good)}
+.stat{padding:16px 18px;background:var(--field)}
+.stat h3{margin:0;font:700 19px/1.2 "Noto Sans KR",Inter,sans-serif}
+.stat .own{font-size:13px;color:var(--mute);margin:2px 0 10px}
+.stat .big{font:700 26px/1.1 Inter,sans-serif}.stat .big.bad{color:var(--bad)}.stat .big.ok{color:var(--good)}
+.stat .cap{font-size:13px;color:var(--mute)}
+.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.months div{font-size:12px;text-align:center;border-radius:6px;padding:4px 2px;background:var(--bg)}
+.months div b{display:block;font-size:13px}.months .bad b{color:var(--bad)}.months .ok b{color:var(--good)}
+.todo{padding:12px 18px 14px}
+.todo h4{margin:0 0 6px;font-size:13px;color:var(--mute);font-weight:600}
+.todo ol{margin:0;padding:0;list-style:none;counter-reset:n}
+.todo li{display:grid;grid-template-columns:28px 92px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--rule);counter-increment:n;font-size:15px}
+.todo li:last-child{border-bottom:0}
+.todo li::before{content:counter(n);font:700 13px Inter;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.todo .when{font-variant-numeric:tabular-nums;font-size:13px;font-weight:600}.todo .when.over{color:var(--bad)}
+.todo .what b{font-weight:600}.todo .what small{display:block;color:var(--mute);font-size:13px}
+.todo .who{font-size:12px;color:var(--mute);white-space:nowrap;text-align:right}
+.todo .who .m{display:none}
+.todo .none{color:var(--mute);font-size:14px;padding:8px 0}
+.more{border:0;background:none;color:var(--acc);font:600 13px Inter,"Noto Sans KR",sans-serif;padding:8px 0 0;cursor:pointer;min-height:32px}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}.todo li{grid-template-columns:28px minmax(0,1fr)}.todo .when,.todo .what,.todo .who{grid-column:2;text-align:left}.todo .who br{display:none}.todo .who .m{display:inline}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+details{border-top:1px solid var(--rule);margin-top:24px}
+details>summary{cursor:pointer;padding:16px 0;font:600 16px "Noto Sans KR",Inter,sans-serif;list-style:none}
+details>summary::before{content:"▸ ";color:var(--mute)}details[open]>summary::before{content:"▾ "}
+details section{border-top:0;margin-top:0;padding-top:6px}
 footer{color:var(--mute);font-size:13px;margin-top:30px}
 a{color:inherit}
 </style>
@@ -60,19 +90,18 @@ a{color:inherit}
     <div><h1 id="t-title"></h1><p class="lede" id="t-lede"></p></div>
     <div class="seg"><button id="ko" aria-pressed="true">한국어</button><button id="en" aria-pressed="false">English</button></div>
   </div>
-  <div class="steps" id="steps"></div>
-  <div id="main"></div>
+    <div id="main"></div>
   <footer id="foot"></footer>
 </div>
 <script>
 const D = __DATA__;
-let lang='ko', owner='all';
+let lang='ko', owner='all', detOpen=false; const expanded=new Set();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const L={
- ko:{title:'세일즈 3개월 목표·액션 트래커', lede:`${D.hotel.name} · ${D.today} 기준 향후 3개월. 목표를 세그먼트별로 세우고, 공공 데이터 신호를 언제·누가·무엇을 할지로 바꾸고, 결과를 기록해 다음 액션을 추천합니다. 호텔·거래처·실적은 가상입니다.`,
+ ko:{title:'세일즈 3개월 목표·액션 트래커', lede:`${D.hotel.name} · ${D.today} 기준 향후 3개월. 세그먼트마다 목표 대비 상태와 먼저 할 일을 보여 줍니다. 호텔·거래처·실적은 가상입니다.`,
   steps:[['① 목표','세그먼트별 3개월'],['② 신호','학회·행사·입찰·항공'],['③ 액션','기한·담당·기대값'],['④ 추적','리드→제안→예약'],['⑤ 다음 액션','후속·재제안·정리']],
-  f:['3개월 목표 미달 칸','이번 주 할 일','지연된 액션','상위 30% 액션이 잡은 예약'],
+  f:['3개월 목표 미달 칸','이번 주 할 일','지연된 액션','상위 30% 액션이 잡은 예약'], bT0:'세그먼트별 지금 할 일', bS0:'세그먼트마다 왼쪽은 3개월 목표 대비 상태, 오른쪽은 먼저 할 일 3가지입니다. 급한 순서(지연 → 기한 가까운 순 → 기대값 큰 순)로 정렬했습니다.', short:'부족', over3:'목표 초과', vsT:'3개월 목표 대비 예상', todo:'먼저 할 일', more:n=>`나머지 ${n}건 보기`, less:'접기', none:'신호에서 나온 액션이 없습니다. 목표 미달이면 위 담당이 거래처 집중 영업을 합니다.', now:'지연 · 지금', today:'오늘', by:d=>`${d}까지`, det:'자세히 보기 — 월별 목표표, 진행 현황, 다음 액션 추천, 백테스트, 출처', lg:['빨간 테두리: 목표 미달','초록 테두리: 목표 달성 예상','빨간 날짜: 기한 지남'],
   tT:'① 목표 대비 예상', tS:'예상 = 현재 예약 + 전년 같은 시점 이후의 픽업. 부족분이 크고 예약 속도가 느린 칸부터 액션으로 넘어갑니다.',
   th:['월','세그먼트','전년','목표','현재 예약','예상','부족','예약 속도','담당'],
   aT:'②·③ 신호에서 나온 액션 플랜', aS:'기한 = 그 비즈니스가 결정되는 시점에서 역산 (학회 90일 전, 행사 블록 30일 전, 노선 패키지 21일 전, 입찰은 마감 전). 기대값 = 성사 확률 × 가치.', all:'전체', due:'기한', over:'지연', ev:'기대값', p:'확률',
@@ -84,9 +113,9 @@ const L={
   bNote:'기대값 순은 오래된 순보다 훨씬 낫지만, 큰 건 먼저와는 비슷합니다. 유형별 성사율만으로는 부족하고, 거래처별 이력까지 배워야 차이가 납니다 — 다음 단계.',
   srcT:'신호 출처', src:['학회: 대한의학회 회원학회 홈페이지 공개 일정 (2027)','행사: 대전컨벤션센터 공개 행사 일정','항공: 청주공항 신규 노선 기사 (에어로케이 마쓰야마·항저우)','대형 행사: 2027 충청 하계 세계대학경기대회, ICOLD 2027 대전','나라장터: 형식 예시 (가상) — 공공데이터포털 API 키 연결 시 실제 공고로 대체'],
   foot:'모든 데이터는 공공 데이터와 가상 데이터로 만들고 테스트했습니다. 고객·호텔·회사 데이터는 사용하지 않습니다.', m:'백만원', rn:'실박'},
- en:{title:'Sales 3-month target & action tracker', lede:`${D.hotel.name_en} · next 3 months from ${D.today}. Sets targets by segment, turns public signals into who-does-what-when, logs results and suggests the next step. The hotel, accounts and results are fictional.`,
+ en:{title:'Sales 3-month target & action tracker', lede:`${D.hotel.name_en} · next 3 months from ${D.today}. For each segment: status against target and what to do first. The hotel, accounts and results are fictional.`,
   steps:[['① Target','3 months by segment'],['② Signal','Conferences, events, tenders, flights'],['③ Action','Due date, owner, expected value'],['④ Track','Lead → proposal → booking'],['⑤ Next','Follow up, re-offer, close']],
-  f:['Month×segment cells short of target','Actions this week','Overdue actions','Booked value reached by top 30%'],
+  f:['Month×segment cells short of target','Actions this week','Overdue actions','Booked value reached by top 30%'], bT0:'What to do now, by segment', bS0:'Each segment shows its 3-month status against target on the left and the first three things to do on the right, most urgent first (overdue → nearest due date → highest expected value).', short:'short', over3:'above target', vsT:'3-month forecast vs target', todo:'Do first', more:n=>`Show ${n} more`, less:'Show less', none:'No signal-based actions. If short of target, the owner works the top accounts.', now:'Overdue · now', today:'Today', by:d=>`by ${d}`, det:'Details — monthly target table, pipeline, next-step suggestions, backtest, sources', lg:['Red edge: short of target','Green edge: on track','Red date: past due'],
   tT:'① Target vs forecast', tS:'Forecast = on the books + last year’s pickup from this point. Cells with the biggest gap and slowest pace become actions first.',
   th:['Month','Segment','Last year','Target','On the books','Forecast','Gap','Pace','Owner'],
   aT:'②·③ Action plan from signals', aS:'Due date works back from when the business is decided (conferences 90 days ahead, event blocks 30, route packages 21, tenders before the deadline). Expected value = chance to book × value.', all:'All', due:'Due', over:'Overdue', ev:'Expected', p:'Chance',
@@ -110,20 +139,37 @@ function render(){
   const t=T(); document.documentElement.lang=lang; document.title=t.title;
   $('t-title').textContent=t.title; $('t-lede').textContent=t.lede; $('foot').textContent=t.foot;
   $('ko').setAttribute('aria-pressed',lang==='ko'); $('en').setAttribute('aria-pressed',lang==='en');
-  $('steps').innerHTML=t.steps.map((s,i)=>`<a href="#s${i+1}"><b>${s[0]}</b>${s[1]}</a>`).join('');
   const today=new Date(D.today), wk=new Date(today.getTime()+7*864e5);
   const short=D.gaps.filter(g=>g.gap>0), soon=D.actions.filter(a=>new Date(a.due)<=wk), over=D.actions.filter(a=>a.overdue);
   const maxGap=Math.max(...short.map(g=>g.gap/g.target));
   const acts=D.actions.filter(a=>owner==='all'||a.owner===owner).sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:b.ev-a.ev).slice(0,30);
   const fun=D.funnel, ftot=Object.values(fun).reduce((a,b)=>a+b,0);
   const nexts=D.log.filter(x=>['follow_up','change_offer','upsell','drop'].includes(x.next)).sort((a,b)=>b.value-a.value).slice(0,12);
+  const SEGS=Object.keys(D.segments);
+  const md=d=>{const [y,m,dd]=d.split('-');return lang==='en'?`${+m}/${+dd}`:`${+m}/${+dd}`};
+  const sh=(k,v)=>D.segments[k].unit==='RN'?Math.round(v).toLocaleString():(lang==='en'?`${(v/1e6).toFixed(1)}m`:`${Math.round(v/1e4).toLocaleString()}만`);
+  const rank=(a,b)=>(b.overdue-a.overdue)||(a.due<b.due?-1:a.due>b.due?1:0)||(b.ev-a.ev);
+  const boardHtml=SEGS.map(k=>{
+    const gs=D.gaps.filter(g=>g.segment===k), tgt=gs.reduce((s,g)=>s+g.target,0), fc=gs.reduce((s,g)=>s+g.forecast,0), gap=tgt-fc;
+    const bad=gap>0, own=gs[0]?gs[0].owner:null;
+    const list=D.actions.filter(a=>a.segment===k).sort(rank), open=expanded.has(k), shown=open?list:list.slice(0,3);
+    return `<div class="row ${bad?'bad':'ok'}"><div class="stat"><h3>${esc(seg(k))}</h3><div class="own">${own?esc(team(own)):''}</div>
+      <div class="big ${bad?'bad':'ok'}">${bad?`${unit(k,gap)} ${t.short}`:t.over3}</div><div class="cap">${t.vsT} ${pct(fc/tgt-1)}</div>
+      <div class="months">${gs.map(g=>`<div class="${g.gap>0?'bad':'ok'}">${+g.month.slice(5)}${lang==='en'?'':'월'}<b>${g.gap>0?'−'+sh(k,g.gap):'✓'}</b></div>`).join('')}</div></div>
+      <div class="todo"><h4>${t.todo} · ${list.length}${lang==='en'?'':'건'}</h4>${list.length?`<ol>${shown.map(a=>`<li><span class="when ${a.overdue?'over':''}">${a.overdue?t.now:(a.due===D.today?t.today:t.by(md(a.due)))}</span>
+        <span class="what"><b>${esc(a.who)}</b> — ${esc(typ(a.type))}<small>${a.what&&a.what!==a.who?esc(a.what)+' · ':''}${esc(lang==='en'?a.why_en:a.why)}</small></span><span class="who">${esc(team(a.owner).split(' (')[0])}<br><span class="m"> · </span>${mkrw(a.ev)}</span></li>`).join('')}</ol>
+        ${list.length>3?`<button class="more" data-x="${k}">${open?t.less:t.more(list.length-3)}</button>`:''}`:`<div class="none">${t.none}</div>`}</div></div>`;}).join('');
   $('main').innerHTML=`
-  <div class="figs">
+  <section style="border-top:0;margin-top:8px"><h2>${t.bT0}</h2><p class="sub">${t.bS0}</p>
+  <div class="figs" style="margin-top:12px">
     <div><b style="color:var(--bad)">${short.length}/${D.gaps.length}</b><span>${t.f[0]}</span></div>
     <div><b>${soon.length}</b><span>${t.f[1]}</span></div>
     <div><b style="color:var(--bad)">${over.length}</b><span>${t.f[2]}</span></div>
     <div><b>${Math.round(D.backtest.ev*100)}%</b><span>${t.f[3]}</span></div>
   </div>
+  <div class="legend"><span><i style="background:var(--bad)"></i>${t.lg[0]}</span><span><i style="background:var(--good)"></i>${t.lg[1]}</span><span><i style="background:var(--bad);border-radius:50%"></i>${t.lg[2]}</span></div>
+  <div class="board">${boardHtml}</div></section>
+  <details ${detOpen?'open':''}><summary>${t.det}</summary>
   <section id="s1"><h2>${t.tT}</h2><p class="sub">${t.tS}</p><div class="scroll"><table><thead><tr>${t.th.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>
   ${D.gaps.map(g=>`<tr><td>${g.month}</td><td>${esc(seg(g.segment))}</td><td class="n">${unit(g.segment,g.ly)}</td><td class="n">${unit(g.segment,g.target)}</td><td class="n">${unit(g.segment,g.otb)}</td><td class="n">${unit(g.segment,g.forecast)}</td>
     <td class="n">${g.gap>0?`<span class="gapbar"><i style="width:${g.gap/g.target/maxGap*100}%"></i></span>${unit(g.segment,g.gap)}`:'—'}</td><td class="n"><span class="pill ${g.pace<0?'bad':'good'}">${pct(g.pace)}</span></td><td>${esc(team(g.owner))}</td></tr>`).join('')}
@@ -143,7 +189,9 @@ function render(){
   <section><h2>${t.bT}</h2><p class="sub">${t.bS}</p><table><thead><tr>${t.bH.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>
     ${t.bR.map(([n,k])=>`<tr><td>${k==='ev'?`<b>${n}</b>`:n}</td><td class="n">${Math.round(D.backtest[k]*100)}%</td></tr>`).join('')}</tbody></table>
     <p class="note">n = ${D.backtest.n} · ${t.bNote}</p></section>
-  <section><h2>${t.srcT}</h2><ul class="note">${t.src.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></section>`;
+  <section><h2>${t.srcT}</h2><ul class="note">${t.src.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></section></details>`;
+  $('main').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const k=b.dataset.x;expanded.has(k)?expanded.delete(k):expanded.add(k);render();});
+  const dt=$('main').querySelector('details'); dt.ontoggle=()=>{detOpen=dt.open};
   $('main').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{owner=b.dataset.o;render();document.getElementById('s2').scrollIntoView({block:'start'});});
 }
 $('ko').onclick=()=>{lang='ko';render();}; $('en').onclick=()=>{lang='en';render();};
