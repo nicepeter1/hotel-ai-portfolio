@@ -1,0 +1,43 @@
+{
+ "brand": "Harbour & Pine Hotels (fictional)",
+ "hotels": {
+  "SEL": {"name": "Harbour & Pine Seoul Myeong-dong", "names": ["seoul", "서울", "명동", "ソウル", "明洞"], "city": "Seoul",
+          "check_in": "15:00", "check_out": "11:00", "breakfast": "06:30-10:30, USD 28 per adult, children under 6 free",
+          "parking": "Valet only, USD 25 per night", "airport": "AREX + 10 min walk from Seoul Station; airport limousine bus stop 2 min away",
+          "pets": "Not allowed, except assistance animals", "station": "Myeong-dong Station exit 6, 3 min walk",
+          "rooms": {"Deluxe King": 2, "Deluxe Twin": 2, "Family Room": 4}, "base_rate": 210},
+  "TYO": {"name": "Harbour & Pine Tokyo Ginza", "names": ["tokyo", "도쿄", "동경", "긴자", "東京", "銀座"], "city": "Tokyo",
+          "check_in": "15:00", "check_out": "11:00", "breakfast": "06:30-10:00, JPY 4,200 per adult",
+          "parking": "No on-site parking; partner car park 200 m away, JPY 3,500 per night", "airport": "Haneda 30 min by Keikyu line; Narita 70 min",
+          "pets": "Not allowed", "station": "Ginza Station exit A2, 4 min walk",
+          "rooms": {"Superior Double": 2, "Deluxe Twin": 2, "Corner Suite": 3}, "base_rate": 260},
+  "OSA": {"name": "Harbour & Pine Osaka Namba", "names": ["osaka", "오사카", "난바", "大阪", "なんば", "難波"], "city": "Osaka",
+          "check_in": "15:00", "check_out": "11:00", "breakfast": "07:00-10:30, JPY 3,300 per adult",
+          "parking": "On-site, JPY 2,500 per night, 20 spaces, first come first served", "airport": "Kansai Airport 40 min by Nankai Rapi:t",
+          "pets": "Small dogs under 10 kg in 4 pet rooms, JPY 5,000 per night", "station": "Namba Station 2 min walk",
+          "rooms": {"Moderate Double": 2, "Deluxe Twin": 2, "Family Room": 4}, "base_rate": 190},
+  "BOM": {"name": "Harbour & Pine Mumbai BKC", "names": ["mumbai", "뭄바이", "ムンバイ", "bkc"], "city": "Mumbai",
+          "check_in": "14:00", "check_out": "12:00", "breakfast": "06:30-10:30, included in all rates",
+          "parking": "Free on-site parking", "airport": "Mumbai airport 25 min by car; hotel car INR 2,500 one way",
+          "pets": "Not allowed", "station": "Bandra station 15 min by car",
+          "rooms": {"Deluxe King": 2, "Executive Twin": 2, "Suite": 3}, "base_rate": 150},
+  "SIN": {"name": "Harbour & Pine Singapore Marina", "names": ["singapore", "싱가포르", "싱가폴", "シンガポール", "marina"], "city": "Singapore",
+          "check_in": "15:00", "check_out": "12:00", "breakfast": "06:30-10:30, SGD 42 per adult",
+          "parking": "On-site, SGD 30 per night", "airport": "Changi Airport 20 min by taxi",
+          "pets": "Not allowed", "station": "Bayfront MRT exit B, 5 min walk",
+          "rooms": {"Deluxe King": 2, "Premier Twin": 2, "Family Suite": 4}, "base_rate": 280},
+  "BKK": {"name": "Harbour & Pine Bangkok Riverside", "names": ["bangkok", "방콕", "バンコク", "riverside"], "city": "Bangkok",
+          "check_in": "14:00", "check_out": "12:00", "breakfast": "06:00-10:30, THB 850 per adult",
+          "parking": "Free on-site parking", "airport": "Suvarnabhumi 45 min by car; hotel shuttle boat to Saphan Taksin BTS every 20 min",
+          "pets": "Not allowed", "station": "Saphan Taksin BTS via free shuttle boat",
+          "rooms": {"Deluxe River View": 2, "Deluxe Twin": 2, "Family Room": 4}, "base_rate": 130}
+ },
+ "policies": {
+  "cancellation": "Flexible rate: free cancellation until 18:00 local time the day before arrival. Advance purchase rate: non-refundable, about 15% cheaper.",
+  "children": "Children under 12 stay free using existing bedding. Extra bed USD 40 per night where room size allows.",
+  "early_check_in": "Early check-in from 12:00 on request, subject to availability, no charge; guaranteed early check-in costs 50% of the nightly rate.",
+  "late_check_out": "Late check-out until 14:00 on request, subject to availability; until 18:00 costs 50% of the nightly rate.",
+  "payment": "Visa, Mastercard, Amex, JCB, UnionPay. Korean cards and Naver Pay accepted on the Korean site.",
+  "loyalty": "Members get 10% off the flexible rate and free Wi-Fi upgrade when booking direct."
+ }
+}

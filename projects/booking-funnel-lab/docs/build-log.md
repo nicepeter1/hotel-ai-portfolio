@@ -1,0 +1,9 @@
+# Build log: what broke while building this, and how it was fixed
+
+The job of an AI-assisted builder is less "write code" and more "check what the code says". These are the real issues hit while building this project with an AI coding assistant.
+
+1. **JSON export crashed on dates.** The first analysis run failed writing `analysis.json` because DuckDB returns pandas `Timestamp` objects. Fixed with a serializer that writes dates as `YYYY-MM-DD`.
+2. **Anomaly rule raised false alarms.** A z-score rule on weekly payment conversion flagged IN web mobile and KR Android in the same week as noise. With ~30 payments per cell per week, a normal approximation is too generous. Switched to an exact binomial test and a two-weeks-in-a-row rule: the JP Android bug is still caught in its first week; the other two are now "watch", not alerts.
+3. **The A/B test missed a planted +6% lift.** The estimate came out at +1.8%. I first suspected a bug in the generator; checked it by re-simulating the same logic with other seeds and by reading the variant split per platform. The code was right; this run simply landed low (at this sample size a 6% lift is caught 98% of the time). The report keeps the miss and says "keep running", rather than changing the seed to make the table green.
+4. **The grounding check flagged correct replies.** Korean and Japanese replies were marked as inventing "18" and "1". Those came from the reply templates ("18시", "1박"), not from the model. Fixed by counting template text as a source, and by comparing single numbers rather than formatted strings like "18:00".
+5. **The rule parser looked good until it met new messages.** 91% on cases written together with the rules, 53% on held-out messages written afterwards. Kept both scores in the README; only the held-out score is used for decisions.

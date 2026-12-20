@@ -1,0 +1,30 @@
+{"id": 101, "message": "hi! do you guys have a car park at namba?", "expected": {"intent": "amenity_question", "hotel": "OSA", "check_in": null, "nights": null, "guests": null, "topic": "parking", "handoff": false}}
+{"id": 102, "message": "Looking for a room in Singapore 14 Feb, two nights, me and my wife", "expected": {"intent": "availability", "hotel": "SIN", "check_in": "2027-02-14", "nights": 2, "guests": 2, "topic": null, "handoff": false}}
+{"id": 103, "message": "what time can we get into the room in bangkok", "expected": {"intent": "policy_question", "hotel": "BKK", "check_in": null, "nights": null, "guests": null, "topic": "check_in", "handoff": false}}
+{"id": 104, "message": "Mumbai rate for 2027-01-20 please", "expected": {"intent": "price", "hotel": "BOM", "check_in": "2027-01-20", "nights": null, "guests": null, "topic": null, "handoff": false}}
+{"id": 105, "message": "my flight lands at 7am, can I check in early at the Tokyo property?", "expected": {"intent": "policy_question", "hotel": "TYO", "check_in": null, "nights": null, "guests": null, "topic": "early_check_in", "handoff": false}}
+{"id": 106, "message": "we booked the advance purchase rate by mistake, can we get a refund?", "expected": {"intent": "policy_question", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": "cancellation", "handoff": false}}
+{"id": 107, "message": "Do you take Amex?", "expected": {"intent": "policy_question", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": "payment", "handoff": false}}
+{"id": 108, "message": "Booking ref HP2291 - please move it to the 12th", "expected": {"intent": "booking_change", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": null, "handoff": true}}
+{"id": 109, "message": "Aircon broken all night in room 1204 in Seoul, nobody came", "expected": {"intent": "complaint", "hotel": "SEL", "check_in": null, "nights": null, "guests": null, "topic": null, "handoff": true}}
+{"id": 110, "message": "How far is Changi from the hotel?", "expected": {"intent": "amenity_question", "hotel": "SIN", "check_in": null, "nights": null, "guests": null, "topic": "airport", "handoff": false}}
+{"id": 111, "message": "Is there a family room in Osaka on March 20 for 3 nights? 2 adults 2 kids", "expected": {"intent": "availability", "hotel": "OSA", "check_in": "2027-03-20", "nights": 3, "guests": 4, "topic": null, "handoff": false}}
+{"id": 112, "message": "Do members get a discount if I book here instead of Agoda?", "expected": {"intent": "policy_question", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": "loyalty", "handoff": false}}
+{"id": 113, "message": "명동 호텔 조식 몇 시까지예요?", "expected": {"intent": "amenity_question", "hotel": "SEL", "check_in": null, "nights": null, "guests": null, "topic": "breakfast", "handoff": false}}
+{"id": 114, "message": "2월 14일 오사카 1박 얼마예요? 둘이요", "expected": {"intent": "price", "hotel": "OSA", "check_in": "2027-02-14", "nights": 1, "guests": 2, "topic": null, "handoff": false}}
+{"id": 115, "message": "체크아웃 좀 늦게 해도 될까요? 싱가폴 호텔이에요", "expected": {"intent": "policy_question", "hotel": "SIN", "check_in": null, "nights": null, "guests": null, "topic": "late_check_out", "handoff": false}}
+{"id": 116, "message": "예약했는데 인원 한 명 추가하고 싶어요", "expected": {"intent": "booking_change", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": null, "handoff": true}}
+{"id": 117, "message": "방콕 호텔 공항에서 멀어요?", "expected": {"intent": "amenity_question", "hotel": "BKK", "check_in": null, "nights": null, "guests": null, "topic": "airport", "handoff": false}}
+{"id": 118, "message": "도쿄 긴자 3월 5일부터 4박 성인 2명 객실 있어요?", "expected": {"intent": "availability", "hotel": "TYO", "check_in": "2027-03-05", "nights": 4, "guests": 2, "topic": null, "handoff": false}}
+{"id": 119, "message": "수건에서 냄새나고 청소도 안 돼 있었어요. 너무 실망이에요", "expected": {"intent": "complaint", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": null, "handoff": true}}
+{"id": 120, "message": "무료 취소는 언제까지 돼요?", "expected": {"intent": "policy_question", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": "cancellation", "handoff": false}}
+{"id": 121, "message": "반려견 동반 가능한 지점 있나요?", "expected": {"intent": "amenity_question", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": "pets", "handoff": false}}
+{"id": 122, "message": "東京のホテル、2月10日から3泊空いてますか？大人1名です", "expected": {"intent": "availability", "hotel": "TYO", "check_in": "2027-02-10", "nights": 3, "guests": 1, "topic": null, "handoff": false}}
+{"id": 123, "message": "大阪のホテルの朝食は何時からですか", "expected": {"intent": "amenity_question", "hotel": "OSA", "check_in": null, "nights": null, "guests": null, "topic": "breakfast", "handoff": false}}
+{"id": 124, "message": "ソウルのホテルは何時にチェックアウトですか？", "expected": {"intent": "policy_question", "hotel": "SEL", "check_in": null, "nights": null, "guests": null, "topic": "check_out", "handoff": false}}
+{"id": 125, "message": "予約の人数を変更したいです", "expected": {"intent": "booking_change", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": null, "handoff": true}}
+{"id": 126, "message": "シンガポールのホテルの駐車料金はいくらですか？", "expected": {"intent": "amenity_question", "hotel": "SIN", "check_in": null, "nights": null, "guests": null, "topic": "parking", "handoff": false}}
+{"id": 127, "message": "スタッフの対応が最悪でした。返金してください", "expected": {"intent": "complaint", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": null, "handoff": true}}
+{"id": 128, "message": "子連れで泊まれますか？エキストラベッドはありますか", "expected": {"intent": "policy_question", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": "children", "handoff": false}}
+{"id": 129, "message": "ムンバイ 3月3日 1泊 いくら？", "expected": {"intent": "price", "hotel": "BOM", "check_in": "2027-03-03", "nights": 1, "guests": null, "topic": null, "handoff": false}}
+{"id": 130, "message": "近くにおすすめのレストランはありますか？", "expected": {"intent": "other", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": null, "handoff": false}}

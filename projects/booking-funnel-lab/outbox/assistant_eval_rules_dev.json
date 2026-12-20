@@ -1,0 +1,460 @@
+{
+ "parser": "rules",
+ "split": "dev",
+ "cases": 45,
+ "all_fields_correct": 0.9111111111111111,
+ "field_accuracy": {
+  "intent": 0.9333333333333333,
+  "hotel": 0.9777777777777777,
+  "check_in": 0.9555555555555556,
+  "nights": 1.0,
+  "guests": 1.0,
+  "topic": 0.9777777777777777,
+  "handoff": 1.0
+ },
+ "by_language": {
+  "en": 0.8,
+  "ko": 0.9333333333333333,
+  "ja": 1.0
+ },
+ "handoff_accuracy": 1.0,
+ "handoff_recall": 1.0,
+ "handoff_needed": 6,
+ "false_handoffs": 0,
+ "replies_with_invented_numbers": 0,
+ "invented": [],
+ "misses": [
+  {
+   "id": 3,
+   "message": "What time is check-in in Singapore?",
+   "ok": false,
+   "wrong": [
+    "intent",
+    "topic"
+   ],
+   "parsed": {
+    "intent": "other",
+    "hotel": "SIN",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "language": "en",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "policy_question",
+    "hotel": "SIN",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "check_in",
+    "handoff": false
+   },
+   "reply": "I can't answer that reliably. I've passed it to our team, who will reply by email."
+  },
+  {
+   "id": 8,
+   "message": "I need to change my booking at Seoul to March 3",
+   "ok": false,
+   "wrong": [
+    "check_in"
+   ],
+   "parsed": {
+    "intent": "booking_change",
+    "hotel": "SEL",
+    "check_in": "2027-03-03",
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "language": "en",
+    "handoff": true
+   },
+   "expected": {
+    "intent": "booking_change",
+    "hotel": "SEL",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "handoff": true
+   },
+   "reply": "I'm sorry about this. I've passed your message to our guest relations team, who will reply by email within 2 hours."
+  },
+  {
+   "id": 12,
+   "message": "Rooms near Ginza next Friday for 3 nights?",
+   "ok": false,
+   "wrong": [
+    "intent",
+    "hotel",
+    "check_in"
+   ],
+   "parsed": {
+    "intent": "other",
+    "hotel": null,
+    "check_in": null,
+    "nights": 3,
+    "guests": null,
+    "topic": null,
+    "language": "en",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "availability",
+    "hotel": "TYO",
+    "check_in": "2026-12-25",
+    "nights": 3,
+    "guests": null,
+    "topic": null,
+    "handoff": false
+   },
+   "reply": "I can't answer that reliably. I've passed it to our team, who will reply by email."
+  },
+  {
+   "id": 28,
+   "message": "싱가포르 호텔 3월 1일 3박 성인 4명 가능한가요?",
+   "ok": false,
+   "wrong": [
+    "intent"
+   ],
+   "parsed": {
+    "intent": "other",
+    "hotel": "SIN",
+    "check_in": "2027-03-01",
+    "nights": 3,
+    "guests": 4,
+    "topic": null,
+    "language": "ko",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "availability",
+    "hotel": "SIN",
+    "check_in": "2027-03-01",
+    "nights": 3,
+    "guests": 4,
+    "topic": null,
+    "handoff": false
+   },
+   "reply": "정확히 답하기 어려운 질문이라 담당 팀에 전달했습니다. 이메일로 답변드리겠습니다."
+  }
+ ],
+ "examples": [
+  {
+   "id": 1,
+   "message": "Is there parking at the Osaka hotel?",
+   "ok": true,
+   "wrong": [],
+   "parsed": {
+    "intent": "amenity_question",
+    "hotel": "OSA",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "parking",
+    "language": "en",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "amenity_question",
+    "hotel": "OSA",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "parking",
+    "handoff": false
+   },
+   "reply": "Harbour & Pine Osaka Namba: On-site, JPY 2,500 per night, 20 spaces, first come first served"
+  },
+  {
+   "id": 2,
+   "message": "Any rooms in Tokyo on Jan 15 for 2 nights, 2 adults?",
+   "ok": true,
+   "wrong": [],
+   "parsed": {
+    "intent": "availability",
+    "hotel": "TYO",
+    "check_in": "2027-01-15",
+    "nights": 2,
+    "guests": 2,
+    "topic": null,
+    "language": "en",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "availability",
+    "hotel": "TYO",
+    "check_in": "2027-01-15",
+    "nights": 2,
+    "guests": 2,
+    "topic": null,
+    "handoff": false
+   },
+   "reply": "Harbour & Pine Tokyo Ginza, 2027-01-15 for 2 night(s): Superior Double (4 left), Deluxe Twin (2 left), Corner Suite (2 left). Flexible rate USD 286/night (free cancellation until 18:00 the day before), advance purchase USD 243/night (non-refundable). Total for 2 night(s): USD 572 or USD 486."
+  },
+  {
+   "id": 3,
+   "message": "What time is check-in in Singapore?",
+   "ok": false,
+   "wrong": [
+    "intent",
+    "topic"
+   ],
+   "parsed": {
+    "intent": "other",
+    "hotel": "SIN",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "language": "en",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "policy_question",
+    "hotel": "SIN",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "check_in",
+    "handoff": false
+   },
+   "reply": "I can't answer that reliably. I've passed it to our team, who will reply by email."
+  },
+  {
+   "id": 4,
+   "message": "How much is a night in Bangkok on 2027-02-06?",
+   "ok": true,
+   "wrong": [],
+   "parsed": {
+    "intent": "price",
+    "hotel": "BKK",
+    "check_in": "2027-02-06",
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "language": "en",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "price",
+    "hotel": "BKK",
+    "check_in": "2027-02-06",
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "handoff": false
+   },
+   "reply": "Harbour & Pine Bangkok Riverside, 2027-02-06 for 1 night(s): Deluxe River View (5 left), Deluxe Twin (4 left), Family Room (5 left). Flexible rate USD 143/night (free cancellation until 18:00 the day before), advance purchase USD 122/night (non-refundable). Total for 1 night(s): USD 143 or USD 122."
+  },
+  {
+   "id": 5,
+   "message": "Can I bring my dog to the Osaka Namba hotel?",
+   "ok": true,
+   "wrong": [],
+   "parsed": {
+    "intent": "amenity_question",
+    "hotel": "OSA",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "pets",
+    "language": "en",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "amenity_question",
+    "hotel": "OSA",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "pets",
+    "handoff": false
+   },
+   "reply": "Harbour & Pine Osaka Namba: Small dogs under 10 kg in 4 pet rooms, JPY 5,000 per night"
+  },
+  {
+   "id": 6,
+   "message": "What's your cancellation policy?",
+   "ok": true,
+   "wrong": [],
+   "parsed": {
+    "intent": "policy_question",
+    "hotel": null,
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "cancellation",
+    "language": "en",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "policy_question",
+    "hotel": null,
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "cancellation",
+    "handoff": false
+   },
+   "reply": "Flexible rate: free cancellation until 18:00 local time the day before arrival. Advance purchase rate: non-refundable, about 15% cheaper."
+  },
+  {
+   "id": 16,
+   "message": "오사카 호텔 주차 되나요?",
+   "ok": true,
+   "wrong": [],
+   "parsed": {
+    "intent": "amenity_question",
+    "hotel": "OSA",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "parking",
+    "language": "ko",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "amenity_question",
+    "hotel": "OSA",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "parking",
+    "handoff": false
+   },
+   "reply": "Harbour & Pine Osaka Namba: On-site, JPY 2,500 per night, 20 spaces, first come first served"
+  },
+  {
+   "id": 17,
+   "message": "도쿄 호텔 1월 15일부터 2박, 2명 방 있나요?",
+   "ok": true,
+   "wrong": [],
+   "parsed": {
+    "intent": "availability",
+    "hotel": "TYO",
+    "check_in": "2027-01-15",
+    "nights": 2,
+    "guests": 2,
+    "topic": null,
+    "language": "ko",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "availability",
+    "hotel": "TYO",
+    "check_in": "2027-01-15",
+    "nights": 2,
+    "guests": 2,
+    "topic": null,
+    "handoff": false
+   },
+   "reply": "Harbour & Pine Tokyo Ginza, 2027-01-15부터 2박: Superior Double (4실 남음), Deluxe Twin (2실 남음), Corner Suite (2실 남음). 자유 취소 요금 1박 USD 286(전날 18시까지 무료 취소), 사전 결제 요금 1박 USD 243(환불 불가). 2박 합계 USD 572 또는 USD 486입니다."
+  },
+  {
+   "id": 18,
+   "message": "싱가포르 체크인 시간이 몇 시예요?",
+   "ok": true,
+   "wrong": [],
+   "parsed": {
+    "intent": "policy_question",
+    "hotel": "SIN",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "check_in",
+    "language": "ko",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "policy_question",
+    "hotel": "SIN",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "check_in",
+    "handoff": false
+   },
+   "reply": "Harbour & Pine Singapore Marina: 15:00"
+  },
+  {
+   "id": 31,
+   "message": "大阪のホテルに駐車場はありますか？",
+   "ok": true,
+   "wrong": [],
+   "parsed": {
+    "intent": "amenity_question",
+    "hotel": "OSA",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "parking",
+    "language": "ja",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "amenity_question",
+    "hotel": "OSA",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "parking",
+    "handoff": false
+   },
+   "reply": "Harbour & Pine Osaka Namba：On-site, JPY 2,500 per night, 20 spaces, first come first served"
+  },
+  {
+   "id": 32,
+   "message": "東京 1月15日から2泊、2名で空室ありますか？",
+   "ok": true,
+   "wrong": [],
+   "parsed": {
+    "intent": "availability",
+    "hotel": "TYO",
+    "check_in": "2027-01-15",
+    "nights": 2,
+    "guests": 2,
+    "topic": null,
+    "language": "ja",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "availability",
+    "hotel": "TYO",
+    "check_in": "2027-01-15",
+    "nights": 2,
+    "guests": 2,
+    "topic": null,
+    "handoff": false
+   },
+   "reply": "Harbour & Pine Tokyo Ginza、2027-01-15から2泊：Superior Double（残り4室）, Deluxe Twin（残り2室）, Corner Suite（残り2室）。 フレキシブル料金 1泊 USD 286（前日18時まで無料キャンセル）、事前決済料金 1泊 USD 243（返金不可）。2泊の合計は USD 572 または USD 486 です。"
+  },
+  {
+   "id": 33,
+   "message": "シンガポールのチェックインは何時ですか？",
+   "ok": true,
+   "wrong": [],
+   "parsed": {
+    "intent": "policy_question",
+    "hotel": "SIN",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "check_in",
+    "language": "ja",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "policy_question",
+    "hotel": "SIN",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "check_in",
+    "handoff": false
+   },
+   "reply": "Harbour & Pine Singapore Marina：15:00"
+  }
+ ]
+}

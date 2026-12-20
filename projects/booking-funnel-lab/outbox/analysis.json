@@ -1,0 +1,393 @@
+{
+ "dq": {
+  "duplicates": [
+   {
+    "market": "IN",
+    "platform": "app_ios",
+    "event": "search",
+    "duplicate_events": 896,
+    "first_seen": "2026-11-16"
+   }
+  ],
+  "bots": [
+   {
+    "user_agent": "python-requests/2.31",
+    "referrer": "dealsaggregator.example",
+    "sessions": 7109,
+    "first_day": "2026-12-07",
+    "last_day": "2026-12-13",
+    "share_landing_only": 1.0
+   }
+  ],
+  "in_ios_search_per_session": [
+   {
+    "after": false,
+    "searches_per_session": 0.665389527458493
+   },
+   {
+    "after": true,
+    "searches_per_session": 1.3637747336377473
+   }
+  ],
+  "sg_bot_week": {
+   "reported_conversion": 0.01911121344692609,
+   "human_conversion": 0.10526315789473684,
+   "bot_share": 0.8184434722542022
+  }
+ },
+ "volume": {
+  "raw_events": 231466,
+  "raw_sessions": 90011,
+  "clean_sessions": 82902,
+  "bot_sessions": 7109,
+  "duplicate_events": 896
+ },
+ "funnel": {
+  "all": [
+   {
+    "segment": "all",
+    "sessions": 82902,
+    "search": 0.6229,
+    "rooms_view": 0.4864,
+    "rate_select": 0.2225,
+    "guest_details": 0.1423,
+    "payment": 0.1045,
+    "booked": 0.0896,
+    "revenue": 3278326.15
+   }
+  ],
+  "market": [
+   {
+    "segment": "KR",
+    "sessions": 19789,
+    "search": 0.6134,
+    "rooms_view": 0.4753,
+    "rate_select": 0.1998,
+    "guest_details": 0.128,
+    "payment": 0.0949,
+    "booked": 0.0809,
+    "revenue": 739661.01
+   },
+   {
+    "segment": "JP",
+    "sessions": 18280,
+    "search": 0.6316,
+    "rooms_view": 0.4898,
+    "rate_select": 0.2281,
+    "guest_details": 0.1452,
+    "payment": 0.1087,
+    "booked": 0.0922,
+    "revenue": 723760.7
+   },
+   {
+    "segment": "IN",
+    "sessions": 13318,
+    "search": 0.6192,
+    "rooms_view": 0.4896,
+    "rate_select": 0.2304,
+    "guest_details": 0.1462,
+    "payment": 0.1068,
+    "booked": 0.0915,
+    "revenue": 469624.48
+   },
+   {
+    "segment": "SG",
+    "sessions": 11749,
+    "search": 0.6267,
+    "rooms_view": 0.4911,
+    "rate_select": 0.2321,
+    "guest_details": 0.1482,
+    "payment": 0.1078,
+    "booked": 0.0943,
+    "revenue": 458886.14
+   },
+   {
+    "segment": "TH",
+    "sessions": 9922,
+    "search": 0.6217,
+    "rooms_view": 0.4882,
+    "rate_select": 0.2286,
+    "guest_details": 0.144,
+    "payment": 0.1032,
+    "booked": 0.088,
+    "revenue": 449728.65
+   },
+   {
+    "segment": "AU",
+    "sessions": 9844,
+    "search": 0.6276,
+    "rooms_view": 0.4908,
+    "rate_select": 0.2295,
+    "guest_details": 0.1514,
+    "payment": 0.1099,
+    "booked": 0.0958,
+    "revenue": 436665.17
+   }
+  ],
+  "platform": [
+   {
+    "segment": "web_mobile",
+    "sessions": 32670,
+    "search": 0.578,
+    "rooms_view": 0.4526,
+    "rate_select": 0.1899,
+    "guest_details": 0.1137,
+    "payment": 0.0842,
+    "booked": 0.0718,
+    "revenue": 1044434.16
+   },
+   {
+    "segment": "web_desktop",
+    "sessions": 23508,
+    "search": 0.6553,
+    "rooms_view": 0.5095,
+    "rate_select": 0.248,
+    "guest_details": 0.1677,
+    "payment": 0.1224,
+    "booked": 0.1055,
+    "revenue": 1104311.41
+   },
+   {
+    "segment": "app_ios",
+    "sessions": 13784,
+    "search": 0.6743,
+    "rooms_view": 0.5258,
+    "rate_select": 0.2589,
+    "guest_details": 0.1727,
+    "payment": 0.1266,
+    "booked": 0.1099,
+    "revenue": 655708.35
+   },
+   {
+    "segment": "app_android",
+    "sessions": 12940,
+    "search": 0.6226,
+    "rooms_view": 0.488,
+    "rate_select": 0.2194,
+    "guest_details": 0.1358,
+    "payment": 0.0995,
+    "booked": 0.0841,
+    "revenue": 473872.23
+   }
+  ]
+ },
+ "anomalies": [
+  {
+   "market": "IN",
+   "platform": "web_mobile",
+   "week": 3,
+   "week_start": "2026-11-16",
+   "baseline": 0.897,
+   "observed": 0.741,
+   "p": 0.0009215010235635499,
+   "n": 54,
+   "status": "watch"
+  },
+  {
+   "market": "JP",
+   "platform": "app_android",
+   "week": 5,
+   "week_start": "2026-11-30",
+   "baseline": 0.909,
+   "observed": 0.5,
+   "p": 1.0586650764017078e-08,
+   "n": 30,
+   "status": "confirmed"
+  },
+  {
+   "market": "JP",
+   "platform": "app_android",
+   "week": 6,
+   "week_start": "2026-12-07",
+   "baseline": 0.849,
+   "observed": 0.528,
+   "p": 5.285389673622735e-06,
+   "n": 36,
+   "status": "confirmed"
+  },
+  {
+   "market": "JP",
+   "platform": "app_android",
+   "week": 7,
+   "week_start": "2026-12-14",
+   "baseline": 0.801,
+   "observed": 0.545,
+   "p": 0.0008019482476431903,
+   "n": 33,
+   "status": "continuing"
+  },
+  {
+   "market": "KR",
+   "platform": "app_android",
+   "week": 3,
+   "week_start": "2026-11-16",
+   "baseline": 0.943,
+   "observed": 0.727,
+   "p": 6.811210941371668e-05,
+   "n": 33,
+   "status": "watch"
+  }
+ ],
+ "localisation": [
+  {
+   "market": "JP",
+   "page_lang": "en",
+   "page": "English only",
+   "rooms_views": 8954,
+   "to_rate_select": 0.4656
+  },
+  {
+   "market": "KR",
+   "page_lang": "en",
+   "page": "English only",
+   "rooms_views": 4669,
+   "to_rate_select": 0.3772
+  },
+  {
+   "market": "KR",
+   "page_lang": "ko",
+   "page": "own language",
+   "rooms_views": 4737,
+   "to_rate_select": 0.4627
+  }
+ ],
+ "localisation_test": {
+  "a": 0.4627401308845261,
+  "b": 0.3771685585778539,
+  "diff": -0.08557157230667217,
+  "rel": -0.18492360310981115,
+  "lo": -0.10544370735226286,
+  "hi": -0.06569943726108149,
+  "p": 0.0
+ },
+ "experiment": {
+  "srm_p": 0.6349803620728603,
+  "primary_rooms_to_rate": {
+   "a": 0.4623058823529412,
+   "b": 0.4707792207792208,
+   "diff": 0.00847333842627962,
+   "rel": 0.018328424425737122,
+   "lo": -0.004990496896418731,
+   "hi": 0.02193717374897797,
+   "p": 0.21739922484737217
+  },
+  "booking_conversion": {
+   "a": 0.09011292924637013,
+   "b": 0.09094246122786089,
+   "diff": 0.0008295319814907581,
+   "rel": 0.009205471272860422,
+   "lo": -0.004564089434129027,
+   "hi": 0.006223153397110544,
+   "p": 0.7630772327098732
+  },
+  "revenue_per_session": {
+   "A": 40.34120073749715,
+   "B": 40.35246031017722
+  },
+  "counts": [
+   {
+    "variant": "A",
+    "sessions": 21695,
+    "rooms_views": 10625,
+    "rate_selects": 4912,
+    "bookings": 1955,
+    "revenue": 875202.3500000006
+   },
+   {
+    "variant": "B",
+    "sessions": 21794,
+    "rooms_views": 10472,
+    "rate_selects": 4930,
+    "bookings": 1982,
+    "revenue": 879441.5200000023
+   }
+  ],
+  "power": {
+   "n_per_arm": 10548,
+   "mde_abs": 0.019222962600133953,
+   "mde_rel": 0.04158061433762688,
+   "n_needed_6pct": 5066,
+   "n_needed_3pct": 20264,
+   "days_run": 28,
+   "days_needed_3pct": 54,
+   "power_at_6pct": 0.9812530199422614
+  }
+ },
+ "chat": [
+  {
+   "view": "flag: chat enabled",
+   "grp": "0",
+   "at_rate": 4722,
+   "rate_to_details": 0.6203,
+   "booked": 0.0842
+  },
+  {
+   "view": "flag: chat enabled",
+   "grp": "1",
+   "at_rate": 4590,
+   "rate_to_details": 0.6645,
+   "booked": 0.0892
+  },
+  {
+   "view": "naive: opened chat",
+   "grp": "0",
+   "at_rate": 8319,
+   "rate_to_details": 0.6381,
+   "booked": 0.0812
+  },
+  {
+   "view": "naive: opened chat",
+   "grp": "1",
+   "at_rate": 993,
+   "rate_to_details": 0.6757,
+   "booked": 0.1853
+  }
+ ],
+ "chat_flag_test": {
+  "a": 0.620288013553579,
+  "b": 0.664488017429194,
+  "diff": 0.04420000387561496,
+  "rel": 0.07125722714259264,
+  "lo": 0.024752391706227922,
+  "hi": 0.06364761604500199,
+  "p": 8.66057402126863e-06
+ },
+ "chat_naive_booked_ratio": 2.280670282800665,
+ "validation": [
+  {
+   "issue": "JP Android payment bug (from 2026-11-30)",
+   "caught": true,
+   "detail": "first alert week starting 2026-11-30",
+   "false_alerts": [],
+   "watch": [
+    "IN web_mobile",
+    "KR app_android"
+   ]
+  },
+  {
+   "issue": "IN iOS duplicate search events (from 2026-11-16)",
+   "caught": true,
+   "detail": "896 duplicates found, 896 planted"
+  },
+  {
+   "issue": "SG bot referral spike (2026-12-07..13)",
+   "caught": true,
+   "detail": "7109 bot sessions removed, 7109 planted"
+  },
+  {
+   "issue": "KR English-only room pages",
+   "caught": 1.0,
+   "detail": "estimated x0.82 vs true x0.78"
+  },
+  {
+   "issue": "A/B: total price up front",
+   "caught": 0.0,
+   "detail": "estimated +1.8% vs true +6%. Missed: at this sample a true +6% is caught 98% of the time, and this run landed low. The report does not claim 'no effect'; it asks to keep running"
+  },
+  {
+   "issue": "AI chat effect (randomised flag)",
+   "caught": 1.0,
+   "detail": "estimated +7.1% vs true +5%; naive booked ratio x2.3"
+  }
+ ]
+}

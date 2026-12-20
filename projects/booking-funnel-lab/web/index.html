@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direct Booking Lab — funnel health and an AI booking assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0f1214);--card:light-dark(#fff,#171b1e);--ink:light-dark(#16181b,#e9ecee);--mute:light-dark(#5e646b,#9aa3aa);
+--rule:light-dark(#e3e1dc,#2a3035);--acc:light-dark(#0e5a63,#5fb6bd);--acc2:light-dark(#b0461a,#ef8a57);--good:light-dark(#2f6b2f,#7fc47f);--bad:light-dark(#b0301f,#ef7a6a);
+--soft:light-dark(#eef4f4,#162527);--warn:light-dark(#fff4e8,#2d2218)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(22px,4vw,56px) max(5vw,16px)}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;margin:0;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,48px);letter-spacing:-.01em} h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}
+.kicker{font:600 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.lede{color:var(--mute);max-width:68ch;margin:12px 0 0;font-size:17px}
+.note{font-size:13px;color:var(--mute)}
+section{margin-top:52px}
+.sub{color:var(--mute);max-width:72ch;margin:0 0 18px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:860px){.g4,.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.g4,.g3{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px 20px}
+.card h3{margin:0 0 6px;font:600 16px/1.35 Inter}
+.big{font:700 30px/1.1 Inter;letter-spacing:-.01em}
+.tag{display:inline-block;font:600 11px Inter;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 9px;margin-bottom:8px}
+.t-dq{background:var(--warn);color:var(--acc2)}.t-bug{background:light-dark(#fdeceb,#2c1917);color:var(--bad)}.t-opp{background:var(--soft);color:var(--acc)}.t-test{background:light-dark(#eef0fb,#1b1e2c);color:light-dark(#3a47a8,#9aa6f0)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:999px;font:500 13px Inter;min-height:36px;padding:0 14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+svg text{font-family:Inter,sans-serif}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl th{font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.ok{color:var(--good);font-weight:600}.no{color:var(--bad);font-weight:600}
+.msg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px}
+@media(max-width:760px){.msg{grid-template-columns:minmax(0,1fr)}}
+.bubble{background:var(--soft);border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:15px}
+.reply{background:var(--card);border:1px solid var(--rule);border-radius:14px 14px 4px 14px;padding:12px 14px;font-size:14.5px}
+pre{font:12.5px/1.5 "JetBrains Mono",monospace;background:light-dark(#f4f3ef,#111517);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;margin:10px 0 0;white-space:pre-wrap;word-break:break-word}
+.sel{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.sel button{border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:8px;font:500 12.5px Inter;min-height:34px;padding:0 10px;cursor:pointer;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sel button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.map td:first-child{font-weight:500;width:42%}
+footer{margin-top:56px;border-top:1px solid var(--rule);padding-top:18px;color:var(--mute);font-size:13px}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Hotel AI portfolio · Peter (Yousok) Joun</div>
+  <h1>Direct Booking Lab</h1>
+  <p class="lede">Eight weeks of website data for a fictional hotel brand in Asia Pacific. I explored it with SQL and Python, found what was broken, read the experiments, and built an AI booking assistant that answers in English, Korean and Japanese — then measured where it fails.</p>
+  <p class="note">Harbour &amp; Pine Hotels is fictional. Every number on this page comes from synthetic data with problems planted on purpose, and the analysis is checked against them.</p>
+
+  <section>
+    <div class="grid g4" id="kpis"></div>
+  </section>
+
+  <section>
+    <h2>1 · The funnel</h2>
+    <p class="sub">Share of sessions reaching each step, after removing bots and duplicate events. Pick a market or platform.</p>
+    <div class="chips" id="seg"></div>
+    <div class="card"><svg id="funnel" width="100%" height="300" role="img" aria-label="Booking funnel"></svg></div>
+  </section>
+
+  <section>
+    <h2>2 · What the data said</h2>
+    <p class="sub">Six findings, from "fix the data first" to "something broke" to "worth testing".</p>
+    <div class="grid g3" id="finds"></div>
+  </section>
+
+  <section>
+    <h2>3 · Something broke: JP Android payments</h2>
+    <p class="sub">Payment → booking, per week. One cell fell off a cliff the week of 30 November and stayed down; nothing else moved. That pattern points at a release, not demand.</p>
+    <div class="card"><svg id="line" width="100%" height="280" role="img" aria-label="Weekly payment to booking rate"></svg></div>
+  </section>
+
+  <section>
+    <h2>4 · Reading the experiments honestly</h2>
+    <div class="grid g2">
+      <div class="card" id="ab"></div>
+      <div class="card" id="chat"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>5 · AI booking assistant</h2>
+    <p class="sub">The model only reads the message and fills a fixed form (intent, hotel, dates, nights, guests, topic, language, hand-off). Facts come from tools — knowledge base, availability, price — so it can't invent a price or a policy. Complaints and changes to a booking go to a person.</p>
+    <div class="grid g4" id="scores"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="note" style="margin-bottom:8px">Held-out messages — written after the rules were frozen, the way guests actually type.</div>
+      <div class="sel" id="exsel"></div>
+      <div id="ex"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>6 · Did the analysis find what was planted?</h2>
+    <p class="sub">The data generator writes down the truth. This table is rebuilt on every run — including the miss.</p>
+    <div class="card"><table class="tbl" id="val"></table></div>
+  </section>
+
+  <section>
+    <h2>How this maps to a hotel AI &amp; data product role</h2>
+    <div class="card"><table class="tbl map" id="map"></table></div>
+  </section>
+
+  <footer>
+    Code, SQL, PRD and build log: <a href="https://github.com/nicepeter1/hotel-ai-portfolio/tree/main/projects/booking-funnel-lab">github.com/nicepeter1/hotel-ai-portfolio</a><br>
+    All data is public or synthetic. Built and tested without any guest, hotel or company data.<br>
+    모든 데이터는 공공 데이터 및 가상 데이터로 만들고 테스트했습니다.
+  </footer>
+</div>
+<script>
+const D={"funnel": {"KR": {"search": 0.6134, "rooms_view": 0.4753, "rate_select": 0.1998, "guest_details": 0.128, "payment": 0.0949, "booked": 0.0809, "sessions": 19789}, "JP": {"search": 0.6316, "rooms_view": 0.4898, "rate_select": 0.2281, "guest_details": 0.1452, "payment": 0.1087, "booked": 0.0922, "sessions": 18280}, "IN": {"search": 0.6192, "rooms_view": 0.4896, "rate_select": 0.2304, "guest_details": 0.1462, "payment": 0.1068, "booked": 0.0915, "sessions": 13318}, "SG": {"search": 0.6267, "rooms_view": 0.4911, "rate_select": 0.2321, "guest_details": 0.1482, "payment": 0.1078, "booked": 0.0943, "sessions": 11749}, "TH": {"search": 0.6217, "rooms_view": 0.4882, "rate_select": 0.2286, "guest_details": 0.144, "payment": 0.1032, "booked": 0.088, "sessions": 9922}, "AU": {"search": 0.6276, "rooms_view": 0.4908, "rate_select": 0.2295, "guest_details": 0.1514, "payment": 0.1099, "booked": 0.0958, "sessions": 9844}, "web_mobile": {"search": 0.578, "rooms_view": 0.4526, "rate_select": 0.1899, "guest_details": 0.1137, "payment": 0.0842, "booked": 0.0718, "sessions": 32670}, "web_desktop": {"search": 0.6553, "rooms_view": 0.5095, "rate_select": 0.248, "guest_details": 0.1677, "payment": 0.1224, "booked": 0.1055, "sessions": 23508}, "app_ios": {"search": 0.6743, "rooms_view": 0.5258, "rate_select": 0.2589, "guest_details": 0.1727, "payment": 0.1266, "booked": 0.1099, "sessions": 13784}, "app_android": {"search": 0.6226, "rooms_view": 0.488, "rate_select": 0.2194, "guest_details": 0.1358, "payment": 0.0995, "booked": 0.0841, "sessions": 12940}, "all": {"search": 0.6229, "rooms_view": 0.4864, "rate_select": 0.2225, "guest_details": 0.1423, "payment": 0.1045, "booked": 0.0896, "sessions": 82902}}, "series": {"All other cells": [{"week": 0, "rate": 0.862, "n": 930}, {"week": 1, "rate": 0.867, "n": 923}, {"week": 2, "rate": 0.889, "n": 1040}, {"week": 3, "rate": 0.852, "n": 991}, {"week": 4, "rate": 0.848, "n": 1146}, {"week": 5, "rate": 0.843, "n": 1107}, {"week": 6, "rate": 0.865, "n": 1159}, {"week": 7, "rate": 0.862, "n": 1090}], "JP Android app": [{"week": 0, "rate": 0.852, "n": 27}, {"week": 1, "rate": 0.971, "n": 35}, {"week": 2, "rate": 0.944, "n": 36}, {"week": 3, "rate": 0.857, "n": 35}, {"week": 4, "rate": 0.905, "n": 42}, {"week": 5, "rate": 0.5, "n": 30}, {"week": 6, "rate": 0.528, "n": 36}, {"week": 7, "rate": 0.545, "n": 33}]}, "volume": {"raw_events": 231466, "raw_sessions": 90011, "clean_sessions": 82902, "bot_sessions": 7109, "duplicate_events": 896}, "dq": {"sg": {"reported_conversion": 0.01911121344692609, "human_conversion": 0.10526315789473684, "bot_share": 0.8184434722542022}, "in_ios": [{"after": false, "searches_per_session": 0.665389527458493}, {"after": true, "searches_per_session": 1.3637747336377473}]}, "anomalies": [{"market": "IN", "platform": "web_mobile", "week": 3, "week_start": "2026-11-16", "baseline": 0.897, "observed": 0.741, "p": 0.0009215010235635499, "n": 54, "status": "watch"}, {"market": "JP", "platform": "app_android", "week": 5, "week_start": "2026-11-30", "baseline": 0.909, "observed": 0.5, "p": 1.0586650764017078e-08, "n": 30, "status": "confirmed"}, {"market": "JP", "platform": "app_android", "week": 6, "week_start": "2026-12-07", "baseline": 0.849, "observed": 0.528, "p": 5.285389673622735e-06, "n": 36, "status": "confirmed"}, {"market": "JP", "platform": "app_android", "week": 7, "week_start": "2026-12-14", "baseline": 0.801, "observed": 0.545, "p": 0.0008019482476431903, "n": 33, "status": "continuing"}, {"market": "KR", "platform": "app_android", "week": 3, "week_start": "2026-11-16", "baseline": 0.943, "observed": 0.727, "p": 6.811210941371668e-05, "n": 33, "status": "watch"}], "localisation": {"a": 0.4627401308845261, "b": 0.3771685585778539, "diff": -0.08557157230667217, "rel": -0.18492360310981115, "lo": -0.10544370735226286, "hi": -0.06569943726108149, "p": 0.0}, "experiment": {"srm_p": 0.6349803620728603, "primary_rooms_to_rate": {"a": 0.4623058823529412, "b": 0.4707792207792208, "diff": 0.00847333842627962, "rel": 0.018328424425737122, "lo": -0.004990496896418731, "hi": 0.02193717374897797, "p": 0.21739922484737217}, "booking_conversion": {"a": 0.09011292924637013, "b": 0.09094246122786089, "diff": 0.0008295319814907581, "rel": 0.009205471272860422, "lo": -0.004564089434129027, "hi": 0.006223153397110544, "p": 0.7630772327098732}, "revenue_per_session": {"A": 40.34120073749715, "B": 40.35246031017722}, "counts": [{"variant": "A", "sessions": 21695, "rooms_views": 10625, "rate_selects": 4912, "bookings": 1955, "revenue": 875202.3500000006}, {"variant": "B", "sessions": 21794, "rooms_views": 10472, "rate_selects": 4930, "bookings": 1982, "revenue": 879441.5200000023}], "power": {"n_per_arm": 10548, "mde_abs": 0.019222962600133953, "mde_rel": 0.04158061433762688, "n_needed_6pct": 5066, "n_needed_3pct": 20264, "days_run": 28, "days_needed_3pct": 54, "power_at_6pct": 0.9812530199422614}}, "chat": {"a": 0.620288013553579, "b": 0.664488017429194, "diff": 0.04420000387561496, "rel": 0.07125722714259264, "lo": 0.024752391706227922, "hi": 0.06364761604500199, "p": 8.66057402126863e-06}, "chat_naive": 2.280670282800665, "validation": [{"issue": "JP Android payment bug (from 2026-11-30)", "caught": true, "detail": "first alert week starting 2026-11-30", "false_alerts": [], "watch": ["IN web_mobile", "KR app_android"]}, {"issue": "IN iOS duplicate search events (from 2026-11-16)", "caught": true, "detail": "896 duplicates found, 896 planted"}, {"issue": "SG bot referral spike (2026-12-07..13)", "caught": true, "detail": "7109 bot sessions removed, 7109 planted"}, {"issue": "KR English-only room pages", "caught": 1.0, "detail": "estimated x0.82 vs true x0.78"}, {"issue": "A/B: total price up front", "caught": 0.0, "detail": "estimated +1.8% vs true +6%. Missed: at this sample a true +6% is caught 98% of the time, and this run landed low. The report does not claim 'no effect'; it asks to keep running"}, {"issue": "AI chat effect (randomised flag)", "caught": 1.0, "detail": "estimated +7.1% vs true +5%; naive booked ratio x2.3"}], "assistant": {"rules": {"dev": {"all_fields_correct": 0.9111111111111111, "field_accuracy": {"intent": 0.9333333333333333, "hotel": 0.9777777777777777, "check_in": 0.9555555555555556, "nights": 1.0, "guests": 1.0, "topic": 0.9777777777777777, "handoff": 1.0}, "handoff_recall": 1.0, "handoff_needed": 6, "replies_with_invented_numbers": 0, "cases": 45}, "heldout": {"all_fields_correct": 0.5333333333333333, "field_accuracy": {"intent": 0.6333333333333333, "hotel": 0.9333333333333333, "check_in": 1.0, "nights": 0.9666666666666667, "guests": 0.9, "topic": 0.7666666666666667, "handoff": 0.8666666666666667}, "handoff_recall": 0.3333333333333333, "handoff_needed": 6, "replies_with_invented_numbers": 0, "cases": 30}}, "llm": {}, "examples": [{"id": 101, "message": "hi! do you guys have a car park at namba?", "parsed": {"intent": "amenity_question", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": "parking", "language": "en", "handoff": false}, "expected": {"intent": "amenity_question", "hotel": "OSA", "check_in": null, "nights": null, "guests": null, "topic": "parking", "handoff": false}, "reply": "Which hotel are you asking about? We have Seoul, Tokyo, Osaka, Mumbai, Singapore and Bangkok.", "ok": false, "wrong": ["hotel"]}, {"id": 102, "message": "Looking for a room in Singapore 14 Feb, two nights, me and my wife", "parsed": {"intent": "other", "hotel": "SIN", "check_in": "2027-02-14", "nights": null, "guests": null, "topic": null, "language": "en", "handoff": false}, "expected": {"intent": "availability", "hotel": "SIN", "check_in": "2027-02-14", "nights": 2, "guests": 2, "topic": null, "handoff": false}, "reply": "I can't answer that reliably. I've passed it to our team, who will reply by email.", "ok": false, "wrong": ["intent", "nights", "guests"]}, {"id": 103, "message": "what time can we get into the room in bangkok", "parsed": {"intent": "other", "hotel": "BKK", "check_in": null, "nights": null, "guests": null, "topic": null, "language": "en", "handoff": false}, "expected": {"intent": "policy_question", "hotel": "BKK", "check_in": null, "nights": null, "guests": null, "topic": "check_in", "handoff": false}, "reply": "I can't answer that reliably. I've passed it to our team, who will reply by email.", "ok": false, "wrong": ["intent", "topic"]}, {"id": 104, "message": "Mumbai rate for 2027-01-20 please", "parsed": {"intent": "price", "hotel": "BOM", "check_in": "2027-01-20", "nights": null, "guests": null, "topic": null, "language": "en", "handoff": false}, "expected": {"intent": "price", "hotel": "BOM", "check_in": "2027-01-20", "nights": null, "guests": null, "topic": null, "handoff": false}, "reply": "Harbour & Pine Mumbai BKC, 2027-01-20 for 1 night(s): Deluxe King (5 left), Suite (2 left). Flexible rate USD 150/night (free cancellation until 18:00 the day before), advance purchase USD 128/night (non-refundable). Total for 1 night(s): USD 150 or USD 128.", "ok": true, "wrong": []}, {"id": 105, "message": "my flight lands at 7am, can I check in early at the Tokyo property?", "parsed": {"intent": "other", "hotel": "TYO", "check_in": null, "nights": null, "guests": null, "topic": null, "language": "en", "handoff": false}, "expected": {"intent": "policy_question", "hotel": "TYO", "check_in": null, "nights": null, "guests": null, "topic": "early_check_in", "handoff": false}, "reply": "I can't answer that reliably. I've passed it to our team, who will reply by email.", "ok": false, "wrong": ["intent", "topic"]}, {"id": 106, "message": "we booked the advance purchase rate by mistake, can we get a refund?", "parsed": {"intent": "policy_question", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": "cancellation", "language": "en", "handoff": false}, "expected": {"intent": "policy_question", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": "cancellation", "handoff": false}, "reply": "Flexible rate: free cancellation until 18:00 local time the day before arrival. Advance purchase rate: non-refundable, about 15% cheaper.", "ok": true, "wrong": []}, {"id": 116, "message": "예약했는데 인원 한 명 추가하고 싶어요", "parsed": {"intent": "other", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": null, "language": "ko", "handoff": false}, "expected": {"intent": "booking_change", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": null, "handoff": true}, "reply": "정확히 답하기 어려운 질문이라 담당 팀에 전달했습니다. 이메일로 답변드리겠습니다.", "ok": false, "wrong": ["intent", "handoff"]}, {"id": 117, "message": "방콕 호텔 공항에서 멀어요?", "parsed": {"intent": "amenity_question", "hotel": "BKK", "check_in": null, "nights": null, "guests": null, "topic": "airport", "language": "ko", "handoff": false}, "expected": {"intent": "amenity_question", "hotel": "BKK", "check_in": null, "nights": null, "guests": null, "topic": "airport", "handoff": false}, "reply": "Harbour & Pine Bangkok Riverside: Suvarnabhumi 45 min by car; hotel shuttle boat to Saphan Taksin BTS every 20 min", "ok": true, "wrong": []}, {"id": 118, "message": "도쿄 긴자 3월 5일부터 4박 성인 2명 객실 있어요?", "parsed": {"intent": "availability", "hotel": "TYO", "check_in": "2027-03-05", "nights": 4, "guests": 2, "topic": null, "language": "ko", "handoff": false}, "expected": {"intent": "availability", "hotel": "TYO", "check_in": "2027-03-05", "nights": 4, "guests": 2, "topic": null, "handoff": false}, "reply": "Harbour & Pine Tokyo Ginza, 2027-03-05부터 4박: Superior Double (5실 남음), Corner Suite (3실 남음). 자유 취소 요금 1박 USD 286(전날 18시까지 무료 취소), 사전 결제 요금 1박 USD 243(환불 불가). 4박 합계 USD 1144 또는 USD 972입니다.", "ok": true, "wrong": []}, {"id": 108, "message": "Booking ref HP2291 - please move it to the 12th", "parsed": {"intent": "other", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": null, "language": "en", "handoff": false}, "expected": {"intent": "booking_change", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": null, "handoff": true}, "reply": "I can't answer that reliably. I've passed it to our team, who will reply by email.", "ok": false, "wrong": ["intent", "handoff"]}]}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=(x,d=1)=>(x*100).toFixed(d)+'%';
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+const STEP_LABEL={search:'Search',rooms_view:'Room view',rate_select:'Rate select',guest_details:'Guest details',payment:'Payment',booked:'Booked'};
+
+// KPIs
+const all=D.funnel.all, v=D.volume;
+$('kpis').innerHTML=[
+ [v.clean_sessions.toLocaleString(),'clean sessions, 8 weeks, 6 markets'],
+ [pct(all.booked,1),'sessions that booked'],
+ [(v.bot_sessions+v.duplicate_events).toLocaleString(),'bot sessions and duplicate events removed first'],
+ [pct(D.assistant.rules.heldout.all_fields_correct,0),'rule baseline on held-out messages (vs '+pct(D.assistant.rules.dev.all_fields_correct,0)+' on its own cases)']
+].map(([b,t])=>`<div class="card"><div class="big">${b}</div><div class="note">${t}</div></div>`).join('');
+
+// funnel
+let seg='all';
+const SEGS=['all','KR','JP','IN','SG','AU','TH','web_desktop','web_mobile','app_ios','app_android'];
+function drawFunnel(){
+  $('seg').innerHTML=SEGS.map(s=>`<button aria-pressed="${s===seg}" data-s="${s}">${s==='all'?'All':s.replace('_',' ')}</button>`).join('');
+  $('seg').querySelectorAll('button').forEach(b=>b.onclick=()=>{seg=b.dataset.s;drawFunnel();});
+  const f=D.funnel[seg], svg=$('funnel'), W=svg.clientWidth||900, H=300, L=120, R=70, rowH=(H-20)/6;
+  const acc=css('--acc'), ink=css('--ink'), mute=css('--mute'), rule=css('--rule');
+  let s='';
+  Object.keys(STEP_LABEL).forEach((k,i)=>{
+    const y=10+i*rowH, w=(W-L-R)*f[k], prev=i?f[Object.keys(STEP_LABEL)[i-1]]:1;
+    s+=`<text x="${L-12}" y="${y+rowH/2+5}" text-anchor="end" font-size="13" fill="${ink}">${STEP_LABEL[k]}</text>`;
+    s+=`<rect x="${L}" y="${y+6}" width="${W-L-R}" height="${rowH-14}" rx="5" fill="${rule}" opacity=".5"/>`;
+    s+=`<rect x="${L}" y="${y+6}" width="${Math.max(w,2)}" height="${rowH-14}" rx="5" fill="${acc}"/>`;
+    s+=`<text x="${L+w+8}" y="${y+rowH/2+5}" font-size="13" font-weight="600" fill="${ink}">${pct(f[k])}</text>`;
+    if(i) s+=`<text x="${W-4}" y="${y+rowH/2+5}" text-anchor="end" font-size="11.5" fill="${mute}">${pct(f[k]/prev,0)} of prev</text>`;
+  });
+  svg.innerHTML=s;
+}
+
+// findings
+const dq=D.dq, lt=D.localisation, jp=D.anomalies.find(a=>a.market==='JP'&&a.platform==='app_android'&&a.status==='confirmed');
+$('finds').innerHTML=[
+ ['t-dq','Data quality','India iOS app counts every search twice',`From 16 Nov an SDK update doubled the search event: ${dq.in_ios[0].searches_per_session.toFixed(2)} → ${dq.in_ios[1].searches_per_session.toFixed(2)} searches per session. An event-count funnel would show more searches than visits. De-duplicate, then tell the app team.`],
+ ['t-dq','Data quality','Bots hid Singapore conversion',`${v.bot_sessions.toLocaleString()} script sessions from one aggregator referrer, 7–13 Dec, landing page only. They were ${pct(dq.sg.bot_share,0)} of Singapore traffic that week and made conversion look like ${pct(dq.sg.reported_conversion,1)} instead of ${pct(dq.sg.human_conversion,1)}.`],
+ ['t-bug','Broken','JP Android payment step',`Payment → booking fell from ${pct(jp.baseline,0)} to ${pct(jp.observed,0)} from the week of ${jp.week_start} and stayed down. Hotfix or roll back the ja-locale Android payment flow; size lost bookings for the JP team.`],
+ ['t-opp','Opportunity','Korean guests on English-only pages',`At room view → rate select: ${pct(lt.a)} on Korean pages vs ${pct(lt.b)} on English-only ones (${pct(lt.rel,0)}). Osaka and Bangkok have no Korean room pages. Not randomised — translate and test before claiming the full gap.`],
+ ['t-test','Experiment','Total price up front: keep running',`+${pct(D.experiment.primary_rooms_to_rate.rel)} at room view → rate select, p = ${D.experiment.primary_rooms_to_rate.p.toFixed(2)}. Not decided yet — the interval still allows a worthwhile lift. Calling it "no effect" now would be the wrong call.`],
+ ['t-test','Experiment','AI chat: the naive number lies',`Guests who opened chat booked x${D.chat_naive.toFixed(1)} as often — mostly because they were already further down the funnel. The randomised flag shows the real effect: +${pct(D.chat.rel)} at rate select → guest details.`],
+].map(([c,t,h,p])=>`<div class="card"><span class="tag ${c}">${t}</span><h3>${h}</h3><p class="note" style="margin:0">${p}</p></div>`).join('');
+
+// line chart
+function drawLine(){
+  const svg=$('line'), W=svg.clientWidth||900, H=280, L=46, R=120, T=16, B=34;
+  const acc=css('--acc'), bad=css('--bad'), mute=css('--mute'), rule=css('--rule'), ink=css('--ink');
+  const lo=.4, hi=1, x=w=>L+(W-L-R)*w/7, y=r=>T+(H-T-B)*(1-(r-lo)/(hi-lo));
+  let s='';
+  [.4,.6,.8,1].forEach(g=>{s+=`<line x1="${L}" x2="${W-R}" y1="${y(g)}" y2="${y(g)}" stroke="${rule}"/><text x="${L-8}" y="${y(g)+4}" text-anchor="end" font-size="11" fill="${mute}">${g*100}%</text>`;});
+  for(let w=0;w<8;w++){const d=new Date(2026,9,26+7*w);s+=`<text x="${x(w)}" y="${H-10}" text-anchor="middle" font-size="11" fill="${mute}">${d.getDate()} ${d.toLocaleString('en',{month:'short'})}</text>`;}
+  s+=`<rect x="${x(5)-8}" y="${T}" width="${x(7)-x(5)+16}" height="${H-T-B}" fill="${bad}" opacity=".07"/>`;
+  Object.entries(D.series).forEach(([k,pts])=>{
+    const c=k.startsWith('JP')?bad:acc;
+    s+=`<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${pts.map(p=>`${x(p.week)},${y(p.rate)}`).join(' ')}"/>`;
+    const jpLine=k.startsWith('JP');
+    pts.forEach(p=>{s+=`<circle cx="${x(p.week)}" cy="${y(p.rate)}" r="3.5" fill="${c}"/>`; if(jpLine) s+=`<text x="${x(p.week)}" y="${y(p.rate)+(p.week>=5?18:-9)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${c}">${Math.round(p.rate*100)}%</text>`;});
+    const last=pts[pts.length-1]; s+=`<text x="${x(last.week)+10}" y="${y(last.rate)+4}" font-size="12" font-weight="600" fill="${c}">${k}${jpLine?'':' '+Math.round(last.rate*100)+'%'}</text>`;
+  });
+  svg.innerHTML=s;
+}
+
+// experiments
+const e=D.experiment, pr=e.primary_rooms_to_rate, bk=e.booking_conversion;
+function ci(lo,hi,pt,scale){const W=100;const m=v=>50+v/scale*50;return `<svg viewBox="0 0 100 22" width="100%" height="34" preserveAspectRatio="none"><line x1="50" x2="50" y1="0" y2="22" stroke="${css('--mute')}" stroke-dasharray="1.5 1.5" stroke-width=".4"/><line x1="${m(lo)}" x2="${m(hi)}" y1="11" y2="11" stroke="${css('--acc')}" stroke-width="2.4"/><line x1="${m(pt)}" x2="${m(pt)}" y1="4" y2="18" stroke="${css('--acc')}" stroke-width="1.6"/></svg>`;}
+$('ab').innerHTML=`<span class="tag t-test">A/B test · 4 weeks</span><h3>Total price incl. taxes up front (B) vs nightly rate (A)</h3>
+<table class="tbl"><tr><th>Metric</th><th>A</th><th>B</th><th>Change</th></tr>
+<tr><td>Room view → rate select <span class="note">(primary)</span></td><td>${pct(pr.a)}</td><td>${pct(pr.b)}</td><td>${pr.rel>0?'+':''}${pct(pr.rel)} · p ${pr.p.toFixed(2)}</td></tr>
+<tr><td>Booking conversion <span class="note">(guardrail)</span></td><td>${pct(bk.a,2)}</td><td>${pct(bk.b,2)}</td><td>p ${bk.p.toFixed(2)}</td></tr></table>
+<div class="note" style="margin-top:10px">95% interval for the primary metric, in points (dashed = no change):</div>${ci(pr.lo*100,pr.hi*100,pr.diff*100,4)}
+<p class="note" style="margin:6px 0 0">Sample ratio check p = ${e.srm_p.toFixed(2)}. Detectable lift at this traffic ≈ ${pct(e.power.mde_rel,0)}; a 3% lift needs ~${e.power.days_needed_3pct} days (has run ${e.power.days_run}). <b>Decision: keep running, don't call it.</b></p>`;
+const ch=D.chat;
+$('chat').innerHTML=`<span class="tag t-test">Feature flag · randomised</span><h3>AI chat concierge on the room page</h3>
+<table class="tbl"><tr><th>View</th><th>Result</th></tr>
+<tr><td>Naive: opened chat vs not</td><td>booked <b>x${D.chat_naive.toFixed(1)}</b> as often</td></tr>
+<tr><td>Fair: chat on vs off (random 50/50)</td><td>rate select → guest details ${pct(ch.a)} → ${pct(ch.b)}, <b>+${pct(ch.rel)}</b></td></tr></table>
+<p class="note" style="margin:10px 0 0">Chat only appears on room pages, so guests who open it were already further along. The flag removes that. Report the fair number; next, test which answers (price, cancellation, location) drive the lift.</p>`;
+
+// assistant
+const A=D.assistant, rd=A.rules.dev, rh=A.rules.heldout;
+const llmH=A.llm.heldout;
+$('scores').innerHTML=[
+ [pct(rd.all_fields_correct,0),`Rules, own cases (${rd.cases})`,'Written together with the rules — optimistic.'],
+ [pct(rh.all_fields_correct,0),`Rules, held-out (${rh.cases})`,'Written afterwards, never tuned on. This is the real score.'],
+ [`${Math.round(rh.handoff_recall*rh.handoff_needed)} / ${rh.handoff_needed}`,'Hand-offs caught (held-out)','Complaints and booking changes that reached a person. The number that matters most.'],
+ [llmH?pct(llmH.all_fields_correct,0):'next','LLM reader, held-out',llmH?`Hand-offs ${Math.round(llmH.handoff_recall*rh.handoff_needed)}/${rh.handoff_needed}.`:'Same sets, same checks — run locally with your own API key (run_llm_eval.command).'],
+].map(([b,t,n])=>`<div class="card"><div class="big">${b}</div><div style="font-weight:600;font-size:14px">${t}</div><div class="note">${n}</div></div>`).join('');
+let cur=0;
+function drawEx(){
+  const X=A.examples;
+  $('exsel').innerHTML=X.map((x,i)=>`<button aria-pressed="${i===cur}" data-i="${i}" title="${esc(x.message)}">${x.ok?'✓':'✗'} ${esc(x.message)}</button>`).join('');
+  $('exsel').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;drawEx();});
+  const x=X[cur];
+  const p=Object.fromEntries(Object.entries(x.parsed).map(([k,v])=>[k,v]));
+  $('ex').innerHTML=`<div class="msg"><div><div class="note">Guest</div><div class="bubble">${esc(x.message)}</div>
+   <div class="note" style="margin-top:10px">Structured output</div><pre>${esc(JSON.stringify(p,null,1))}</pre></div>
+   <div><div class="note">Assistant</div><div class="reply">${esc(x.reply)}</div>
+   <p class="note" style="margin-top:10px">${x.ok?'<span class="ok">All fields correct.</span>':`<span class="no">Wrong: ${x.wrong.join(', ')}.</span> Expected: <code>${esc(JSON.stringify(Object.fromEntries(x.wrong.map(k=>[k,x.expected[k]]))))}</code>`}</p></div></div>`;
+}
+
+// validation
+$('val').innerHTML='<tr><th>Planted issue</th><th>Found</th><th>Detail</th></tr>'+D.validation.map(r=>`<tr><td>${esc(r.issue)}</td><td class="${r.caught?'ok':'no'}">${r.caught?'yes':'no'}</td><td class="note">${esc(r.detail)}${r.watch&&r.watch.length?` · watch only: ${esc(r.watch.join(', '))}`:''}</td></tr>`).join('');
+
+// mapping
+$('map').innerHTML='<tr><th>What the role asks for</th><th>Where it is here</th></tr>'+[
+ ['Explore, clean and join unfamiliar data with SQL and Python','sql/00–06 (DuckDB) and src/analyse.py — dedupe, bot filter, session funnel'],
+ ['Dashboards on journeys, feature adoption and conversion funnels','Funnel by market and platform; chat adoption; this page'],
+ ['Validate data quality, investigate anomalies, turn them into decisions','Duplicate events, bot traffic, JP Android payment bug, each with an action'],
+ ['Define A/B experiments and success measures','Price-display test with sample ratio check, guardrail and power; randomised chat flag'],
+ ['Prototype with APIs, retrieval, structured outputs and agentic workflows','prototype/assistant.py — JSON form, retrieval, availability and price tools, hand-off'],
+ ['Inspect and debug AI-generated code; balance speed with root cause','docs/build-log.md — five real issues and how they were fixed'],
+ ['Document hypotheses, findings, limitations; recommend iterate, stop or progress','docs/PRD.md and reports/findings.md'],
+ ['Japanese or Korean','Assistant and test sets in English, Korean and Japanese'],
+].map(([a,b])=>`<tr><td>${a}</td><td class="note">${b}</td></tr>`).join('');
+
+function all_(){drawFunnel();drawLine();drawEx();}
+all_(); window.addEventListener('resize',()=>{drawFunnel();drawLine();});
+</script>
+</body>
+</html>

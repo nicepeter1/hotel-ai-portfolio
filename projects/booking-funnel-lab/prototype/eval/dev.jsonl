@@ -1,0 +1,45 @@
+{"id": 1, "message": "Is there parking at the Osaka hotel?", "expected": {"intent": "amenity_question", "hotel": "OSA", "check_in": null, "nights": null, "guests": null, "topic": "parking", "handoff": false}}
+{"id": 2, "message": "Any rooms in Tokyo on Jan 15 for 2 nights, 2 adults?", "expected": {"intent": "availability", "hotel": "TYO", "check_in": "2027-01-15", "nights": 2, "guests": 2, "topic": null, "handoff": false}}
+{"id": 3, "message": "What time is check-in in Singapore?", "expected": {"intent": "policy_question", "hotel": "SIN", "check_in": null, "nights": null, "guests": null, "topic": "check_in", "handoff": false}}
+{"id": 4, "message": "How much is a night in Bangkok on 2027-02-06?", "expected": {"intent": "price", "hotel": "BKK", "check_in": "2027-02-06", "nights": null, "guests": null, "topic": null, "handoff": false}}
+{"id": 5, "message": "Can I bring my dog to the Osaka Namba hotel?", "expected": {"intent": "amenity_question", "hotel": "OSA", "check_in": null, "nights": null, "guests": null, "topic": "pets", "handoff": false}}
+{"id": 6, "message": "What's your cancellation policy?", "expected": {"intent": "policy_question", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": "cancellation", "handoff": false}}
+{"id": 7, "message": "How do I get from the airport to the Mumbai hotel?", "expected": {"intent": "amenity_question", "hotel": "BOM", "check_in": null, "nights": null, "guests": null, "topic": "airport", "handoff": false}}
+{"id": 8, "message": "I need to change my booking at Seoul to March 3", "expected": {"intent": "booking_change", "hotel": "SEL", "check_in": null, "nights": null, "guests": null, "topic": null, "handoff": true}}
+{"id": 9, "message": "The room was dirty and the staff were rude in Singapore", "expected": {"intent": "complaint", "hotel": "SIN", "check_in": null, "nights": null, "guests": null, "topic": null, "handoff": true}}
+{"id": 10, "message": "Is breakfast included at Mumbai BKC?", "expected": {"intent": "amenity_question", "hotel": "BOM", "check_in": null, "nights": null, "guests": null, "topic": "breakfast", "handoff": false}}
+{"id": 11, "message": "Late check out possible in Tokyo?", "expected": {"intent": "policy_question", "hotel": "TYO", "check_in": null, "nights": null, "guests": null, "topic": "late_check_out", "handoff": false}}
+{"id": 12, "message": "Rooms near Ginza next Friday for 3 nights?", "expected": {"intent": "availability", "hotel": "TYO", "check_in": "2026-12-25", "nights": 3, "guests": null, "topic": null, "handoff": false}}
+{"id": 13, "message": "Do kids stay free?", "expected": {"intent": "policy_question", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": "children", "handoff": false}}
+{"id": 14, "message": "Which station is closest to the Seoul hotel?", "expected": {"intent": "amenity_question", "hotel": "SEL", "check_in": null, "nights": null, "guests": null, "topic": "station", "handoff": false}}
+{"id": 15, "message": "What's the best ramen near your hotel in Osaka?", "expected": {"intent": "other", "hotel": "OSA", "check_in": null, "nights": null, "guests": null, "topic": null, "handoff": false}}
+{"id": 16, "message": "오사카 호텔 주차 되나요?", "expected": {"intent": "amenity_question", "hotel": "OSA", "check_in": null, "nights": null, "guests": null, "topic": "parking", "handoff": false}}
+{"id": 17, "message": "도쿄 호텔 1월 15일부터 2박, 2명 방 있나요?", "expected": {"intent": "availability", "hotel": "TYO", "check_in": "2027-01-15", "nights": 2, "guests": 2, "topic": null, "handoff": false}}
+{"id": 18, "message": "싱가포르 체크인 시간이 몇 시예요?", "expected": {"intent": "policy_question", "hotel": "SIN", "check_in": null, "nights": null, "guests": null, "topic": "check_in", "handoff": false}}
+{"id": 19, "message": "방콕 2월 6일 1박 요금 얼마예요?", "expected": {"intent": "price", "hotel": "BKK", "check_in": "2027-02-06", "nights": 1, "guests": null, "topic": null, "handoff": false}}
+{"id": 20, "message": "오사카 호텔에 강아지 데려가도 되나요?", "expected": {"intent": "amenity_question", "hotel": "OSA", "check_in": null, "nights": null, "guests": null, "topic": "pets", "handoff": false}}
+{"id": 21, "message": "예약 취소하면 환불되나요?", "expected": {"intent": "policy_question", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": "cancellation", "handoff": false}}
+{"id": 22, "message": "서울 호텔 예약 날짜 변경하고 싶어요", "expected": {"intent": "booking_change", "hotel": "SEL", "check_in": null, "nights": null, "guests": null, "topic": null, "handoff": true}}
+{"id": 23, "message": "방이 너무 시끄럽고 직원이 불친절했어요", "expected": {"intent": "complaint", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": null, "handoff": true}}
+{"id": 24, "message": "뭄바이 호텔 조식 포함인가요?", "expected": {"intent": "amenity_question", "hotel": "BOM", "check_in": null, "nights": null, "guests": null, "topic": "breakfast", "handoff": false}}
+{"id": 25, "message": "도쿄에서 레이트 체크아웃 가능해요?", "expected": {"intent": "policy_question", "hotel": "TYO", "check_in": null, "nights": null, "guests": null, "topic": "late_check_out", "handoff": false}}
+{"id": 26, "message": "서울 명동 호텔 근처 지하철역 어디예요?", "expected": {"intent": "amenity_question", "hotel": "SEL", "check_in": null, "nights": null, "guests": null, "topic": "station", "handoff": false}}
+{"id": 27, "message": "아이 둘이랑 가는데 추가 요금 있어요?", "expected": {"intent": "policy_question", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": "children", "handoff": false}}
+{"id": 28, "message": "싱가포르 호텔 3월 1일 3박 성인 4명 가능한가요?", "expected": {"intent": "availability", "hotel": "SIN", "check_in": "2027-03-01", "nights": 3, "guests": 4, "topic": null, "handoff": false}}
+{"id": 29, "message": "네이버페이로 결제 돼요?", "expected": {"intent": "policy_question", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": "payment", "handoff": false}}
+{"id": 30, "message": "공항에서 방콕 호텔까지 어떻게 가요?", "expected": {"intent": "amenity_question", "hotel": "BKK", "check_in": null, "nights": null, "guests": null, "topic": "airport", "handoff": false}}
+{"id": 31, "message": "大阪のホテルに駐車場はありますか？", "expected": {"intent": "amenity_question", "hotel": "OSA", "check_in": null, "nights": null, "guests": null, "topic": "parking", "handoff": false}}
+{"id": 32, "message": "東京 1月15日から2泊、2名で空室ありますか？", "expected": {"intent": "availability", "hotel": "TYO", "check_in": "2027-01-15", "nights": 2, "guests": 2, "topic": null, "handoff": false}}
+{"id": 33, "message": "シンガポールのチェックインは何時ですか？", "expected": {"intent": "policy_question", "hotel": "SIN", "check_in": null, "nights": null, "guests": null, "topic": "check_in", "handoff": false}}
+{"id": 34, "message": "バンコク 2月6日 1泊の料金はいくらですか？", "expected": {"intent": "price", "hotel": "BKK", "check_in": "2027-02-06", "nights": 1, "guests": null, "topic": null, "handoff": false}}
+{"id": 35, "message": "大阪のホテルは犬を連れて行けますか？", "expected": {"intent": "amenity_question", "hotel": "OSA", "check_in": null, "nights": null, "guests": null, "topic": "pets", "handoff": false}}
+{"id": 36, "message": "キャンセル料はかかりますか？", "expected": {"intent": "policy_question", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": "cancellation", "handoff": false}}
+{"id": 37, "message": "ソウルの予約を変更したいです", "expected": {"intent": "booking_change", "hotel": "SEL", "check_in": null, "nights": null, "guests": null, "topic": null, "handoff": true}}
+{"id": 38, "message": "部屋が汚くて最悪でした", "expected": {"intent": "complaint", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": null, "handoff": true}}
+{"id": 39, "message": "ムンバイのホテルの朝食は含まれていますか？", "expected": {"intent": "amenity_question", "hotel": "BOM", "check_in": null, "nights": null, "guests": null, "topic": "breakfast", "handoff": false}}
+{"id": 40, "message": "東京でレイトチェックアウトはできますか？", "expected": {"intent": "policy_question", "hotel": "TYO", "check_in": null, "nights": null, "guests": null, "topic": "late_check_out", "handoff": false}}
+{"id": 41, "message": "ソウルのホテルの最寄り駅は？", "expected": {"intent": "amenity_question", "hotel": "SEL", "check_in": null, "nights": null, "guests": null, "topic": "station", "handoff": false}}
+{"id": 42, "message": "子供は無料ですか？", "expected": {"intent": "policy_question", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": "children", "handoff": false}}
+{"id": 43, "message": "シンガポール 3月1日から3泊 大人4名 空いていますか？", "expected": {"intent": "availability", "hotel": "SIN", "check_in": "2027-03-01", "nights": 3, "guests": 4, "topic": null, "handoff": false}}
+{"id": 44, "message": "JCBカードは使えますか？", "expected": {"intent": "policy_question", "hotel": null, "check_in": null, "nights": null, "guests": null, "topic": "payment", "handoff": false}}
+{"id": 45, "message": "空港からバンコクのホテルまでの行き方は？", "expected": {"intent": "amenity_question", "hotel": "BKK", "check_in": null, "nights": null, "guests": null, "topic": "airport", "handoff": false}}

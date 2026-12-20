@@ -1,0 +1,685 @@
+{
+ "parser": "rules",
+ "split": "heldout",
+ "cases": 30,
+ "all_fields_correct": 0.5333333333333333,
+ "field_accuracy": {
+  "intent": 0.6333333333333333,
+  "hotel": 0.9333333333333333,
+  "check_in": 1.0,
+  "nights": 0.9666666666666667,
+  "guests": 0.9,
+  "topic": 0.7666666666666667,
+  "handoff": 0.8666666666666667
+ },
+ "by_language": {
+  "en": 0.25,
+  "ko": 0.6666666666666666,
+  "ja": 0.7777777777777778
+ },
+ "handoff_accuracy": 0.8666666666666667,
+ "handoff_recall": 0.3333333333333333,
+ "handoff_needed": 6,
+ "false_handoffs": 0,
+ "replies_with_invented_numbers": 0,
+ "invented": [],
+ "misses": [
+  {
+   "id": 101,
+   "message": "hi! do you guys have a car park at namba?",
+   "ok": false,
+   "wrong": [
+    "hotel"
+   ],
+   "parsed": {
+    "intent": "amenity_question",
+    "hotel": null,
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "parking",
+    "language": "en",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "amenity_question",
+    "hotel": "OSA",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "parking",
+    "handoff": false
+   },
+   "reply": "Which hotel are you asking about? We have Seoul, Tokyo, Osaka, Mumbai, Singapore and Bangkok."
+  },
+  {
+   "id": 102,
+   "message": "Looking for a room in Singapore 14 Feb, two nights, me and my wife",
+   "ok": false,
+   "wrong": [
+    "intent",
+    "nights",
+    "guests"
+   ],
+   "parsed": {
+    "intent": "other",
+    "hotel": "SIN",
+    "check_in": "2027-02-14",
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "language": "en",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "availability",
+    "hotel": "SIN",
+    "check_in": "2027-02-14",
+    "nights": 2,
+    "guests": 2,
+    "topic": null,
+    "handoff": false
+   },
+   "reply": "I can't answer that reliably. I've passed it to our team, who will reply by email."
+  },
+  {
+   "id": 103,
+   "message": "what time can we get into the room in bangkok",
+   "ok": false,
+   "wrong": [
+    "intent",
+    "topic"
+   ],
+   "parsed": {
+    "intent": "other",
+    "hotel": "BKK",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "language": "en",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "policy_question",
+    "hotel": "BKK",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "check_in",
+    "handoff": false
+   },
+   "reply": "I can't answer that reliably. I've passed it to our team, who will reply by email."
+  },
+  {
+   "id": 105,
+   "message": "my flight lands at 7am, can I check in early at the Tokyo property?",
+   "ok": false,
+   "wrong": [
+    "intent",
+    "topic"
+   ],
+   "parsed": {
+    "intent": "other",
+    "hotel": "TYO",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "language": "en",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "policy_question",
+    "hotel": "TYO",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "early_check_in",
+    "handoff": false
+   },
+   "reply": "I can't answer that reliably. I've passed it to our team, who will reply by email."
+  },
+  {
+   "id": 107,
+   "message": "Do you take Amex?",
+   "ok": false,
+   "wrong": [
+    "intent",
+    "topic"
+   ],
+   "parsed": {
+    "intent": "other",
+    "hotel": null,
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "language": "en",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "policy_question",
+    "hotel": null,
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "payment",
+    "handoff": false
+   },
+   "reply": "I can't answer that reliably. I've passed it to our team, who will reply by email."
+  },
+  {
+   "id": 108,
+   "message": "Booking ref HP2291 - please move it to the 12th",
+   "ok": false,
+   "wrong": [
+    "intent",
+    "handoff"
+   ],
+   "parsed": {
+    "intent": "other",
+    "hotel": null,
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "language": "en",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "booking_change",
+    "hotel": null,
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "handoff": true
+   },
+   "reply": "I can't answer that reliably. I've passed it to our team, who will reply by email."
+  },
+  {
+   "id": 109,
+   "message": "Aircon broken all night in room 1204 in Seoul, nobody came",
+   "ok": false,
+   "wrong": [
+    "intent",
+    "handoff"
+   ],
+   "parsed": {
+    "intent": "other",
+    "hotel": "SEL",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "language": "en",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "complaint",
+    "hotel": "SEL",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "handoff": true
+   },
+   "reply": "I can't answer that reliably. I've passed it to our team, who will reply by email."
+  },
+  {
+   "id": 110,
+   "message": "How far is Changi from the hotel?",
+   "ok": false,
+   "wrong": [
+    "intent",
+    "hotel",
+    "topic"
+   ],
+   "parsed": {
+    "intent": "other",
+    "hotel": null,
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "language": "en",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "amenity_question",
+    "hotel": "SIN",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "airport",
+    "handoff": false
+   },
+   "reply": "I can't answer that reliably. I've passed it to our team, who will reply by email."
+  },
+  {
+   "id": 111,
+   "message": "Is there a family room in Osaka on March 20 for 3 nights? 2 adults 2 kids",
+   "ok": false,
+   "wrong": [
+    "intent",
+    "guests",
+    "topic"
+   ],
+   "parsed": {
+    "intent": "policy_question",
+    "hotel": "OSA",
+    "check_in": "2027-03-20",
+    "nights": 3,
+    "guests": 2,
+    "topic": "children",
+    "language": "en",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "availability",
+    "hotel": "OSA",
+    "check_in": "2027-03-20",
+    "nights": 3,
+    "guests": 4,
+    "topic": null,
+    "handoff": false
+   },
+   "reply": "Children under 12 stay free using existing bedding. Extra bed USD 40 per night where room size allows."
+  },
+  {
+   "id": 114,
+   "message": "2월 14일 오사카 1박 얼마예요? 둘이요",
+   "ok": false,
+   "wrong": [
+    "guests"
+   ],
+   "parsed": {
+    "intent": "price",
+    "hotel": "OSA",
+    "check_in": "2027-02-14",
+    "nights": 1,
+    "guests": null,
+    "topic": null,
+    "language": "ko",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "price",
+    "hotel": "OSA",
+    "check_in": "2027-02-14",
+    "nights": 1,
+    "guests": 2,
+    "topic": null,
+    "handoff": false
+   },
+   "reply": "Harbour & Pine Osaka Namba, 2027-02-14부터 1박: Moderate Double (5실 남음), Family Room (3실 남음). 자유 취소 요금 1박 USD 190(전날 18시까지 무료 취소), 사전 결제 요금 1박 USD 162(환불 불가). 1박 합계 USD 190 또는 USD 162입니다."
+  },
+  {
+   "id": 115,
+   "message": "체크아웃 좀 늦게 해도 될까요? 싱가폴 호텔이에요",
+   "ok": false,
+   "wrong": [
+    "topic"
+   ],
+   "parsed": {
+    "intent": "policy_question",
+    "hotel": "SIN",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "check_out",
+    "language": "ko",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "policy_question",
+    "hotel": "SIN",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "late_check_out",
+    "handoff": false
+   },
+   "reply": "Harbour & Pine Singapore Marina: 12:00"
+  },
+  {
+   "id": 116,
+   "message": "예약했는데 인원 한 명 추가하고 싶어요",
+   "ok": false,
+   "wrong": [
+    "intent",
+    "handoff"
+   ],
+   "parsed": {
+    "intent": "other",
+    "hotel": null,
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "language": "ko",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "booking_change",
+    "hotel": null,
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "handoff": true
+   },
+   "reply": "정확히 답하기 어려운 질문이라 담당 팀에 전달했습니다. 이메일로 답변드리겠습니다."
+  },
+  {
+   "id": 125,
+   "message": "予約の人数を変更したいです",
+   "ok": false,
+   "wrong": [
+    "intent",
+    "handoff"
+   ],
+   "parsed": {
+    "intent": "other",
+    "hotel": null,
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "language": "ja",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "booking_change",
+    "hotel": null,
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "handoff": true
+   },
+   "reply": "正確にお答えできないため、担当チームに転送しました。メールでご連絡いたします。"
+  },
+  {
+   "id": 128,
+   "message": "子連れで泊まれますか？エキストラベッドはありますか",
+   "ok": false,
+   "wrong": [
+    "intent",
+    "topic"
+   ],
+   "parsed": {
+    "intent": "other",
+    "hotel": null,
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "language": "ja",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "policy_question",
+    "hotel": null,
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "children",
+    "handoff": false
+   },
+   "reply": "正確にお答えできないため、担当チームに転送しました。メールでご連絡いたします。"
+  }
+ ],
+ "examples": [
+  {
+   "id": 101,
+   "message": "hi! do you guys have a car park at namba?",
+   "ok": false,
+   "wrong": [
+    "hotel"
+   ],
+   "parsed": {
+    "intent": "amenity_question",
+    "hotel": null,
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "parking",
+    "language": "en",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "amenity_question",
+    "hotel": "OSA",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "parking",
+    "handoff": false
+   },
+   "reply": "Which hotel are you asking about? We have Seoul, Tokyo, Osaka, Mumbai, Singapore and Bangkok."
+  },
+  {
+   "id": 102,
+   "message": "Looking for a room in Singapore 14 Feb, two nights, me and my wife",
+   "ok": false,
+   "wrong": [
+    "intent",
+    "nights",
+    "guests"
+   ],
+   "parsed": {
+    "intent": "other",
+    "hotel": "SIN",
+    "check_in": "2027-02-14",
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "language": "en",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "availability",
+    "hotel": "SIN",
+    "check_in": "2027-02-14",
+    "nights": 2,
+    "guests": 2,
+    "topic": null,
+    "handoff": false
+   },
+   "reply": "I can't answer that reliably. I've passed it to our team, who will reply by email."
+  },
+  {
+   "id": 103,
+   "message": "what time can we get into the room in bangkok",
+   "ok": false,
+   "wrong": [
+    "intent",
+    "topic"
+   ],
+   "parsed": {
+    "intent": "other",
+    "hotel": "BKK",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "language": "en",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "policy_question",
+    "hotel": "BKK",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "check_in",
+    "handoff": false
+   },
+   "reply": "I can't answer that reliably. I've passed it to our team, who will reply by email."
+  },
+  {
+   "id": 104,
+   "message": "Mumbai rate for 2027-01-20 please",
+   "ok": true,
+   "wrong": [],
+   "parsed": {
+    "intent": "price",
+    "hotel": "BOM",
+    "check_in": "2027-01-20",
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "language": "en",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "price",
+    "hotel": "BOM",
+    "check_in": "2027-01-20",
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "handoff": false
+   },
+   "reply": "Harbour & Pine Mumbai BKC, 2027-01-20 for 1 night(s): Deluxe King (5 left), Suite (2 left). Flexible rate USD 150/night (free cancellation until 18:00 the day before), advance purchase USD 128/night (non-refundable). Total for 1 night(s): USD 150 or USD 128."
+  },
+  {
+   "id": 105,
+   "message": "my flight lands at 7am, can I check in early at the Tokyo property?",
+   "ok": false,
+   "wrong": [
+    "intent",
+    "topic"
+   ],
+   "parsed": {
+    "intent": "other",
+    "hotel": "TYO",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "language": "en",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "policy_question",
+    "hotel": "TYO",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "early_check_in",
+    "handoff": false
+   },
+   "reply": "I can't answer that reliably. I've passed it to our team, who will reply by email."
+  },
+  {
+   "id": 106,
+   "message": "we booked the advance purchase rate by mistake, can we get a refund?",
+   "ok": true,
+   "wrong": [],
+   "parsed": {
+    "intent": "policy_question",
+    "hotel": null,
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "cancellation",
+    "language": "en",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "policy_question",
+    "hotel": null,
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "cancellation",
+    "handoff": false
+   },
+   "reply": "Flexible rate: free cancellation until 18:00 local time the day before arrival. Advance purchase rate: non-refundable, about 15% cheaper."
+  },
+  {
+   "id": 116,
+   "message": "예약했는데 인원 한 명 추가하고 싶어요",
+   "ok": false,
+   "wrong": [
+    "intent",
+    "handoff"
+   ],
+   "parsed": {
+    "intent": "other",
+    "hotel": null,
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "language": "ko",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "booking_change",
+    "hotel": null,
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": null,
+    "handoff": true
+   },
+   "reply": "정확히 답하기 어려운 질문이라 담당 팀에 전달했습니다. 이메일로 답변드리겠습니다."
+  },
+  {
+   "id": 117,
+   "message": "방콕 호텔 공항에서 멀어요?",
+   "ok": true,
+   "wrong": [],
+   "parsed": {
+    "intent": "amenity_question",
+    "hotel": "BKK",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "airport",
+    "language": "ko",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "amenity_question",
+    "hotel": "BKK",
+    "check_in": null,
+    "nights": null,
+    "guests": null,
+    "topic": "airport",
+    "handoff": false
+   },
+   "reply": "Harbour & Pine Bangkok Riverside: Suvarnabhumi 45 min by car; hotel shuttle boat to Saphan Taksin BTS every 20 min"
+  },
+  {
+   "id": 118,
+   "message": "도쿄 긴자 3월 5일부터 4박 성인 2명 객실 있어요?",
+   "ok": true,
+   "wrong": [],
+   "parsed": {
+    "intent": "availability",
+    "hotel": "TYO",
+    "check_in": "2027-03-05",
+    "nights": 4,
+    "guests": 2,
+    "topic": null,
+    "language": "ko",
+    "handoff": false
+   },
+   "expected": {
+    "intent": "availability",
+    "hotel": "TYO",
+    "check_in": "2027-03-05",
+    "nights": 4,
+    "guests": 2,
+    "topic": null,
+    "handoff": false
+   },
+   "reply": "Harbour & Pine Tokyo Ginza, 2027-03-05부터 4박: Superior Double (5실 남음), Corner Suite (3실 남음). 자유 취소 요금 1박 USD 286(전날 18시까지 무료 취소), 사전 결제 요금 1박 USD 243(환불 불가). 4박 합계 USD 1144 또는 USD 972입니다."
+  }
+ ]
+}

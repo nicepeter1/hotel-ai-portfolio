@@ -1,0 +1,37 @@
+{
+ "chat": {
+  "enabled": 21662,
+  "disabled": 21561
+ },
+ "ab": {},
+ "bot_sessions": 7109,
+ "dup_events": 896,
+ "jp_android_payment": {
+  "before": [
+   175,
+   159
+  ],
+  "after": [
+   99,
+   52
+  ]
+ },
+ "sessions": 90011,
+ "events": 231466,
+ "true_effects": {
+  "chat_lift_rate_to_details": 1.05,
+  "ab_lift_rooms_to_rate": 1.06,
+  "kr_english_page_multiplier": 0.78,
+  "jp_android_payment_multiplier": 0.58
+ },
+ "dates": {
+  "bug": "2026-11-30",
+  "dup": "2026-11-16",
+  "bot": [
+   "2026-12-07",
+   "2026-12-13"
+  ],
+  "chat": "2026-11-09",
+  "ab": "2026-11-23"
+ }
+}
