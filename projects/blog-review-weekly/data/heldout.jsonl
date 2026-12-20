@@ -1,0 +1,20 @@
+{"text": "아침 식사로 나온 죽이 속이 편해서 좋았어요.", "category": "조식", "polarity": "pos"}
+{"text": "조식당 테이블 정리가 늦어서 빈자리가 없었어요.", "category": "조식", "polarity": "neg"}
+{"text": "브런치 메뉴 중 에그베네딕트는 다시 먹고 싶어요.", "category": "조식", "polarity": "pos"}
+{"text": "점심 세트에 나온 샐러드는 평범했어요.", "category": "런치", "polarity": "neg"}
+{"text": "런치 가격이 착해서 동료들이랑 또 오기로 했어요.", "category": "런치", "polarity": "pos"}
+{"text": "저녁 코스 마지막 디저트가 너무 달았어요.", "category": "디너", "polarity": "neg"}
+{"text": "디너 서버분이 메뉴 설명을 자세히 해주셔서 감동했어요.", "category": "디너", "polarity": "pos"}
+{"text": "방이 생각보다 작았지만 동선은 효율적이었어요.", "category": "객실", "polarity": "neg"}
+{"text": "창밖으로 보이는 강 풍경 덕분에 힐링했어요.", "category": "객실", "polarity": "pos"}
+{"text": "에어컨 소음 때문에 밤에 두 번 깼어요.", "category": "객실", "polarity": "neg"}
+{"text": "베개가 높이별로 준비되어 있어서 세심하다고 느꼈어요.", "category": "객실", "polarity": "pos"}
+{"text": "라운지 디저트는 비주얼은 예쁜데 맛은 그냥 그랬어요.", "category": "카페·라운지", "polarity": "neg"}
+{"text": "카페 직원분이 아이 음료를 따로 챙겨주셨어요.", "category": "카페·라운지", "polarity": "pos"}
+{"text": "와인 리스트가 생각보다 짧아서 고를 게 많지 않았어요.", "category": "와인바", "polarity": "neg"}
+{"text": "바 분위기가 조용해서 대화 나누기 좋았어요.", "category": "와인바", "polarity": "pos"}
+{"text": "수영장 물이 조금 차가웠어요.", "category": "부대시설", "polarity": "neg"}
+{"text": "발렛 주차가 빨라서 시간 아꼈어요.", "category": "부대시설", "polarity": "pos"}
+{"text": "레이트 체크아웃 요청을 흔쾌히 들어주셨어요.", "category": "서비스", "polarity": "pos"}
+{"text": "체크인할 때 객실 업그레이드 안내가 없어서 섭섭했어요.", "category": "서비스", "polarity": "neg"}
+{"text": "컨시어지가 택시를 바로 불러주셔서 편리했어요.", "category": "서비스", "polarity": "pos"}
