@@ -189,7 +189,7 @@ if __name__ == "__main__":
     res = run()
     ev = evaluate(res)
     (ROOT / "outbox").mkdir(exist_ok=True); (ROOT / "reports").mkdir(exist_ok=True)
-    (ROOT / "outbox" / f"email_{res['send']}.html").write_text(build_email(res))
+    (ROOT / "outbox" / "email_keyword_baseline.html").write_text(build_email(res))
     (ROOT / "reports" / "eval.md").write_text(write_eval(ev))
     print("send", res["send"], "window", res["start"], res["end"], "kept", len(res["kept"]), "dropped", dict(res["dropped"]))
     print({k: v for k, v in ev.items() if k not in ("rows", "extra")}, "extra", len(ev["extra"]))

@@ -8,6 +8,8 @@ A version of this runs every week in my day job. This repository rebuilds it on 
 
 ![Sample email](assets/email_preview.png)
 
+The sample email uses the same layout as the weekly job: totals and four highlights, then per outlet a two-column table (👍 praise left, 🔧 fixes right) where each point is a one-line summary with links to every post that raised it, promotions spotted, and the full list of posts. It is built by `src/weekly_email.py` from `data/week_points.json`, a fixture in the shape the weekly LLM step returns.
+
 ## How it works
 
 | Step | What happens |
@@ -16,7 +18,7 @@ A version of this runs every week in my day job. This repository rebuilds it on 
 | 2. Collect | Production: blog search API on a laptop (the cloud can't reach the search site). Here: `data/posts.json` |
 | 3. Keep only real reviews | Hotel name and city must appear close together — drops other branches and unrelated businesses using the same words |
 | 4. Privacy | Phone numbers and blogger nicknames are masked before anything is written to the email |
-| 5. Classify | Each sentence → outlet + praise/fix. Same point from several posts → one line with a count and every link |
+| 5. Classify & summarise | Each opinion → outlet + praise/fix; the same point from several posts becomes one summary line with every link |
 | 6. Send | HTML email with totals, top praise and top fix at the top |
 
 ## Results (synthetic data)
@@ -38,10 +40,11 @@ The keyword rules only know the words they were written with. That is why the we
 - `src/pipeline.py` — schedule, relevance, masking, keyword classifier, email, evaluation
 - `src/heldout.py`, `data/heldout.jsonl` — held-out score
 - `src/classify_llm.py`, `run_llm_eval.command` — LLM classifier; asks for the API key locally, never saved
-- `outbox/email_2026-12-24.html`, `reports/eval.md`
+- `src/weekly_email.py`, `data/week_points.json` → `outbox/email_2026-12-24.html` (sample email)
+- `outbox/email_keyword_baseline.html`, `reports/eval.md` (keyword baseline and scores)
 
 ```
-python3 src/generate.py && python3 src/pipeline.py && python3 src/heldout.py
+python3 src/generate.py && python3 src/pipeline.py && python3 src/heldout.py && python3 src/weekly_email.py
 ```
 
 All hotel names, reviews, bloggers and links are fictional. 모든 호텔명·후기·작성자·링크는 가상 데이터입니다.
