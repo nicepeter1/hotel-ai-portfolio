@@ -1,0 +1,7 @@
+id,unit,type,name,start,end,covers,check,note,decay
+A1,PK_DI,시즌 메뉴 변경,봄 시즌 디너 메뉴 (디저트 코너 강화),2026-03-02,2026-05-31,0.03,0.07,"worked: check up, small cover lift",
+A2,CB,인플루언서 협업,와인 인플루언서 3인 방문·릴스,2026-04-06,2026-04-26,0.25,0.0,worked: strong but fading cover lift,True
+A3,RL,프로모션·할인,라운지 음료 20% 할인,2026-06-01,2026-06-30,0.12,-0.18,covers up but revenue down,
+A4,PK_BF,카드사 할인,카드사 조식 15% 청구할인 (주말),2026-07-01,2026-07-31,0.0,0.0,no effect; July peak makes before/after look good,
+A5,PK_LU,홍보,직장인 런치 SNS 광고,2026-09-01,2026-09-30,0.09,0.0,worked: covers up,
+A6,PK_DI,시즌 메뉴 변경,가을 시즌 디너 메뉴,2026-10-05,2026-11-29,0.0,0.0,no measurable effect,

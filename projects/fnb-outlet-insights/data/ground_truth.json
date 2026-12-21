@@ -1,0 +1,108 @@
+{
+ "actions": [
+  {
+   "id": "A1",
+   "unit": "PK_DI",
+   "type": "시즌 메뉴 변경",
+   "name": "봄 시즌 디너 메뉴 (디저트 코너 강화)",
+   "start": "2026-03-02",
+   "end": "2026-05-31",
+   "covers": 0.03,
+   "check": 0.07,
+   "note": "worked: check up, small cover lift"
+  },
+  {
+   "id": "A2",
+   "unit": "CB",
+   "type": "인플루언서 협업",
+   "name": "와인 인플루언서 3인 방문·릴스",
+   "start": "2026-04-06",
+   "end": "2026-04-26",
+   "covers": 0.25,
+   "check": 0.0,
+   "decay": true,
+   "note": "worked: strong but fading cover lift"
+  },
+  {
+   "id": "A3",
+   "unit": "RL",
+   "type": "프로모션·할인",
+   "name": "라운지 음료 20% 할인",
+   "start": "2026-06-01",
+   "end": "2026-06-30",
+   "covers": 0.12,
+   "check": -0.18,
+   "note": "covers up but revenue down"
+  },
+  {
+   "id": "A4",
+   "unit": "PK_BF",
+   "type": "카드사 할인",
+   "name": "카드사 조식 15% 청구할인 (주말)",
+   "start": "2026-07-01",
+   "end": "2026-07-31",
+   "covers": 0.0,
+   "check": 0.0,
+   "note": "no effect; July peak makes before/after look good"
+  },
+  {
+   "id": "A5",
+   "unit": "PK_LU",
+   "type": "홍보",
+   "name": "직장인 런치 SNS 광고",
+   "start": "2026-09-01",
+   "end": "2026-09-30",
+   "covers": 0.09,
+   "check": 0.0,
+   "note": "worked: covers up"
+  },
+  {
+   "id": "A6",
+   "unit": "PK_DI",
+   "type": "시즌 메뉴 변경",
+   "name": "가을 시즌 디너 메뉴",
+   "start": "2026-10-05",
+   "end": "2026-11-29",
+   "covers": 0.0,
+   "check": 0.0,
+   "note": "no measurable effect"
+  }
+ ],
+ "issue": {
+  "id": "R1",
+  "unit": "PK_BF",
+  "topic": "대기",
+  "start": "2026-08-01",
+  "drop_start": "2026-08-15",
+  "fix": "2026-09-21",
+  "weekend_cover_drop": -0.08,
+  "note": "wait complaints rise from Aug; weekend covers -8% until the queue alert fix on 9/21"
+ },
+ "units": {
+  "PK_BF": {
+   "outlet": "파인 키친",
+   "period": "조식"
+  },
+  "PK_LU": {
+   "outlet": "파인 키친",
+   "period": "런치"
+  },
+  "PK_DI": {
+   "outlet": "파인 키친",
+   "period": "디너"
+  },
+  "RL": {
+   "outlet": "리버 라운지",
+   "period": "카페"
+  },
+  "CB": {
+   "outlet": "코르크 바",
+   "period": "바"
+  },
+  "RS": {
+   "outlet": "룸서비스",
+   "period": "룸서비스"
+  }
+ },
+ "note": "Effects are multiplicative on expected covers / average check. Weather is synthetic."
+}

@@ -1,0 +1,648 @@
+{
+ "day": "2026-11-30",
+ "week": [
+  "11/23",
+  "11/29"
+ ],
+ "daily": {
+  "rows": [
+   {
+    "unit": "PK_BF",
+    "name": "파인 키친 조식",
+    "covers": 118,
+    "avg_check": 41300,
+    "revenue": 4873400,
+    "budget": 5447000,
+    "vs_budget": -0.105,
+    "vs_ly": -0.242,
+    "covers_vs_ly": -0.224,
+    "check_vs_ly": -0.024
+   },
+   {
+    "unit": "PK_LU",
+    "name": "파인 키친 런치",
+    "covers": 73,
+    "avg_check": 55500,
+    "revenue": 4051500,
+    "budget": 5009000,
+    "vs_budget": -0.191,
+    "vs_ly": 0.017,
+    "covers_vs_ly": 0.043,
+    "check_vs_ly": -0.025
+   },
+   {
+    "unit": "PK_DI",
+    "name": "파인 키친 디너",
+    "covers": 58,
+    "avg_check": 82700,
+    "revenue": 4796600,
+    "budget": 5356000,
+    "vs_budget": -0.104,
+    "vs_ly": 0.101,
+    "covers_vs_ly": 0.055,
+    "check_vs_ly": 0.044
+   },
+   {
+    "unit": "RL",
+    "name": "리버 라운지",
+    "covers": 86,
+    "avg_check": 15200,
+    "revenue": 1307200,
+    "budget": 1630000,
+    "vs_budget": -0.198,
+    "vs_ly": -0.237,
+    "covers_vs_ly": -0.157,
+    "check_vs_ly": -0.095
+   },
+   {
+    "unit": "CB",
+    "name": "코르크 바",
+    "covers": 16,
+    "avg_check": 59400,
+    "revenue": 950400,
+    "budget": 1613000,
+    "vs_budget": -0.411,
+    "vs_ly": -0.59,
+    "covers_vs_ly": -0.568,
+    "check_vs_ly": -0.051
+   },
+   {
+    "unit": "RS",
+    "name": "룸서비스",
+    "covers": 17,
+    "avg_check": 49100,
+    "revenue": 834700,
+    "budget": 839000,
+    "vs_budget": -0.005,
+    "vs_ly": -0.151,
+    "covers_vs_ly": -0.19,
+    "check_vs_ly": 0.049
+   }
+  ],
+  "total": {
+   "covers": 368,
+   "revenue": 16813800,
+   "budget": 19894000,
+   "vs_budget": -0.155,
+   "vs_ly": -0.15,
+   "avg_check": 45700
+  }
+ },
+ "mtd": {
+  "rows": [
+   {
+    "unit": "PK_BF",
+    "name": "파인 키친 조식",
+    "covers": 4234,
+    "avg_check": 44400,
+    "revenue": 187932900,
+    "budget": 196676000,
+    "vs_budget": -0.044,
+    "vs_ly": 0.095,
+    "covers_vs_ly": 0.058,
+    "check_vs_ly": 0.035
+   },
+   {
+    "unit": "PK_LU",
+    "name": "파인 키친 런치",
+    "covers": 2305,
+    "avg_check": 56800,
+    "revenue": 130856800,
+    "budget": 142395000,
+    "vs_budget": -0.081,
+    "vs_ly": 0.066,
+    "covers_vs_ly": 0.044,
+    "check_vs_ly": 0.021
+   },
+   {
+    "unit": "PK_DI",
+    "name": "파인 키친 디너",
+    "covers": 2662,
+    "avg_check": 81800,
+    "revenue": 217631600,
+    "budget": 230960000,
+    "vs_budget": -0.058,
+    "vs_ly": 0.09,
+    "covers_vs_ly": 0.056,
+    "check_vs_ly": 0.032
+   },
+   {
+    "unit": "RL",
+    "name": "리버 라운지",
+    "covers": 3399,
+    "avg_check": 16800,
+    "revenue": 57050500,
+    "budget": 59449000,
+    "vs_budget": -0.04,
+    "vs_ly": 0.072,
+    "covers_vs_ly": 0.038,
+    "check_vs_ly": 0.033
+   },
+   {
+    "unit": "CB",
+    "name": "코르크 바",
+    "covers": 1079,
+    "avg_check": 64000,
+    "revenue": 69007200,
+    "budget": 79936000,
+    "vs_budget": -0.137,
+    "vs_ly": -0.017,
+    "covers_vs_ly": -0.029,
+    "check_vs_ly": 0.012
+   },
+   {
+    "unit": "RS",
+    "name": "룸서비스",
+    "covers": 554,
+    "avg_check": 46800,
+    "revenue": 25927000,
+    "budget": 27180000,
+    "vs_budget": -0.046,
+    "vs_ly": 0.096,
+    "covers_vs_ly": 0.063,
+    "check_vs_ly": 0.03
+   }
+  ],
+  "total": {
+   "covers": 14233,
+   "revenue": 688406000,
+   "budget": 736596000,
+   "vs_budget": -0.065,
+   "vs_ly": 0.074,
+   "avg_check": 48400
+  }
+ },
+ "weekly": {
+  "rows": [
+   {
+    "unit": "PK_BF",
+    "name": "파인 키친 조식",
+    "covers": 1014,
+    "avg_check": 44900,
+    "revenue": 45566800,
+    "budget": 45563000,
+    "vs_budget": 0.0,
+    "vs_ly": 0.099,
+    "covers_vs_ly": 0.066,
+    "check_vs_ly": 0.031
+   },
+   {
+    "unit": "PK_LU",
+    "name": "파인 키친 런치",
+    "covers": 575,
+    "avg_check": 56600,
+    "revenue": 32569900,
+    "budget": 33143000,
+    "vs_budget": -0.017,
+    "vs_ly": 0.13,
+    "covers_vs_ly": 0.085,
+    "check_vs_ly": 0.041
+   },
+   {
+    "unit": "PK_DI",
+    "name": "파인 키친 디너",
+    "covers": 598,
+    "avg_check": 82900,
+    "revenue": 49589500,
+    "budget": 53983000,
+    "vs_budget": -0.081,
+    "vs_ly": 0.035,
+    "covers_vs_ly": -0.021,
+    "check_vs_ly": 0.058
+   },
+   {
+    "unit": "RL",
+    "name": "리버 라운지",
+    "covers": 802,
+    "avg_check": 16600,
+    "revenue": 13349100,
+    "budget": 14027000,
+    "vs_budget": -0.048,
+    "vs_ly": 0.097,
+    "covers_vs_ly": 0.057,
+    "check_vs_ly": 0.038
+   },
+   {
+    "unit": "CB",
+    "name": "코르크 바",
+    "covers": 262,
+    "avg_check": 65100,
+    "revenue": 17058200,
+    "budget": 18817000,
+    "vs_budget": -0.093,
+    "vs_ly": 0.024,
+    "covers_vs_ly": -0.011,
+    "check_vs_ly": 0.036
+   },
+   {
+    "unit": "RS",
+    "name": "룸서비스",
+    "covers": 116,
+    "avg_check": 46300,
+    "revenue": 5365200,
+    "budget": 6399000,
+    "vs_budget": -0.162,
+    "vs_ly": -0.086,
+    "covers_vs_ly": -0.101,
+    "check_vs_ly": 0.016
+   }
+  ],
+  "total": {
+   "covers": 3367,
+   "revenue": 163498700,
+   "budget": 171932000,
+   "vs_budget": -0.049,
+   "vs_ly": 0.069,
+   "avg_check": 48600
+  }
+ },
+ "monthly": {
+  "labels": [
+   "25.12",
+   "26.01",
+   "26.02",
+   "26.03",
+   "26.04",
+   "26.05",
+   "26.06",
+   "26.07",
+   "26.08",
+   "26.09",
+   "26.10",
+   "26.11"
+  ],
+  "revenue": [
+   799,
+   635,
+   613,
+   715,
+   741,
+   822,
+   681,
+   763,
+   793,
+   723,
+   788,
+   688
+  ],
+  "budget": [
+   847,
+   680,
+   655,
+   748,
+   752,
+   840,
+   739,
+   817,
+   854,
+   772,
+   831,
+   737
+  ],
+  "ly": [
+   765,
+   591,
+   558,
+   667,
+   648,
+   733,
+   644,
+   703,
+   761,
+   667,
+   723,
+   650
+  ]
+ },
+ "channels": [
+  {
+   "channel": "네이버 플레이스",
+   "n": 72,
+   "rating": 4.11,
+   "neg_share": 0.17,
+   "top_pos": "맛",
+   "top_neg": "소음"
+  },
+  {
+   "channel": "인스타그램",
+   "n": 13,
+   "rating": null,
+   "neg_share": 0.08,
+   "top_pos": "맛",
+   "top_neg": "맛"
+  },
+  {
+   "channel": "구글",
+   "n": 10,
+   "rating": 3.8,
+   "neg_share": 0.2,
+   "top_pos": "분위기",
+   "top_neg": "가격"
+  },
+  {
+   "channel": "네이버 블로그",
+   "n": 10,
+   "rating": null,
+   "neg_share": 0.1,
+   "top_pos": "맛",
+   "top_neg": "가격"
+  },
+  {
+   "channel": "캐치테이블",
+   "n": 7,
+   "rating": 4.0,
+   "neg_share": 0.14,
+   "top_pos": "서비스",
+   "top_neg": "소음"
+  }
+ ],
+ "wait": {
+  "labels": [
+   "04/27",
+   "05/04",
+   "05/11",
+   "05/18",
+   "05/25",
+   "06/01",
+   "06/08",
+   "06/15",
+   "06/22",
+   "06/29",
+   "07/06",
+   "07/13",
+   "07/20",
+   "07/27",
+   "08/03",
+   "08/10",
+   "08/17",
+   "08/24",
+   "08/31",
+   "09/07",
+   "09/14",
+   "09/21",
+   "09/28",
+   "10/05",
+   "10/12",
+   "10/19",
+   "10/26",
+   "11/02",
+   "11/09",
+   "11/16",
+   "11/23",
+   "11/30"
+  ],
+  "rate": [
+   0.0,
+   2.4,
+   0.0,
+   3.4,
+   0.0,
+   0.0,
+   0.0,
+   7.4,
+   0.0,
+   2.5,
+   3.2,
+   0.0,
+   6.1,
+   10.3,
+   10.8,
+   10.8,
+   9.3,
+   6.9,
+   19.5,
+   20.9,
+   8.6,
+   4.9,
+   2.6,
+   6.1,
+   3.6,
+   3.0,
+   0.0,
+   0.0,
+   0.0,
+   6.2,
+   0.0,
+   0.0
+  ]
+ },
+ "actions": [
+  {
+   "id": "A1",
+   "unit": "파인 키친 디너",
+   "name": "봄 시즌 디너 메뉴 (디저트 코너 강화)",
+   "true_revenue": 0.102,
+   "est_revenue": 0.145,
+   "ci": [
+    0.093,
+    0.199
+   ],
+   "true_verdict": "효과 있음",
+   "model_verdict": "효과 있음",
+   "model_ok": true,
+   "naive_before_after": 0.171,
+   "naive_verdict": "효과 있음",
+   "naive_ok": true,
+   "naive_vs_ly": 0.186,
+   "verdict_text": "효과 있음"
+  },
+  {
+   "id": "A2",
+   "unit": "코르크 바",
+   "name": "와인 인플루언서 3인 방문·릴스",
+   "true_revenue": 0.134,
+   "est_revenue": 0.207,
+   "ci": [
+    0.088,
+    0.339
+   ],
+   "true_verdict": "효과 있음",
+   "model_verdict": "효과 있음",
+   "model_ok": true,
+   "naive_before_after": 0.345,
+   "naive_verdict": "효과 있음",
+   "naive_ok": true,
+   "naive_vs_ly": 0.248,
+   "verdict_text": "효과 있음"
+  },
+  {
+   "id": "A3",
+   "unit": "리버 라운지",
+   "name": "라운지 음료 20% 할인",
+   "true_revenue": -0.082,
+   "est_revenue": -0.085,
+   "ci": [
+    -0.139,
+    -0.028
+   ],
+   "true_verdict": "매출 감소",
+   "model_verdict": "매출 감소",
+   "model_ok": true,
+   "naive_before_after": -0.215,
+   "naive_verdict": "매출 감소",
+   "naive_ok": true,
+   "naive_vs_ly": -0.013,
+   "verdict_text": "매출 감소"
+  },
+  {
+   "id": "A4",
+   "unit": "파인 키친 조식",
+   "name": "카드사 조식 15% 청구할인 (주말)",
+   "true_revenue": 0.0,
+   "est_revenue": 0.018,
+   "ci": [
+    -0.038,
+    0.078
+   ],
+   "true_verdict": "효과 불분명",
+   "model_verdict": "효과 불분명",
+   "model_ok": true,
+   "naive_before_after": 0.103,
+   "naive_verdict": "효과 있음",
+   "naive_ok": false,
+   "naive_vs_ly": 0.081,
+   "verdict_text": "효과 불분명"
+  },
+  {
+   "id": "A5",
+   "unit": "파인 키친 런치",
+   "name": "직장인 런치 SNS 광고",
+   "true_revenue": 0.09,
+   "est_revenue": 0.055,
+   "ci": [
+    -0.019,
+    0.135
+   ],
+   "true_verdict": "효과 있음",
+   "model_verdict": "효과 불분명",
+   "model_ok": false,
+   "naive_before_after": 0.265,
+   "naive_verdict": "효과 있음",
+   "naive_ok": true,
+   "naive_vs_ly": 0.138,
+   "verdict_text": "효과 불분명"
+  },
+  {
+   "id": "A6",
+   "unit": "파인 키친 디너",
+   "name": "가을 시즌 디너 메뉴",
+   "true_revenue": 0.0,
+   "est_revenue": 0.054,
+   "ci": [
+    0.001,
+    0.109
+   ],
+   "true_verdict": "효과 불분명",
+   "model_verdict": "효과 있음",
+   "model_ok": false,
+   "naive_before_after": -0.034,
+   "naive_verdict": "매출 감소",
+   "naive_ok": false,
+   "naive_vs_ly": 0.099,
+   "verdict_text": "효과 있음"
+  }
+ ],
+ "issue": {
+  "found": true,
+  "detected_start": "2026-07-27",
+  "true_start": "2026-08-01",
+  "weekend_cover_effect": -0.059,
+  "ci": [
+   -0.096,
+   -0.02
+  ],
+  "true_effect": -0.08
+ },
+ "signals": [
+  {
+   "unit": "CB",
+   "topic": "서비스",
+   "start": "2025-03-10",
+   "end": "2025-03-30",
+   "base_rate": 0.016,
+   "peak_rate": 0.25,
+   "weekend_share": 0.33,
+   "complaints": 6
+  },
+  {
+   "unit": "PK_BF",
+   "topic": "대기",
+   "start": "2026-07-27",
+   "end": "2026-10-18",
+   "base_rate": 0.023,
+   "peak_rate": 0.209,
+   "weekend_share": 0.75,
+   "complaints": 44
+  }
+ ],
+ "false_signals": 1,
+ "sim": {
+  "datasets": 30,
+  "per_action": {
+   "A1": {
+    "true": 0.102,
+    "mean_est": 0.107,
+    "ci_coverage": 1.0,
+    "model_correct": 1.0,
+    "naive_correct": 1.0
+   },
+   "A2": {
+    "true": 0.134,
+    "mean_est": 0.111,
+    "ci_coverage": 0.9,
+    "model_correct": 0.5,
+    "naive_correct": 0.83
+   },
+   "A3": {
+    "true": -0.082,
+    "mean_est": -0.075,
+    "ci_coverage": 0.93,
+    "model_correct": 0.77,
+    "naive_correct": 1.0
+   },
+   "A4": {
+    "true": 0.0,
+    "mean_est": -0.006,
+    "ci_coverage": 0.9,
+    "model_correct": 0.9,
+    "naive_correct": 0.1
+   },
+   "A5": {
+    "true": 0.09,
+    "mean_est": 0.098,
+    "ci_coverage": 0.9,
+    "model_correct": 0.7,
+    "naive_correct": 1.0
+   },
+   "A6": {
+    "true": 0.0,
+    "mean_est": 0.004,
+    "ci_coverage": 0.93,
+    "model_correct": 0.93,
+    "naive_correct": 0.0
+   }
+  },
+  "model_correct": 0.8,
+  "naive_correct": 0.656,
+  "ci_coverage": 0.928,
+  "issue_found": 0.9,
+  "false_signals_per_dataset": 0.63
+ },
+ "next": [
+  "파인 키친 디너: 주간 매출이 목표 대비 -8%. 작년 대비 커버 쪽이 약하므로 커버 회복 액션을 우선 검토",
+  "코르크 바: 주간 매출이 목표 대비 -9%. 작년 대비 커버 쪽이 약하므로 커버 회복 액션을 우선 검토",
+  "룸서비스: 주간 매출이 목표 대비 -16%. 작년 대비 커버 쪽이 약하므로 커버 회복 액션을 우선 검토",
+  "파인 키친 조식 · 주말 대기 불만: 2026-07-27 주부터 신호, 주말 커버 -6% 영향 추정 → 대기 알림 이후 불만률 추이 계속 확인",
+  "파인 키친 디너 · 봄 시즌 디너 메뉴 (디저트 코너 강화): 매출 +14% 효과 확인 → 내년 같은 시즌 반복 편성 검토",
+  "코르크 바 · 와인 인플루언서 3인 방문·릴스: 매출 +21% 효과 확인 → 내년 같은 시즌 반복 편성 검토",
+  "리버 라운지 · 라운지 음료 20% 할인: 커버는 늘었지만 매출 -8% → 할인 대신 세트·업셀 방식으로 재설계"
+ ],
+ "names": {
+  "PK_BF": "파인 키친 조식",
+  "PK_LU": "파인 키친 런치",
+  "PK_DI": "파인 키친 디너",
+  "RL": "리버 라운지",
+  "CB": "코르크 바",
+  "RS": "룸서비스"
+ }
+}

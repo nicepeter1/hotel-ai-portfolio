@@ -26,7 +26,7 @@ No employer, client or guest data is ever stored in this repository.
 | [Direct Booking Lab](projects/booking-funnel-lab/) | Fictional APAC hotel brand, 8 weeks of synthetic web data: SQL/Python funnel, data-quality fixes (duplicate events, bots), a broken release found, two experiments read honestly, and an EN/KO/JA booking assistant with structured outputs and tools. Rules score 91% on their own cases but 53% held-out | ✅ First version · measured |
 | [Weekly blog review report](projects/blog-review-weekly/) | Fictional hotel: blog posts filtered (other branches, unrelated businesses), masked (phones, nicknames), sorted by outlet into praise / fixes with links, sent every Friday or one day earlier on holidays. Keyword rules 97% on their own sentences, 0/20 held-out → LLM step | ✅ First version · measured |
 | Marketing pillar tracker | Get found → Get booked → Get loved: actions and results per category | Planned |
-| F&B outlet pace & review insights | Outlet reservations vs target and history, plus review strengths and fixes | Planned |
+| [F&B outlet insights](projects/fnb-outlet-insights/) | 6 outlets x meal periods, daily covers / check / revenue vs target and last year, weekly GM brief, reviews from 5 channels. Net effect of menus, discounts, publicity, influencers and card offers vs naive before/after: 80% vs 66% correct across 30 simulated datasets; review complaint → cover loss found 90% | ✅ First version · measured |
 | Weekly commercial brief | Joins the four modules into one brief, then a regional multi-hotel view | Planned |
 
 Full roadmap and module design: [VISION.md](VISION.md)

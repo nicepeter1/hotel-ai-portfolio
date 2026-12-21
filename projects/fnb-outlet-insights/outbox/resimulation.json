@@ -1,0 +1,52 @@
+{
+ "datasets": 30,
+ "per_action": {
+  "A1": {
+   "true": 0.102,
+   "mean_est": 0.107,
+   "ci_coverage": 1.0,
+   "model_correct": 1.0,
+   "naive_correct": 1.0
+  },
+  "A2": {
+   "true": 0.134,
+   "mean_est": 0.111,
+   "ci_coverage": 0.9,
+   "model_correct": 0.5,
+   "naive_correct": 0.83
+  },
+  "A3": {
+   "true": -0.082,
+   "mean_est": -0.075,
+   "ci_coverage": 0.93,
+   "model_correct": 0.77,
+   "naive_correct": 1.0
+  },
+  "A4": {
+   "true": 0.0,
+   "mean_est": -0.006,
+   "ci_coverage": 0.9,
+   "model_correct": 0.9,
+   "naive_correct": 0.1
+  },
+  "A5": {
+   "true": 0.09,
+   "mean_est": 0.098,
+   "ci_coverage": 0.9,
+   "model_correct": 0.7,
+   "naive_correct": 1.0
+  },
+  "A6": {
+   "true": 0.0,
+   "mean_est": 0.004,
+   "ci_coverage": 0.93,
+   "model_correct": 0.93,
+   "naive_correct": 0.0
+  }
+ },
+ "model_correct": 0.8,
+ "naive_correct": 0.656,
+ "ci_coverage": 0.928,
+ "issue_found": 0.9,
+ "false_signals_per_dataset": 0.63
+}
