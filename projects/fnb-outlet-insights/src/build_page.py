@@ -67,28 +67,55 @@ wait_series = {"labels": [d.strftime("%m/%d") for d in wk.index], "rate": [round
 # actions table
 actions = [dict(**a, verdict_text=a["model_verdict"]) for a in an["actions"]]
 
-# next actions for the GM brief (rules, not a model)
+# English labels for the KO/EN toggle
+NAME_EN = {"PK_BF": "Pine Kitchen breakfast", "PK_LU": "Pine Kitchen lunch", "PK_DI": "Pine Kitchen dinner",
+           "RL": "River Lounge", "CB": "Cork Bar", "RS": "Room service"}
+UNIT_EN = {NAME[k]: v for k, v in NAME_EN.items()}
+ACT_EN = {"A1": "Spring dinner menu (bigger dessert station)", "A2": "Wine influencers: 3 visits + reels",
+          "A3": "Lounge drinks 20% off", "A4": "Card-company breakfast 15% cashback (weekends)",
+          "A5": "Office-worker lunch social ads", "A6": "Autumn dinner menu"}
+CH_EN = {"네이버 플레이스": "Naver Place", "네이버 블로그": "Naver Blog", "구글": "Google", "캐치테이블": "CatchTable", "인스타그램": "Instagram"}
+TOPIC_EN = {"맛": "taste", "메뉴 구성": "menu variety", "서비스": "service", "분위기": "ambience", "디저트": "desserts",
+            "대기": "waiting", "가격": "price", "소음": "noise", "-": "-"}
+VERDICT_EN = {"효과 있음": "Worked", "매출 감소": "Revenue down", "효과 불분명": "Unclear"}
+
+# next actions for the GM brief (rules, not a model), Korean and English
 nxt = []
 for r in week["rows"]:
     if r["vs_budget"] < -0.05:
-        drv = "커버" if r["covers_vs_ly"] < r["check_vs_ly"] else "객단가"
-        nxt.append(f'{r["name"]}: 주간 매출이 목표 대비 {r["vs_budget"]:+.0%}. 작년 대비 {drv} 쪽이 약하므로 {drv} 회복 액션을 우선 검토')
+        weak_cov = r["covers_vs_ly"] < r["check_vs_ly"]
+        drv, drv_en = ("커버", "covers") if weak_cov else ("객단가", "average check")
+        nxt.append(dict(ko=f'{r["name"]}: 주간 매출이 목표 대비 {r["vs_budget"]:+.0%}. 작년 대비 {drv} 쪽이 약하므로 {drv} 회복 액션을 우선 검토',
+                        en=f'{NAME_EN[r["unit"]]}: week revenue {r["vs_budget"]:+.0%} vs target. {drv_en.capitalize()} are the weak side vs last year, so start with actions that win back {drv_en}'))
 sig_items, act_items = [], []
 for a in an["actions"]:
+    u_en = UNIT_EN[a["unit"]]
     if a["model_verdict"] == "효과 있음":
-        act_items.append(f'{a["unit"]} · {a["name"]}: 매출 {a["est_revenue"]:+.0%} 효과 확인 → 내년 같은 시즌 반복 편성 검토')
+        act_items.append(dict(ko=f'{a["unit"]} · {a["name"]}: 매출 {a["est_revenue"]:+.0%} 효과 확인 → 내년 같은 시즌 반복 편성 검토',
+                              en=f'{u_en} · {ACT_EN[a["id"]]}: revenue {a["est_revenue"]:+.0%} confirmed → plan it again for the same season next year'))
     elif a["model_verdict"] == "매출 감소":
-        act_items.append(f'{a["unit"]} · {a["name"]}: 커버는 늘었지만 매출 {a["est_revenue"]:+.0%} → 할인 대신 세트·업셀 방식으로 재설계')
+        act_items.append(dict(ko=f'{a["unit"]} · {a["name"]}: 커버는 늘었지만 매출 {a["est_revenue"]:+.0%} → 할인 대신 세트·업셀 방식으로 재설계',
+                              en=f'{u_en} · {ACT_EN[a["id"]]}: more covers but revenue {a["est_revenue"]:+.0%} → redesign as a set or upsell instead of a discount'))
 sig = an["issue_check"]
 if sig["found"]:
-    sig_items.append(f'파인 키친 조식 · 주말 대기 불만: {sig["detected_start"]} 주부터 신호, 주말 커버 {sig["weekend_cover_effect"]:+.0%} 영향 추정 → 대기 알림 이후 불만률 추이 계속 확인')
+    sig_items.append(dict(ko=f'파인 키친 조식 · 주말 대기 불만: {sig["detected_start"]} 주부터 신호, 주말 커버 {sig["weekend_cover_effect"]:+.0%} 영향 추정 → 대기 알림 이후 불만률 추이 계속 확인',
+                          en=f'Pine Kitchen breakfast · weekend waiting complaints: signal from the week of {sig["detected_start"]}, about {sig["weekend_cover_effect"]:+.0%} weekend covers → keep watching the complaint rate after the queue alert'))
 for c in channels:
     if c["neg_share"] >= 0.25:
-        sig_items.append(f'{c["channel"]}: 이번 주 불만 비중 {c["neg_share"]:.0%} (주요 불만: {c["top_neg"]}) → 답글·원인 확인')
+        sig_items.append(dict(ko=f'{c["channel"]}: 이번 주 불만 비중 {c["neg_share"]:.0%} (주요 불만: {c["top_neg"]}) → 답글·원인 확인',
+                              en=f'{CH_EN[c["channel"]]}: {c["neg_share"]:.0%} complaints this week (mostly {TOPIC_EN[c["top_neg"]]}) → reply and find the cause'))
+for c in channels:
+    c.update(channel_en=CH_EN[c["channel"]], top_pos_en=TOPIC_EN[c["top_pos"]], top_neg_en=TOPIC_EN[c["top_neg"]])
+for a in actions:
+    a.update(name_en=ACT_EN[a["id"]], unit_en=UNIT_EN[a["unit"]], model_verdict_en=VERDICT_EN[a["model_verdict"]], naive_verdict_en=VERDICT_EN[a["naive_verdict"]])
+for b in (daily, mtd, week):
+    for r in b["rows"]:
+        r["name_en"] = NAME_EN[r["unit"]]
+signals_out = [dict(s, topic_en=TOPIC_EN[s["topic"]]) for s in an["signals"]]
 
 data = dict(day=DAY.strftime("%Y-%m-%d"), week=[WEEK[0].strftime("%m/%d"), WEEK[1].strftime("%m/%d")], daily=daily, mtd=mtd, weekly=week,
             monthly=monthly, channels=channels, wait=wait_series, actions=actions, issue=an["issue_check"],
-            signals=an["signals"], false_signals=len(an["false_signals"]), sim=sim, next=(nxt[:3] + sig_items + act_items)[:7], names=NAME)
+            signals=signals_out, false_signals=len(an["false_signals"]), sim=sim, next=(nxt[:3] + sig_items + act_items)[:7], names=NAME, names_en=NAME_EN)
 (ROOT / "outbox" / "page_data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1))
 tpl = (ROOT / "web" / "template.html").read_text()
 (ROOT / "web" / "index.html").write_text(tpl.replace("/*DATA*/null", json.dumps(data, ensure_ascii=False)))

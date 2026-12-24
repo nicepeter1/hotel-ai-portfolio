@@ -36,20 +36,20 @@ ul.next{margin:0;padding-left:18px;line-height:1.75}
 .note{font-size:12px;color:var(--sub);line-height:1.6}
 .scroll{overflow-x:auto}
 footer{text-align:center;color:var(--sub);font-size:12px;padding:10px 0 30px}
+.lang{position:absolute;top:16px;right:20px;display:flex;border:1px solid rgba(255,255,255,.5);border-radius:6px;overflow:hidden}
+.lang button{background:transparent;color:#fff;border:0;padding:5px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+.lang button.on{background:#fff;color:#173a5e;font-weight:700}
+header{position:relative;padding-right:120px}
+@media(max-width:600px){header{padding-right:24px;padding-top:52px}}
 </style>
 </head>
 <body>
 <header>
-  <h1><span class="tag">가상 데이터</span>식음 업장 실적 &amp; 리뷰 인사이트 · 하버앤파인 가람</h1>
-  <p>F&amp;B Outlet Insights — 6개 업장·시간대의 커버·객단가·매출을 목표·작년과 매일 비교하고, 어떤 액션이 실제로 매출을 움직였는지, 어떤 리뷰 신호가 실적을 깎았는지 측정합니다.</p>
+  <div class="lang" role="group" aria-label="Language"><button data-l="ko" class="on">국문</button><button data-l="en">EN</button></div>
+  <h1 id="h1"></h1>
+  <p id="sub"></p>
 </header>
-<nav id="tabs">
-  <button data-t="daily" class="on">데일리 리포트</button>
-  <button data-t="weekly">주간 GM 브리프</button>
-  <button data-t="actions">액션 효과</button>
-  <button data-t="reviews">리뷰 신호</button>
-  <button data-t="method">방법·정확도</button>
-</nav>
+<nav id="tabs"></nav>
 <main>
 <section id="daily" class="on"></section>
 <section id="weekly"></section>
@@ -57,38 +57,38 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:10px 0 30px}
 <section id="reviews"></section>
 <section id="method"></section>
 </main>
-<footer>모든 호텔명·실적·리뷰는 가상 데이터이며, 공휴일만 공공 데이터입니다. All hotel names, results and reviews are fictional; only public holidays are real data.</footer>
+<footer id="foot"></footer>
 <script>
 const D = /*DATA*/null;
-const won = v => (v/1e6).toFixed(1)+'백만';
-const num = v => v.toLocaleString('ko-KR');
+let LANG = 'ko', TAB = 'daily';
+const t = (ko, en) => LANG === 'ko' ? ko : en;
+const won = v => LANG==='ko' ? (v/1e6).toFixed(1)+'백만' : '₩'+(v/1e6).toFixed(1)+'M';
+const num = v => v.toLocaleString(LANG==='ko'?'ko-KR':'en-US');
 const pct = (v,d=1) => (v>0?'+':'')+(v*100).toFixed(d)+'%';
 const cls = v => v>0.005?'up':(v<-0.005?'down':'flat');
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uname = r => t(r.name, r.name_en);
+const unit = u => t(D.names[u], D.names_en[u]);
+const VKO = {'Worked':'효과 있음','Revenue down':'매출 감소','Unclear':'효과 불분명'};
 
-document.getElementById('tabs').addEventListener('click',e=>{
-  const t=e.target.dataset.t; if(!t) return;
-  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
-  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
-});
+const TABS = [['daily','데일리 리포트','Daily report'],['weekly','주간 GM 브리프','Weekly GM brief'],['actions','액션 효과','Action effects'],['reviews','리뷰 신호','Review signals'],['method','방법·정확도','Method & accuracy']];
 
 function perfTable(b){
-  let h='<div class="scroll"><table><tr><th>업장</th><th>커버</th><th>객단가</th><th>매출</th><th>목표</th><th>목표 대비</th><th>작년 대비</th><th>커버 작년비</th><th>객단가 작년비</th></tr>';
-  for(const r of b.rows) h+=`<tr><td>${r.name}</td><td>${num(r.covers)}</td><td>${num(r.avg_check)}</td><td>${won(r.revenue)}</td><td>${won(r.budget)}</td>
+  let h=`<div class="scroll"><table><tr><th>${t('업장','Outlet')}</th><th>${t('커버','Covers')}</th><th>${t('객단가','Avg check')}</th><th>${t('매출','Revenue')}</th><th>${t('목표','Target')}</th><th>${t('목표 대비','vs target')}</th><th>${t('작년 대비','vs LY')}</th><th>${t('커버 작년비','Covers vs LY')}</th><th>${t('객단가 작년비','Check vs LY')}</th></tr>`;
+  for(const r of b.rows) h+=`<tr><td>${uname(r)}</td><td>${num(r.covers)}</td><td>${num(r.avg_check)}</td><td>${won(r.revenue)}</td><td>${won(r.budget)}</td>
     <td class="${cls(r.vs_budget)}">${pct(r.vs_budget)}</td><td class="${cls(r.vs_ly)}">${pct(r.vs_ly)}</td>
     <td class="${cls(r.covers_vs_ly)}">${pct(r.covers_vs_ly)}</td><td class="${cls(r.check_vs_ly)}">${pct(r.check_vs_ly)}</td></tr>`;
-  const t=b.total;
-  h+=`<tr class="total"><td>합계</td><td>${num(t.covers)}</td><td>${num(t.avg_check)}</td><td>${won(t.revenue)}</td><td>${won(t.budget)}</td>
-    <td class="${cls(t.vs_budget)}">${pct(t.vs_budget)}</td><td class="${cls(t.vs_ly)}">${pct(t.vs_ly)}</td><td></td><td></td></tr></table></div>`;
+  const x=b.total;
+  h+=`<tr class="total"><td>${t('합계','Total')}</td><td>${num(x.covers)}</td><td>${num(x.avg_check)}</td><td>${won(x.revenue)}</td><td>${won(x.budget)}</td>
+    <td class="${cls(x.vs_budget)}">${pct(x.vs_budget)}</td><td class="${cls(x.vs_ly)}">${pct(x.vs_ly)}</td><td></td><td></td></tr></table></div>`;
   return h;
 }
-function kpis(t,label){
-  return `<div class="kpis"><div class="kpi"><span>${label} 매출</span><b>${won(t.revenue)}</b></div>
-  <div class="kpi"><span>목표 대비</span><b class="${cls(t.vs_budget)}">${pct(t.vs_budget)}</b></div>
-  <div class="kpi"><span>작년 대비</span><b class="${cls(t.vs_ly)}">${pct(t.vs_ly)}</b></div>
-  <div class="kpi"><span>커버 / 객단가</span><b>${num(t.covers)} / ${num(t.avg_check)}</b></div></div>`;
+function kpis(x,label){
+  return `<div class="kpis"><div class="kpi"><span>${label}</span><b>${won(x.revenue)}</b></div>
+  <div class="kpi"><span>${t('목표 대비','vs target')}</span><b class="${cls(x.vs_budget)}">${pct(x.vs_budget)}</b></div>
+  <div class="kpi"><span>${t('작년 대비','vs last year')}</span><b class="${cls(x.vs_ly)}">${pct(x.vs_ly)}</b></div>
+  <div class="kpi"><span>${t('커버 / 객단가','Covers / avg check')}</span><b>${num(x.covers)} / ${num(x.avg_check)}</b></div></div>`;
 }
-
 // SVG grouped bar chart with a value label on every bar
 function bars(labels, series, opt={}){
   const W=Math.max(640, labels.length*(series.length*22+26)), H=opt.h||260, L=46, B=28, T=22;
@@ -104,88 +104,105 @@ function bars(labels, series, opt={}){
       const v=se.values[i]; if(v==null) return;
       const x=x0+j*bw, y1=y(Math.max(v,0)), y2=y(Math.min(v,0));
       s+=`<rect x="${x}" y="${y1}" width="${bw-3}" height="${Math.max(1,y2-y1)}" fill="${se.color}" rx="2"/>`;
-      const txt=opt.fmt?opt.fmt(v):v;
-      s+=`<text x="${x+(bw-3)/2}" y="${v>=0?y1-4:y2+11}" font-size="${opt.fs||10}" text-anchor="middle" fill="#333">${txt}</text>`;
+      s+=`<text x="${x+(bw-3)/2}" y="${v>=0?y1-4:y2+11}" font-size="${opt.fs||10}" text-anchor="middle" fill="#333">${opt.fmt?opt.fmt(v):v}</text>`;
     });
     s+=`<text x="${L+i*gw+gw/2}" y="${H-9}" font-size="11.5" text-anchor="middle" fill="#5b6270">${esc(lab)}</text>`;
   });
   s+='</svg>';
-  const lg=series.map(se=>`<i style="background:${se.color}"></i>${se.name}`).join('');
-  return `<div class="chart">${s}</div><div class="legend">${lg}</div>`;
+  return `<div class="chart">${s}</div><div class="legend">${series.map(se=>`<i style="background:${se.color}"></i>${se.name}`).join('')}</div>`;
+}
+const pill = v => `<span class="pill ${v==='Worked'?'p-good':v==='Revenue down'?'p-bad':'p-unk'}">${t(VKO[v],v)}</span>`;
+
+function render(){
+  document.documentElement.lang = LANG;
+  document.title = t('식음 업장 실적 & 리뷰 인사이트','F&B Outlet Insights');
+  document.getElementById('h1').innerHTML = `<span class="tag">${t('가상 데이터','Synthetic data')}</span>${t('식음 업장 실적 &amp; 리뷰 인사이트 · 하버앤파인 가람','F&amp;B Outlet Insights · Harbour &amp; Pine Garam')}`;
+  document.getElementById('sub').textContent = t('6개 업장·시간대의 커버·객단가·매출을 목표·작년과 매일 비교하고, 어떤 액션이 실제로 매출을 움직였는지, 어떤 리뷰 신호가 실적을 깎았는지 측정합니다.',
+    'Covers, average check and revenue for 6 outlets and meal periods, compared daily with target and last year, plus which actions really moved revenue and which review complaints cost covers.');
+  document.getElementById('tabs').innerHTML = TABS.map(([id,ko,en])=>`<button data-t="${id}" class="${id===TAB?'on':''}">${t(ko,en)}</button>`).join('');
+  document.getElementById('foot').textContent = t('모든 호텔명·실적·리뷰는 가상 데이터이며, 공휴일만 공공 데이터입니다.','All hotel names, results and reviews are fictional; only Korean public holidays are real data.');
+  const md = D.day.slice(5).replace('-','/');
+
+  document.getElementById('daily').innerHTML = `
+<div class="card"><h2>${t('데일리 리포트','Daily report')} · ${D.day} (${t('월','Mon')})</h2><p class="hint">${t('받는 사람: 식음팀장, 영업마케팅팀장 · 매일 아침 발송 · 작년 대비는 같은 요일(364일 전) 기준','For: F&B head, Sales & Marketing head · every morning · last year = same weekday, 364 days earlier')}</p>
+${kpis(D.daily.total,t('어제 매출','Yesterday revenue'))}${perfTable(D.daily)}</div>
+<div class="card"><h2>${t('이번 달 누계','Month to date')} (11/1 ~ ${md})</h2><p class="hint">${t('월 목표 달성 흐름을 같이 봅니다.','How the month is tracking against target.')}</p>
+${kpis(D.mtd.total,t('월 누계 매출','MTD revenue'))}${perfTable(D.mtd)}
+${bars(D.mtd.rows.map(uname),[
+  {name:t('매출 (백만원)','Revenue (₩M)'),color:'#1a5fb4',values:D.mtd.rows.map(r=>+(r.revenue/1e6).toFixed(0))},
+  {name:t('목표 (백만원)','Target (₩M)'),color:'#9fc0e8',values:D.mtd.rows.map(r=>+(r.budget/1e6).toFixed(0))}],{fs:10.5})}</div>`;
+
+  const chRows = D.channels.map(c=>`<tr><td>${t(c.channel,c.channel_en)}</td><td>${c.n}</td><td>${c.rating??'-'}</td><td class="${c.neg_share>=0.25?'down':''}">${(c.neg_share*100).toFixed(0)}%</td><td>${t(c.top_pos,c.top_pos_en)}</td><td>${t(c.top_neg,c.top_neg_en)}</td></tr>`).join('');
+  document.getElementById('weekly').innerHTML = `
+<div class="card"><h2>${t('주간 GM 브리프','Weekly GM brief')} · ${D.week[0]} ~ ${D.week[1]}</h2><p class="hint">${t('받는 사람: GM · 매주 월요일 · 한 장 요약','For: GM · every Monday · one page')}</p>
+${kpis(D.weekly.total,t('주간 매출','Week revenue'))}
+<div class="two"><div><h3 style="font-size:14px;margin:4px 0 8px">${t('이번 주 다음 액션','Next actions this week')}</h3><ul class="next">${D.next.map(x=>`<li>${esc(t(x.ko,x.en))}</li>`).join('')}</ul></div>
+<div><h3 style="font-size:14px;margin:4px 0 8px">${t('이번 주 리뷰 (5개 채널)','Reviews this week (5 channels)')}</h3><div class="scroll"><table><tr><th>${t('채널','Channel')}</th><th>${t('건수','Reviews')}</th><th>${t('평점','Rating')}</th><th>${t('불만 비중','Complaints')}</th><th>${t('주요 칭찬','Top praise')}</th><th>${t('주요 불만','Top complaint')}</th></tr>${chRows}</table></div>
+<p class="note">${t("인스타그램·네이버 블로그는 평점이 없어 '-'로 표시합니다.","Instagram and Naver Blog have no star rating, shown as '-'.")}</p></div></div></div>
+<div class="card"><h2>${t('업장별 주간 실적','Week by outlet')}</h2>${perfTable(D.weekly)}</div>
+<div class="card"><h2>${t('월별 식음 매출 (백만원)','Monthly F&B revenue (₩M)')}</h2><p class="hint">${t('12월~11월, 목표·작년과 비교','December to November, vs target and last year')}</p>
+${bars(D.monthly.labels,[{name:t('매출','Revenue'),color:'#1a5fb4',values:D.monthly.revenue},{name:t('목표','Target'),color:'#9fc0e8',values:D.monthly.budget},{name:t('작년','Last year'),color:'#c9ced6',values:D.monthly.ly}],{fs:9,h:280})}</div>`;
+
+  const aRows = D.actions.map(a=>`<tr><td>${esc(t(a.name,a.name_en))}<br><span class="note">${t(a.unit,a.unit_en)}</span></td>
+  <td>${pct(a.est_revenue)}<br><span class="note">${pct(a.ci[0])} ~ ${pct(a.ci[1])}</span></td><td>${pill(a.model_verdict_en)}</td>
+  <td>${pct(a.naive_before_after)}</td><td>${pill(a.naive_verdict_en)}</td><td>${pct(a.true_revenue)} ${a.model_ok?'✅':'❌'}</td></tr>`).join('');
+  document.getElementById('actions').innerHTML = `
+<div class="card"><h2>${t('어떤 액션이 실제로 매출을 움직였나','Which actions really moved revenue')}</h2>
+<p class="hint">${t('계절·요일·공휴일·비·작년 수준을 빼고 남은 순효과(95% 구간)와, 흔히 쓰는 "직전 같은 기간과 비교"를 나란히 봅니다. 정답은 가상 데이터에 미리 심어 둔 효과입니다.','Net effect after season, weekday, holidays, rain and last year are taken out (95% interval), next to the usual "same period just before" reading. The answer is the effect planted in the synthetic data.')}</p>
+<div class="scroll"><table><tr><th>${t('액션 · 업장','Action · outlet')}</th><th>${t('순효과 (매출)','Net effect (revenue)')}</th><th>${t('판정','Verdict')}</th><th>${t('단순 전후 비교','Naive before/after')}</th><th>${t('단순 판정','Naive verdict')}</th><th>${t('정답','Answer')}</th></tr>${aRows}</table></div></div>
+<div class="card"><h2>${t('순효과 vs 단순 전후 비교 (매출, %)','Net effect vs naive before/after (revenue, %)')}</h2>
+${bars(D.actions.map(a=>a.id+' '+t(a.unit.replace('파인 키친 ',''),a.unit_en.replace('Pine Kitchen ',''))),[
+ {name:t('순효과 추정','Net effect'),color:'#1a5fb4',values:D.actions.map(a=>+(a.est_revenue*100).toFixed(1))},
+ {name:t('단순 전후 비교','Naive before/after'),color:'#f2b84b',values:D.actions.map(a=>+(a.naive_before_after*100).toFixed(1))},
+ {name:t('정답','Answer'),color:'#2e7d4f',values:D.actions.map(a=>+(a.true_revenue*100).toFixed(1))}],{fs:9.5,fmt:v=>v.toFixed(1)})}
+<p class="note">${t('카드사 조식 할인(A4)은 7월 성수기에 걸려 단순 비교로는 +10%처럼 보이지만 순효과는 0 근처입니다. 라운지 20% 할인(A3)은 커버를 늘렸지만 객단가가 떨어져 매출은 줄었습니다.','The card-company breakfast offer (A4) ran in the July peak, so before/after shows about +10%, but the net effect is near zero. The 20% lounge discount (A3) added covers, yet the lower check cut revenue.')}</p></div>`;
+
+  const I = D.issue;
+  const sigRows = D.signals.map(s=>`<tr><td>${unit(s.unit)}</td><td>${t(s.topic,s.topic_en)}</td><td>${s.start} ~ ${s.end}</td><td>${(s.base_rate*100).toFixed(1)}% → ${(s.peak_rate*100).toFixed(0)}%</td><td>${(s.weekend_share*100).toFixed(0)}%</td><td>${s.complaints}</td></tr>`).join('');
+  document.getElementById('reviews').innerHTML = `
+<div class="card"><h2>${t('리뷰 불만이 실적을 깎은 곳','Where review complaints cost results')}</h2>
+<p class="hint">${t("업장·주제별 주간 불만 비율을 그동안의 평균과 비교합니다. 2주 연속 크게 높고(p&lt;0.001) 3주째에도 2배 이상이면 '신호'로 확정합니다.",'Weekly complaint rate per outlet and topic vs its own history. Two weeks far above (p&lt;0.001) and a third week still at 2x confirms a signal.')}</p>
+<div class="kpis"><div class="kpi"><span>${t('확정 신호','Confirmed signal')}</span><b>${t('파인 키친 조식 · 대기','Pine Kitchen breakfast · waiting')}</b></div>
+<div class="kpi"><span>${t('감지 시작','Detected from')}</span><b>${I.detected_start}</b></div>
+<div class="kpi"><span>${t('주말 커버 영향 (추정)','Weekend covers (estimate)')}</span><b class="down">${pct(I.weekend_cover_effect)}</b></div>
+<div class="kpi"><span>${t('정답 (심어 둔 효과)','Answer (planted)')}</span><b>${pct(I.true_effect,0)} · ${I.true_start.slice(5).replace('-','/')}~</b></div></div>
+<h3 style="font-size:14px;margin:6px 0">${t("파인 키친 조식 · 주간 '대기' 불만 비율 (%)","Pine Kitchen breakfast · weekly 'waiting' complaint rate (%)")}</h3>
+${bars(D.wait.labels,[{name:t('대기 불만 비율','Waiting complaint rate'),color:'#b3402f',values:D.wait.rate}],{fs:8.5,h:230})}
+<p class="note">${t(`8월부터 주말 조식 대기 불만이 늘었고, 9/21 대기 알림 도입 뒤 줄었습니다. 같은 기간 주말 조식 커버는 약 ${pct(I.weekend_cover_effect,0)} 줄어든 것으로 추정됩니다 (95% 구간 ${pct(I.ci[0])} ~ ${pct(I.ci[1])}).`,
+ `Weekend breakfast waiting complaints rose from August and fell after the queue alert on 9/21. Weekend breakfast covers fell by about ${pct(I.weekend_cover_effect,0)} in that period (95% interval ${pct(I.ci[0])} to ${pct(I.ci[1])}).`)}</p></div>
+<div class="card"><h2>${t('감지된 신호 전체','All signals found')}</h2><div class="scroll"><table><tr><th>${t('업장','Outlet')}</th><th>${t('주제','Topic')}</th><th>${t('기간','Period')}</th><th>${t('불만 비율 (평소 → 최고)','Complaint rate (usual → peak)')}</th><th>${t('주말 비중','Weekend share')}</th><th>${t('불만 건수','Complaints')}</th></tr>${sigRows}</table></div>
+<p class="note">${t('2개 중 1개는 우연히 생긴 거짓 신호입니다 (코르크 바 · 서비스, 작년 3월). 여러 업장·주제를 동시에 보면 거짓 신호를 완전히 없앨 수 없어서, 확정 기준을 엄격하게 두고 실적 영향까지 확인한 뒤에만 액션으로 올립니다.','One of the two is a chance false signal (Cork Bar · service, March last year). Watching many outlets and topics at once never removes false signals entirely, so the bar is strict and a signal becomes an action only after its effect on results is checked.')}</p></div>`;
+
+  const S=D.sim, PA=S.per_action;
+  const simRows = Object.entries(PA).map(([k,v])=>{const a=D.actions.find(a=>a.id===k);return `<tr><td>${k} ${esc(t(a.name,a.name_en))}</td><td>${pct(v.true)}</td><td>${pct(v.mean_est)}</td><td>${(v.ci_coverage*100).toFixed(0)}%</td><td>${(v.model_correct*100).toFixed(0)}%</td><td>${(v.naive_correct*100).toFixed(0)}%</td></tr>`}).join('');
+  document.getElementById('method').innerHTML = `
+<div class="card"><h2>${t('정확도: 한 번이 아니라 30번 다시 만들어 측정','Accuracy: measured on 30 fresh datasets, not one')}</h2>
+<p class="hint">${t('데이터 한 벌은 운이 좋거나 나쁠 수 있어서, 같은 규칙으로 가상 데이터를 30번 새로 만들고 매번 분석했습니다.','One dataset can be lucky or unlucky, so the same rules generated 30 new datasets and each was analysed.')}</p>
+<div class="kpis"><div class="kpi"><span>${t('판정 정확도 · 순효과','Verdicts correct · net effect')}</span><b>${(S.model_correct*100).toFixed(0)}%</b></div>
+<div class="kpi"><span>${t('판정 정확도 · 단순 전후 비교','Verdicts correct · naive')}</span><b>${(S.naive_correct*100).toFixed(0)}%</b></div>
+<div class="kpi"><span>${t('95% 구간에 정답 포함','Answer inside 95% interval')}</span><b>${(S.ci_coverage*100).toFixed(0)}%</b></div>
+<div class="kpi"><span>${t('리뷰 신호 감지 / 거짓 신호','Review signal found / false signals')}</span><b>${(S.issue_found*100).toFixed(0)}% / ${S.false_signals_per_dataset}${t('개','')}</b></div></div>
+<div class="scroll"><table><tr><th>${t('액션','Action')}</th><th>${t('정답','Answer')}</th><th>${t('평균 추정','Mean estimate')}</th><th>${t('구간 포함','In interval')}</th><th>${t('순효과 정답률','Net effect correct')}</th><th>${t('단순 비교 정답률','Naive correct')}</th></tr>${simRows}</table></div>
+<p class="note">${t("단순 전후 비교는 효과가 있는 액션은 잘 잡지만, 효과가 없는 액션(A4·A6)을 성수기·비수기 때문에 '효과 있음/감소'로 잘못 읽습니다. 순효과 방식은 효과가 없는 액션을 90% 이상 맞히지만, 짧게 끝나는 인플루언서 효과(A2)나 한 달짜리 광고(A5)는 데이터가 부족해 놓치는 경우가 있습니다. 이럴 때는 액션 기간을 늘리거나 다른 업장과 비교군을 두는 것이 다음 단계입니다.",
+ 'Before/after catches real lifts but reads actions that did nothing (A4, A6) as wins or losses because of peaks and dips. The net-effect model gets those right over 90% of the time, but can miss a short influencer burst (A2) or a one-month ad (A5) for lack of data; longer windows or a comparison outlet are the next step.')}</p></div>
+<div class="card"><h2>${t('방법','Method')}</h2><ul class="next">
+<li>${t('데이터: 2024-12 ~ 2026-11, 6개 업장·시간대 일별 커버·객단가·매출·목표, 리뷰 5개 채널 약 1.2만 건 (모두 가상). 공휴일은 공공 달력, 날씨는 가상(기상청 일별 자료로 바꿔 넣을 수 있음).','Data: Dec 2024 to Nov 2026, daily covers, average check, revenue and target for 6 outlets and meal periods, about 12,000 reviews on 5 channels (all synthetic). Holidays from the public calendar; weather synthetic (can be swapped for KMA daily data).')}</li>
+<li>${t('순효과: 업장별로 log(매출) = 요일 + 월 + 공휴일 + 비 + 연도 + 액션 기간으로 회귀, 견고한 표준오차로 95% 구간.','Net effect: per outlet, log(revenue) = weekday + month + holiday + rain + year + action window, robust standard errors for the 95% interval.')}</li>
+<li>${t('리뷰 신호: 업장·주제별 주간 불만 비율을 과거 전체 평균과 정확 이항검정으로 비교.','Review signals: weekly complaint rate per outlet and topic vs all earlier weeks, exact binomial test.')}</li>
+<li>${t('다음 액션: 목표 대비 부진 업장, 효과 확인 액션, 리뷰 신호를 규칙으로 정리 (사람이 최종 판단).','Next actions: outlets behind target, proven actions and review signals, listed by rules; a person decides.')}</li></ul></div>`;
 }
 
-// ---------- daily ----------
-document.getElementById('daily').innerHTML = `
-<div class="card"><h2>데일리 리포트 · ${D.day} (월)</h2><p class="hint">받는 사람: 식음팀장, 영업마케팅팀장 · 매일 아침 발송 · 작년 대비는 같은 요일(364일 전) 기준</p>
-${kpis(D.daily.total,'어제')}${perfTable(D.daily)}</div>
-<div class="card"><h2>이번 달 누계 (11/1 ~ ${D.day.slice(5).replace('-','/')})</h2><p class="hint">월 목표 달성 흐름을 같이 봅니다.</p>
-${kpis(D.mtd.total,'월 누계')}${perfTable(D.mtd)}
-${bars(D.mtd.rows.map(r=>r.name),[
-  {name:'매출 (백만원)',color:'#1a5fb4',values:D.mtd.rows.map(r=>+(r.revenue/1e6).toFixed(0))},
-  {name:'목표 (백만원)',color:'#9fc0e8',values:D.mtd.rows.map(r=>+(r.budget/1e6).toFixed(0))}],{fs:10.5})}</div>`;
-
-// ---------- weekly ----------
-const nextList = D.next.map(x=>`<li>${esc(x)}</li>`).join('');
-const chRows = D.channels.map(c=>`<tr><td>${c.channel}</td><td>${c.n}</td><td>${c.rating??'-'}</td><td class="${c.neg_share>=0.25?'down':''}">${(c.neg_share*100).toFixed(0)}%</td><td>${c.top_pos}</td><td>${c.top_neg}</td></tr>`).join('');
-document.getElementById('weekly').innerHTML = `
-<div class="card"><h2>주간 GM 브리프 · ${D.week[0]} ~ ${D.week[1]}</h2><p class="hint">받는 사람: GM · 매주 월요일 · 한 장 요약</p>
-${kpis(D.weekly.total,'주간')}
-<div class="two"><div><h3 style="font-size:14px;margin:4px 0 8px">이번 주 다음 액션</h3><ul class="next">${nextList}</ul></div>
-<div><h3 style="font-size:14px;margin:4px 0 8px">이번 주 리뷰 (5개 채널)</h3><div class="scroll"><table><tr><th>채널</th><th>건수</th><th>평점</th><th>불만 비중</th><th>주요 칭찬</th><th>주요 불만</th></tr>${chRows}</table></div>
-<p class="note">인스타그램·네이버 블로그는 평점이 없어 '-'로 표시합니다.</p></div></div></div>
-<div class="card"><h2>업장별 주간 실적</h2>${perfTable(D.weekly)}</div>
-<div class="card"><h2>월별 식음 매출 (백만원)</h2><p class="hint">12월~11월, 목표·작년과 비교</p>
-${bars(D.monthly.labels,[{name:'매출',color:'#1a5fb4',values:D.monthly.revenue},{name:'목표',color:'#9fc0e8',values:D.monthly.budget},{name:'작년',color:'#c9ced6',values:D.monthly.ly}],{fs:9,h:280})}</div>`;
-
-// ---------- actions ----------
-const pill = v => `<span class="pill ${v==='효과 있음'?'p-good':v==='매출 감소'?'p-bad':'p-unk'}">${v}</span>`;
-const aRows = D.actions.map(a=>`<tr><td>${esc(a.name)}<br><span class="note">${a.unit}</span></td>
-  <td>${pct(a.est_revenue)}<br><span class="note">${pct(a.ci[0])} ~ ${pct(a.ci[1])}</span></td><td>${pill(a.model_verdict)}</td>
-  <td>${pct(a.naive_before_after)}</td><td>${pill(a.naive_verdict)}</td><td>${pct(a.true_revenue)} ${a.model_ok?'✅':'❌'}</td></tr>`).join('');
-document.getElementById('actions').innerHTML = `
-<div class="card"><h2>어떤 액션이 실제로 매출을 움직였나</h2>
-<p class="hint">계절·요일·공휴일·비·작년 수준을 빼고 남은 순효과(95% 구간)와, 흔히 쓰는 "직전 같은 기간과 비교"를 나란히 봅니다. 정답은 가상 데이터에 미리 심어 둔 효과입니다.</p>
-<div class="scroll"><table><tr><th>액션 · 업장</th><th>순효과 (매출)</th><th>판정</th><th>단순 전후 비교</th><th>단순 판정</th><th>정답</th></tr>${aRows}</table></div></div>
-<div class="card"><h2>순효과 vs 단순 전후 비교 (매출, %)</h2>
-${bars(D.actions.map(a=>a.id+' '+a.unit.replace('파인 키친 ','')),[
- {name:'순효과 추정',color:'#1a5fb4',values:D.actions.map(a=>+(a.est_revenue*100).toFixed(1))},
- {name:'단순 전후 비교',color:'#f2b84b',values:D.actions.map(a=>+(a.naive_before_after*100).toFixed(1))},
- {name:'정답',color:'#2e7d4f',values:D.actions.map(a=>+(a.true_revenue*100).toFixed(1))}],{fs:9.5,fmt:v=>v.toFixed(1)})}
-<p class="note">카드사 조식 할인(A4)은 7월 성수기에 걸려 단순 비교로는 +10%처럼 보이지만 순효과는 0 근처입니다. 라운지 20% 할인(A3)은 커버를 늘렸지만 객단가가 떨어져 매출은 줄었습니다.</p></div>`;
-
-// ---------- reviews ----------
-const I = D.issue;
-const sigRows = D.signals.map(s=>`<tr><td>${D.names[s.unit]}</td><td>${s.topic}</td><td>${s.start} ~ ${s.end}</td><td>${(s.base_rate*100).toFixed(1)}% → ${(s.peak_rate*100).toFixed(0)}%</td><td>${(s.weekend_share*100).toFixed(0)}%</td><td>${s.complaints}</td></tr>`).join('');
-document.getElementById('reviews').innerHTML = `
-<div class="card"><h2>리뷰 불만이 실적을 깎은 곳</h2>
-<p class="hint">업장·주제별 주간 불만 비율을 그동안의 평균과 비교합니다. 2주 연속 크게 높고(p&lt;0.001) 3주째에도 2배 이상이면 '신호'로 확정합니다.</p>
-<div class="kpis"><div class="kpi"><span>확정 신호</span><b>파인 키친 조식 · 대기</b></div>
-<div class="kpi"><span>감지 시작</span><b>${I.detected_start}</b></div>
-<div class="kpi"><span>주말 커버 영향 (추정)</span><b class="down">${pct(I.weekend_cover_effect)}</b></div>
-<div class="kpi"><span>정답 (심어 둔 효과)</span><b>${pct(I.true_effect,0)} · ${I.true_start.slice(5).replace("-","/")}~</b></div></div>
-<h3 style="font-size:14px;margin:6px 0">파인 키친 조식 · 주간 '대기' 불만 비율 (%)</h3>
-${bars(D.wait.labels,[{name:'대기 불만 비율',color:'#b3402f',values:D.wait.rate}],{fs:8.5,h:230})}
-<p class="note">8월부터 주말 조식 대기 불만이 늘었고, 9/21 대기 알림 도입 뒤 줄었습니다. 같은 기간 주말 조식 커버는 약 ${pct(I.weekend_cover_effect,0)} 줄어든 것으로 추정됩니다 (95% 구간 ${pct(I.ci[0])} ~ ${pct(I.ci[1])}).</p></div>
-<div class="card"><h2>감지된 신호 전체</h2><div class="scroll"><table><tr><th>업장</th><th>주제</th><th>기간</th><th>불만 비율 (평소 → 최고)</th><th>주말 비중</th><th>불만 건수</th></tr>${sigRows}</table></div>
-<p class="note">2개 중 1개는 우연히 생긴 거짓 신호입니다 (코르크 바 · 서비스, 작년 3월). 여러 업장·주제를 동시에 보면 거짓 신호를 완전히 없앨 수 없어서, 확정 기준을 엄격하게 두고 실적 영향까지 확인한 뒤에만 액션으로 올립니다.</p></div>`;
-
-// ---------- method ----------
-const S=D.sim, PA=S.per_action;
-const simRows = Object.entries(PA).map(([k,v])=>`<tr><td>${k} ${esc(D.actions.find(a=>a.id===k).name)}</td><td>${pct(v.true)}</td><td>${pct(v.mean_est)}</td><td>${(v.ci_coverage*100).toFixed(0)}%</td><td>${(v.model_correct*100).toFixed(0)}%</td><td>${(v.naive_correct*100).toFixed(0)}%</td></tr>`).join('');
-document.getElementById('method').innerHTML = `
-<div class="card"><h2>정확도: 한 번이 아니라 30번 다시 만들어 측정</h2>
-<p class="hint">데이터 한 벌은 운이 좋거나 나쁠 수 있어서, 같은 규칙으로 가상 데이터를 30번 새로 만들고 매번 분석했습니다.</p>
-<div class="kpis"><div class="kpi"><span>판정 정확도 · 순효과</span><b>${(S.model_correct*100).toFixed(0)}%</b></div>
-<div class="kpi"><span>판정 정확도 · 단순 전후 비교</span><b>${(S.naive_correct*100).toFixed(0)}%</b></div>
-<div class="kpi"><span>95% 구간에 정답 포함</span><b>${(S.ci_coverage*100).toFixed(0)}%</b></div>
-<div class="kpi"><span>리뷰 신호 감지 / 거짓 신호</span><b>${(S.issue_found*100).toFixed(0)}% / ${S.false_signals_per_dataset}개</b></div></div>
-<div class="scroll"><table><tr><th>액션</th><th>정답</th><th>평균 추정</th><th>구간 포함</th><th>순효과 정답률</th><th>단순 비교 정답률</th></tr>${simRows}</table></div>
-<p class="note">단순 전후 비교는 효과가 있는 액션은 잘 잡지만, 효과가 없는 액션(A4·A6)을 성수기·비수기 때문에 '효과 있음/감소'로 잘못 읽습니다. 순효과 방식은 효과가 없는 액션을 90% 이상 맞히지만, 짧게 끝나는 인플루언서 효과(A2)나 한 달짜리 광고(A5)는 데이터가 부족해 놓치는 경우가 있습니다. 이럴 때는 액션 기간을 늘리거나 다른 업장과 비교군을 두는 것이 다음 단계입니다.</p></div>
-<div class="card"><h2>방법</h2><ul class="next">
-<li>데이터: 2024-12 ~ 2026-11, 6개 업장·시간대 일별 커버·객단가·매출·목표, 리뷰 5개 채널 약 1.2만 건 (모두 가상). 공휴일은 공공 달력, 날씨는 가상(기상청 일별 자료로 바꿔 넣을 수 있음).</li>
-<li>순효과: 업장별로 log(매출) = 요일 + 월 + 공휴일 + 비 + 연도 + 액션 기간으로 회귀, 견고한 표준오차로 95% 구간.</li>
-<li>리뷰 신호: 업장·주제별 주간 불만 비율을 과거 전체 평균과 정확 이항검정으로 비교.</li>
-<li>다음 액션: 목표 대비 부진 업장, 효과 확인 액션, 리뷰 신호를 규칙으로 정리 (사람이 최종 판단).</li></ul></div>`;
+document.addEventListener('click',e=>{
+  const l=e.target.closest('.lang button'); 
+  if(l){ LANG=l.dataset.l; try{localStorage.setItem('fnb_lang',LANG)}catch(_){}; document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG)); render(); showTab(); return; }
+  const b=e.target.closest('nav button'); if(b){ TAB=b.dataset.t; showTab(); }
+});
+function showTab(){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===TAB));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===TAB));
+}
+try{ const s=localStorage.getItem('fnb_lang'); if(s==='en'||s==='ko'){ LANG=s; document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG)); } }catch(_){}
+render(); showTab();
 </script>
 </body>
 </html>

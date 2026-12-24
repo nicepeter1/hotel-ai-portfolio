@@ -16,7 +16,8 @@
     "vs_budget": -0.105,
     "vs_ly": -0.242,
     "covers_vs_ly": -0.224,
-    "check_vs_ly": -0.024
+    "check_vs_ly": -0.024,
+    "name_en": "Pine Kitchen breakfast"
    },
    {
     "unit": "PK_LU",
@@ -28,7 +29,8 @@
     "vs_budget": -0.191,
     "vs_ly": 0.017,
     "covers_vs_ly": 0.043,
-    "check_vs_ly": -0.025
+    "check_vs_ly": -0.025,
+    "name_en": "Pine Kitchen lunch"
    },
    {
     "unit": "PK_DI",
@@ -40,7 +42,8 @@
     "vs_budget": -0.104,
     "vs_ly": 0.101,
     "covers_vs_ly": 0.055,
-    "check_vs_ly": 0.044
+    "check_vs_ly": 0.044,
+    "name_en": "Pine Kitchen dinner"
    },
    {
     "unit": "RL",
@@ -52,7 +55,8 @@
     "vs_budget": -0.198,
     "vs_ly": -0.237,
     "covers_vs_ly": -0.157,
-    "check_vs_ly": -0.095
+    "check_vs_ly": -0.095,
+    "name_en": "River Lounge"
    },
    {
     "unit": "CB",
@@ -64,7 +68,8 @@
     "vs_budget": -0.411,
     "vs_ly": -0.59,
     "covers_vs_ly": -0.568,
-    "check_vs_ly": -0.051
+    "check_vs_ly": -0.051,
+    "name_en": "Cork Bar"
    },
    {
     "unit": "RS",
@@ -76,7 +81,8 @@
     "vs_budget": -0.005,
     "vs_ly": -0.151,
     "covers_vs_ly": -0.19,
-    "check_vs_ly": 0.049
+    "check_vs_ly": 0.049,
+    "name_en": "Room service"
    }
   ],
   "total": {
@@ -100,7 +106,8 @@
     "vs_budget": -0.044,
     "vs_ly": 0.095,
     "covers_vs_ly": 0.058,
-    "check_vs_ly": 0.035
+    "check_vs_ly": 0.035,
+    "name_en": "Pine Kitchen breakfast"
    },
    {
     "unit": "PK_LU",
@@ -112,7 +119,8 @@
     "vs_budget": -0.081,
     "vs_ly": 0.066,
     "covers_vs_ly": 0.044,
-    "check_vs_ly": 0.021
+    "check_vs_ly": 0.021,
+    "name_en": "Pine Kitchen lunch"
    },
    {
     "unit": "PK_DI",
@@ -124,7 +132,8 @@
     "vs_budget": -0.058,
     "vs_ly": 0.09,
     "covers_vs_ly": 0.056,
-    "check_vs_ly": 0.032
+    "check_vs_ly": 0.032,
+    "name_en": "Pine Kitchen dinner"
    },
    {
     "unit": "RL",
@@ -136,7 +145,8 @@
     "vs_budget": -0.04,
     "vs_ly": 0.072,
     "covers_vs_ly": 0.038,
-    "check_vs_ly": 0.033
+    "check_vs_ly": 0.033,
+    "name_en": "River Lounge"
    },
    {
     "unit": "CB",
@@ -148,7 +158,8 @@
     "vs_budget": -0.137,
     "vs_ly": -0.017,
     "covers_vs_ly": -0.029,
-    "check_vs_ly": 0.012
+    "check_vs_ly": 0.012,
+    "name_en": "Cork Bar"
    },
    {
     "unit": "RS",
@@ -160,7 +171,8 @@
     "vs_budget": -0.046,
     "vs_ly": 0.096,
     "covers_vs_ly": 0.063,
-    "check_vs_ly": 0.03
+    "check_vs_ly": 0.03,
+    "name_en": "Room service"
    }
   ],
   "total": {
@@ -184,7 +196,8 @@
     "vs_budget": 0.0,
     "vs_ly": 0.099,
     "covers_vs_ly": 0.066,
-    "check_vs_ly": 0.031
+    "check_vs_ly": 0.031,
+    "name_en": "Pine Kitchen breakfast"
    },
    {
     "unit": "PK_LU",
@@ -196,7 +209,8 @@
     "vs_budget": -0.017,
     "vs_ly": 0.13,
     "covers_vs_ly": 0.085,
-    "check_vs_ly": 0.041
+    "check_vs_ly": 0.041,
+    "name_en": "Pine Kitchen lunch"
    },
    {
     "unit": "PK_DI",
@@ -208,7 +222,8 @@
     "vs_budget": -0.081,
     "vs_ly": 0.035,
     "covers_vs_ly": -0.021,
-    "check_vs_ly": 0.058
+    "check_vs_ly": 0.058,
+    "name_en": "Pine Kitchen dinner"
    },
    {
     "unit": "RL",
@@ -220,7 +235,8 @@
     "vs_budget": -0.048,
     "vs_ly": 0.097,
     "covers_vs_ly": 0.057,
-    "check_vs_ly": 0.038
+    "check_vs_ly": 0.038,
+    "name_en": "River Lounge"
    },
    {
     "unit": "CB",
@@ -232,7 +248,8 @@
     "vs_budget": -0.093,
     "vs_ly": 0.024,
     "covers_vs_ly": -0.011,
-    "check_vs_ly": 0.036
+    "check_vs_ly": 0.036,
+    "name_en": "Cork Bar"
    },
    {
     "unit": "RS",
@@ -244,7 +261,8 @@
     "vs_budget": -0.162,
     "vs_ly": -0.086,
     "covers_vs_ly": -0.101,
-    "check_vs_ly": 0.016
+    "check_vs_ly": 0.016,
+    "name_en": "Room service"
    }
   ],
   "total": {
@@ -321,7 +339,10 @@
    "rating": 4.11,
    "neg_share": 0.17,
    "top_pos": "맛",
-   "top_neg": "소음"
+   "top_neg": "소음",
+   "channel_en": "Naver Place",
+   "top_pos_en": "taste",
+   "top_neg_en": "noise"
   },
   {
    "channel": "인스타그램",
@@ -329,7 +350,10 @@
    "rating": null,
    "neg_share": 0.08,
    "top_pos": "맛",
-   "top_neg": "맛"
+   "top_neg": "맛",
+   "channel_en": "Instagram",
+   "top_pos_en": "taste",
+   "top_neg_en": "taste"
   },
   {
    "channel": "구글",
@@ -337,7 +361,10 @@
    "rating": 3.8,
    "neg_share": 0.2,
    "top_pos": "분위기",
-   "top_neg": "가격"
+   "top_neg": "가격",
+   "channel_en": "Google",
+   "top_pos_en": "ambience",
+   "top_neg_en": "price"
   },
   {
    "channel": "네이버 블로그",
@@ -345,7 +372,10 @@
    "rating": null,
    "neg_share": 0.1,
    "top_pos": "맛",
-   "top_neg": "가격"
+   "top_neg": "가격",
+   "channel_en": "Naver Blog",
+   "top_pos_en": "taste",
+   "top_neg_en": "price"
   },
   {
    "channel": "캐치테이블",
@@ -353,7 +383,10 @@
    "rating": 4.0,
    "neg_share": 0.14,
    "top_pos": "서비스",
-   "top_neg": "소음"
+   "top_neg": "소음",
+   "channel_en": "CatchTable",
+   "top_pos_en": "service",
+   "top_neg_en": "noise"
   }
  ],
  "wait": {
@@ -444,7 +477,11 @@
    "naive_verdict": "효과 있음",
    "naive_ok": true,
    "naive_vs_ly": 0.186,
-   "verdict_text": "효과 있음"
+   "verdict_text": "효과 있음",
+   "name_en": "Spring dinner menu (bigger dessert station)",
+   "unit_en": "Pine Kitchen dinner",
+   "model_verdict_en": "Worked",
+   "naive_verdict_en": "Worked"
   },
   {
    "id": "A2",
@@ -463,7 +500,11 @@
    "naive_verdict": "효과 있음",
    "naive_ok": true,
    "naive_vs_ly": 0.248,
-   "verdict_text": "효과 있음"
+   "verdict_text": "효과 있음",
+   "name_en": "Wine influencers: 3 visits + reels",
+   "unit_en": "Cork Bar",
+   "model_verdict_en": "Worked",
+   "naive_verdict_en": "Worked"
   },
   {
    "id": "A3",
@@ -482,7 +523,11 @@
    "naive_verdict": "매출 감소",
    "naive_ok": true,
    "naive_vs_ly": -0.013,
-   "verdict_text": "매출 감소"
+   "verdict_text": "매출 감소",
+   "name_en": "Lounge drinks 20% off",
+   "unit_en": "River Lounge",
+   "model_verdict_en": "Revenue down",
+   "naive_verdict_en": "Revenue down"
   },
   {
    "id": "A4",
@@ -501,7 +546,11 @@
    "naive_verdict": "효과 있음",
    "naive_ok": false,
    "naive_vs_ly": 0.081,
-   "verdict_text": "효과 불분명"
+   "verdict_text": "효과 불분명",
+   "name_en": "Card-company breakfast 15% cashback (weekends)",
+   "unit_en": "Pine Kitchen breakfast",
+   "model_verdict_en": "Unclear",
+   "naive_verdict_en": "Worked"
   },
   {
    "id": "A5",
@@ -520,7 +569,11 @@
    "naive_verdict": "효과 있음",
    "naive_ok": true,
    "naive_vs_ly": 0.138,
-   "verdict_text": "효과 불분명"
+   "verdict_text": "효과 불분명",
+   "name_en": "Office-worker lunch social ads",
+   "unit_en": "Pine Kitchen lunch",
+   "model_verdict_en": "Unclear",
+   "naive_verdict_en": "Worked"
   },
   {
    "id": "A6",
@@ -539,7 +592,11 @@
    "naive_verdict": "매출 감소",
    "naive_ok": false,
    "naive_vs_ly": 0.099,
-   "verdict_text": "효과 있음"
+   "verdict_text": "효과 있음",
+   "name_en": "Autumn dinner menu",
+   "unit_en": "Pine Kitchen dinner",
+   "model_verdict_en": "Worked",
+   "naive_verdict_en": "Revenue down"
   }
  ],
  "issue": {
@@ -562,7 +619,8 @@
    "base_rate": 0.016,
    "peak_rate": 0.25,
    "weekend_share": 0.33,
-   "complaints": 6
+   "complaints": 6,
+   "topic_en": "service"
   },
   {
    "unit": "PK_BF",
@@ -572,7 +630,8 @@
    "base_rate": 0.023,
    "peak_rate": 0.209,
    "weekend_share": 0.75,
-   "complaints": 44
+   "complaints": 44,
+   "topic_en": "waiting"
   }
  ],
  "false_signals": 1,
@@ -629,13 +688,34 @@
   "false_signals_per_dataset": 0.63
  },
  "next": [
-  "파인 키친 디너: 주간 매출이 목표 대비 -8%. 작년 대비 커버 쪽이 약하므로 커버 회복 액션을 우선 검토",
-  "코르크 바: 주간 매출이 목표 대비 -9%. 작년 대비 커버 쪽이 약하므로 커버 회복 액션을 우선 검토",
-  "룸서비스: 주간 매출이 목표 대비 -16%. 작년 대비 커버 쪽이 약하므로 커버 회복 액션을 우선 검토",
-  "파인 키친 조식 · 주말 대기 불만: 2026-07-27 주부터 신호, 주말 커버 -6% 영향 추정 → 대기 알림 이후 불만률 추이 계속 확인",
-  "파인 키친 디너 · 봄 시즌 디너 메뉴 (디저트 코너 강화): 매출 +14% 효과 확인 → 내년 같은 시즌 반복 편성 검토",
-  "코르크 바 · 와인 인플루언서 3인 방문·릴스: 매출 +21% 효과 확인 → 내년 같은 시즌 반복 편성 검토",
-  "리버 라운지 · 라운지 음료 20% 할인: 커버는 늘었지만 매출 -8% → 할인 대신 세트·업셀 방식으로 재설계"
+  {
+   "ko": "파인 키친 디너: 주간 매출이 목표 대비 -8%. 작년 대비 커버 쪽이 약하므로 커버 회복 액션을 우선 검토",
+   "en": "Pine Kitchen dinner: week revenue -8% vs target. Covers are the weak side vs last year, so start with actions that win back covers"
+  },
+  {
+   "ko": "코르크 바: 주간 매출이 목표 대비 -9%. 작년 대비 커버 쪽이 약하므로 커버 회복 액션을 우선 검토",
+   "en": "Cork Bar: week revenue -9% vs target. Covers are the weak side vs last year, so start with actions that win back covers"
+  },
+  {
+   "ko": "룸서비스: 주간 매출이 목표 대비 -16%. 작년 대비 커버 쪽이 약하므로 커버 회복 액션을 우선 검토",
+   "en": "Room service: week revenue -16% vs target. Covers are the weak side vs last year, so start with actions that win back covers"
+  },
+  {
+   "ko": "파인 키친 조식 · 주말 대기 불만: 2026-07-27 주부터 신호, 주말 커버 -6% 영향 추정 → 대기 알림 이후 불만률 추이 계속 확인",
+   "en": "Pine Kitchen breakfast · weekend waiting complaints: signal from the week of 2026-07-27, about -6% weekend covers → keep watching the complaint rate after the queue alert"
+  },
+  {
+   "ko": "파인 키친 디너 · 봄 시즌 디너 메뉴 (디저트 코너 강화): 매출 +14% 효과 확인 → 내년 같은 시즌 반복 편성 검토",
+   "en": "Pine Kitchen dinner · Spring dinner menu (bigger dessert station): revenue +14% confirmed → plan it again for the same season next year"
+  },
+  {
+   "ko": "코르크 바 · 와인 인플루언서 3인 방문·릴스: 매출 +21% 효과 확인 → 내년 같은 시즌 반복 편성 검토",
+   "en": "Cork Bar · Wine influencers: 3 visits + reels: revenue +21% confirmed → plan it again for the same season next year"
+  },
+  {
+   "ko": "리버 라운지 · 라운지 음료 20% 할인: 커버는 늘었지만 매출 -8% → 할인 대신 세트·업셀 방식으로 재설계",
+   "en": "River Lounge · Lounge drinks 20% off: more covers but revenue -8% → redesign as a set or upsell instead of a discount"
+  }
  ],
  "names": {
   "PK_BF": "파인 키친 조식",
@@ -644,5 +724,13 @@
   "RL": "리버 라운지",
   "CB": "코르크 바",
   "RS": "룸서비스"
+ },
+ "names_en": {
+  "PK_BF": "Pine Kitchen breakfast",
+  "PK_LU": "Pine Kitchen lunch",
+  "PK_DI": "Pine Kitchen dinner",
+  "RL": "River Lounge",
+  "CB": "Cork Bar",
+  "RS": "Room service"
  }
 }
