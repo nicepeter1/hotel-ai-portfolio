@@ -4,6 +4,10 @@
 
 **Live page:** https://claude.ai/artifact/KHUCdqmN1Da25ksoBqEA26 · **Findings:** [reports/findings.md](reports/findings.md) · **PRD:** [docs/PRD.md](docs/PRD.md) · **Build log:** [docs/build-log.md](docs/build-log.md)
 
+**1-minute demo:** [English](assets/Direct_Booking_Lab_demo_EN.mp4) · [한국어](assets/Direct_Booking_Lab_demo_KO.mp4)
+
+[![Demo still](assets/demo_still.png)](assets/Direct_Booking_Lab_demo_EN.mp4)
+
 > Harbour & Pine Hotels is fictional. All data is synthetic, with six issues planted on purpose; the analysis is checked against them on every run.
 
 ## What it found
