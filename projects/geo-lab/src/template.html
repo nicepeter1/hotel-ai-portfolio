@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEO Lab · AI 검색 노출 실험</title>
+<style>
+.viz-root{color-scheme:light;--bg:#f7f7f5;--surface-1:#ffffff;--border:#e4e4e0;--text-primary:#191919;--text-secondary:#666666;
+  --series-1:#257de0;--neutral:#b4b4b0;--good:#008a17;--bad:#c23b3c;--grid:#ececea}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--bg:#111;--surface-1:#191919;--border:#2e2e2e;
+  --text-primary:#efefef;--text-secondary:#9c9c9c;--series-1:#338ced;--neutral:#5e5e5e;--good:#0aac23;--bad:#eb6263;--grid:#262626}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--bg:#111;--surface-1:#191919;--border:#2e2e2e;--text-primary:#efefef;--text-secondary:#9c9c9c;
+  --series-1:#338ced;--neutral:#5e5e5e;--good:#0aac23;--bad:#eb6263;--grid:#262626}
+*{box-sizing:border-box}
+body{margin:0}
+.viz-root{background:var(--bg);color:var(--text-primary);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-weight:700;font-size:13px;letter-spacing:.02em;color:var(--text-secondary)}
+.toggle{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.toggle button{border:0;background:transparent;color:var(--text-secondary);padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.toggle button.on{background:var(--text-primary);color:var(--surface-1)}
+h1{font-size:28px;line-height:1.25;margin:14px 0 6px}
+.sub{color:var(--text-secondary);margin:0 0 22px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:20px;margin:14px 0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.hero .n{font-size:48px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.hero .n small{font-size:22px;color:var(--text-secondary);font-weight:600}
+.hero .l{color:var(--text-secondary);font-size:13px}
+.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.answers h3{margin:0 0 6px;font-size:15px}
+.answers p{margin:0;color:var(--text-secondary);font-size:14px}
+.answers b{color:var(--text-primary)}
+h2{font-size:18px;margin:0 0 4px}
+.note{color:var(--text-secondary);font-size:13px;margin:0 0 12px}
+svg text{fill:var(--text-primary);font-size:13px}
+svg .muted{fill:var(--text-secondary)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--text-secondary);margin:6px 0 4px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--grid);text-align:left;vertical-align:top}
+th{color:var(--text-secondary);font-weight:600}
+td.c{text-align:center;white-space:nowrap}
+.y{color:var(--good);font-weight:700}.x{color:var(--bad);font-weight:700}.p{color:var(--text-secondary);font-weight:700}
+.pill{display:inline-block;font-size:11px;padding:1px 6px;border-radius:10px;border:1px solid var(--border);color:var(--text-secondary)}
+#tip{position:fixed;pointer-events:none;background:var(--text-primary);color:var(--surface-1);font-size:12px;padding:6px 8px;border-radius:6px;opacity:0;transition:opacity .1s;max-width:260px}
+.foot{color:var(--text-secondary);font-size:12px;margin-top:26px}
+details summary{cursor:pointer;font-weight:600}
+ul{margin:6px 0 0 18px;padding:0}
+li{margin:3px 0}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+  <div class="top">
+    <div class="tag">[WK- Commercial AI Project No.04 | <span data-ko="주말-커머셜 AI 프로젝트" data-en="Weekend Commercial AI Project"></span> No.04]</div>
+    <div class="toggle"><button id="bko" class="on">한국어</button><button id="ben">English</button></div>
+  </div>
+  <h1 data-ko="AI에게 물으면, 우리 호텔이 나올까?" data-en="Ask an AI. Does your hotel show up?"></h1>
+  <p class="sub" data-ko="GEO Lab · RAG 기반 AI 검색 샌드박스에서 가상 호텔 3곳 × 손님 질문 30개를 개선 전후로 A/B 측정했습니다."
+     data-en="GEO Lab · A/B test of 3 synthetic hotels × 30 guest questions in a RAG-based AI search sandbox, before vs. after fixes."></p>
+
+  <div class="card hero" id="hero"></div>
+
+  <div class="answers" id="answers"></div>
+
+  <div class="card">
+    <h2 data-ko="② 개선 전, 왜 빠졌나" data-en="② Why they were missed (before)"></h2>
+    <p class="note" data-ko="호텔이 실제로 갖춘 조건을 물었는데 추천에서 빠진 경우만 집계 (조건에 안 맞아 빠진 경우는 제외)"
+       data-en="Counts only misses where the hotel truly met the need (correct exclusions are left out)"></p>
+    <svg id="c2" width="100%" height="150" role="img"></svg>
+  </div>
+
+  <div class="card">
+    <h2 data-ko="③ 무엇을 고치면 얼마나 오르나" data-en="③ What each fix is worth"></h2>
+    <p class="note" data-ko="AI 추천 점유율(Share of AI Voice): 해당 도시 질문 답변에 타깃 호텔이 이름으로 추천된 비율 · 조건별 900개 답변"
+       data-en="Share of AI Voice: how often a target hotel is named in answers to its city's questions · 900 answers per condition"></p>
+    <svg id="c1" width="100%" height="230" role="img"></svg>
+  </div>
+
+  <div class="card">
+    <h2 data-ko="호텔별 개선 전후" data-en="Before vs. after, by hotel"></h2>
+    <div class="legend"><span><i class="sw" style="background:var(--neutral)"></i><span data-ko="개선 전" data-en="Before"></span></span>
+      <span><i class="sw" style="background:var(--series-1)"></i><span data-ko="FAQ+구조화 데이터+채널 일관성 적용 후" data-en="After FAQ + schema + channel consistency"></span></span></div>
+    <svg id="c3" width="100%" height="200" role="img"></svg>
+    <p class="note" id="hnote"></p>
+  </div>
+
+  <div class="card">
+    <h2 data-ko="질문 30개별 결과 (상세)" data-en="All 30 questions (detail)"></h2>
+    <p class="note" data-ko="✓ 추천됨(반복 측정의 절반 이상) · △ 일부 · ✗ 빠짐 · ‘해당 없음’은 호텔이 실제로 갖추지 않은 조건을 물은 질문(빠지는 게 정답)"
+       data-en="✓ named (in at least half of repeated runs) · △ sometimes · ✗ missed · 'not a fit' = the hotel truly lacks it, so missing is correct"></p>
+    <table id="qt"></table>
+  </div>
+
+  <div class="card" id="paid"></div>
+
+  <div class="card" id="llm"></div>
+
+  <div class="card">
+    <details open>
+      <summary data-ko="실험 방법과 한계" data-en="Method and limits"></summary>
+      <ul id="method"></ul>
+    </details>
+  </div>
+
+  <p class="foot">All data is public or synthetic. Built and tested without any guest, hotel or company data.<br>
+  모든 데이터는 공공 데이터 및 가상 데이터로 만들고 테스트했습니다.</p>
+</div>
+<div id="tip"></div>
+</div>
+<script>
+const D=/*DATA*/null;
+let L='ko';
+const T=(ko,en)=>L==='ko'?ko:en;
+const pct=v=>Math.round(v*100)+'%';
+const tip=document.getElementById('tip');
+function tipOn(e,html){tip.innerHTML=html;tip.style.opacity=1;tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY+12)+'px'}
+function tipOff(){tip.style.opacity=0}
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);parent&&parent.appendChild(n);return n}
+// bar with rounded data-end, square at baseline
+function hbar(svg,x,y,w,h,fill){const r=Math.min(4,w/2,h/2);
+  return el('path',{d:`M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x}Z`,fill},svg)}
+function width(svg){return svg.getBoundingClientRect().width||900}
+
+const CN={before:['개선 전','Before'],schema:['구조화 데이터(JSON-LD)만','Schema (JSON-LD) only'],faq:['FAQ만','FAQ only'],
+          consistency:['채널 정보 일관성만','Channel consistency only'],all:['세 가지 모두','All three']};
+const MN={conflicting_info:['채널마다 정보가 다름 (예: OTA는 유료 주차·시티뷰)','Channels disagree (outdated OTA info)'],
+          need_not_stated:['사실이 어디에도 안 적혀 있음 (감성 문구뿐)','The fact is never stated (mood copy only)'],
+          not_retrieved:['페이지가 아예 검색되지 않음','Page never retrieved']};
+
+function render(){
+  document.documentElement.lang=L;
+  document.querySelectorAll('[data-ko]').forEach(n=>n.textContent=n.dataset[L]);
+  document.getElementById('bko').classList.toggle('on',L==='ko');document.getElementById('ben').classList.toggle('on',L==='en');
+  const b=D.cond.before,a=D.cond.all;
+  document.getElementById('hero').innerHTML=`
+    <div><div class="n">${pct(b.share)} <small>→</small> ${pct(a.share)}</div><div class="l">${T('AI 추천 점유율 (타깃 3곳 평균)','Share of AI Voice (3 targets)')}</div></div>
+    <div><div class="n">${b.won} <small>→</small> ${a.won}<small>/30</small></div><div class="l">${T('추천에 들어간 질문 수','Questions where the hotel is named')}</div></div>
+    <div><div class="n">${D.meta.answers_per_condition*5}</div><div class="l">${T(`AI 답변 생성·측정 (질문 30 × 표현 3 × 반복 ${D.meta.rounds}회 × 조건 5)`,`AI answers measured (30 questions × 3 phrasings × ${D.meta.rounds} rounds × 5 conditions)`)}</div></div>`;
+  const totMiss=Object.values(D.miss).reduce((x,y)=>x+y,0);
+  const conf=D.miss.conflicting_info/totMiss;
+  const acc=D.hotels.pinewood.acc_before;
+  document.getElementById('answers').innerHTML=`
+    <div class="card"><h3>① ${T('몇 개에서 추천될까?','How often were they named?')}</h3><p>${T(`개선 전 <b>30개 중 ${b.won}개</b>. 나온 곳은 대부분 ‘부산 커플 호텔 추천’ 같은 <b>대표 질문</b>뿐이고, ‘오션뷰에 욕조’처럼 <b>구체적인 질문에서는 거의 다 빠졌습니다.</b>`,`Before: <b>${b.won} of 30</b>. Mostly <b>generic questions</b> ("best couple hotel in Busan"). On <b>specific questions</b> ("ocean view with a bathtub") they were <b>almost always missing</b>.`)}</p></div>
+    <div class="card"><h3>② ${T('왜 빠질까?','Why were they missed?')}</h3><p>${T(`빠진 경우의 <b>${pct(conf)}가 채널 간 정보 불일치</b>(OTA의 옛 정보), 나머지는 <b>사실이 적혀 있지 않음</b>(감성 문구). 추천되더라도 틀린 정보가 따라붙었습니다 — 제주 리조트는 추천 답변의 <b>${pct(1-acc)}에 틀린 내용</b>.`,`<b>${pct(conf)} of misses: channels disagreed</b> (outdated OTA info). The rest: <b>the fact was never stated</b> (mood copy). Even when named, errors followed: the Jeju resort's answers were <b>wrong ${pct(1-acc)} of the time</b>.`)}</p></div>
+    <div class="card"><h3>③ ${T('고치면 오를까?','Do fixes help?')}</h3><p>${T(`<b>${pct(b.share)} → ${pct(a.share)}</b>. 단일 개선 중에서는 <b>OTA 정보 일관성 맞추기가 가장 컸고</b>(${pct(D.cond.consistency.share)}), 세 가지를 합치자 호텔이 실제로 갖춘 조건의 질문에서는 <b>모두 추천</b>됐습니다. 안 갖춘 조건에는 한 번도 잘못 추천되지 않았습니다.`,`<b>${pct(b.share)} → ${pct(a.share)}</b>. The biggest single fix was <b>making OTA info consistent</b> (${pct(D.cond.consistency.share)}). With all three, each hotel was named for <b>every question it truly fits</b>, and never wrongly named for the ones it doesn't.`)}</p></div>`;
+  chart1();chart2();chart3();table();paid();llm();method();
+}
+
+function chart1(){
+  const svg=document.getElementById('c1');svg.innerHTML='';const W=width(svg);const order=['before','schema','faq','consistency','all'];
+  const lw=Math.min(210,W*.38),bw=W-lw-60,h=26,g=16;
+  order.forEach((c,i)=>{const v=D.cond[c].share,y=10+i*(h+g);
+    el('text',{x:0,y:y+h/2+4},svg).textContent=CN[c][L==='ko'?0:1];
+    const r=hbar(svg,lw,y,Math.max(2,v*bw),h,c==='before'?'var(--neutral)':'var(--series-1)');
+    el('text',{x:lw+v*bw+6,y:y+h/2+4,'font-weight':700},svg).textContent=pct(v);
+    const hit=el('rect',{x:lw,y:y-g/2,width:bw,height:h+g,fill:'transparent'},svg);
+    hit.addEventListener('mousemove',e=>tipOn(e,`<b>${CN[c][L==='ko'?0:1]}</b><br>${T('추천 점유율','Share')} ${pct(v)} · ${T('질문','questions')} ${D.cond[c].won}/30<br>${T('반복 10회 표준편차','SD over 10 rounds')} ±${(D.cond[c].sd*100).toFixed(1)}pt`));
+    hit.addEventListener('mouseleave',tipOff)});
+  svg.setAttribute('aria-label',order.map(c=>CN[c][1]+' '+pct(D.cond[c].share)).join(', '));
+}
+function chart2(){
+  const svg=document.getElementById('c2');svg.innerHTML='';const W=width(svg);const keys=['conflicting_info','need_not_stated','not_retrieved'];
+  const tot=keys.reduce((s,k)=>s+(D.miss[k]||0),0);const lw=Math.min(360,W*.5),bw=W-lw-60,h=26,g=14;
+  keys.forEach((k,i)=>{const v=(D.miss[k]||0)/tot,y=10+i*(h+g);
+    const t=el('text',{x:0,y:y+h/2+4},svg);t.textContent=MN[k][L==='ko'?0:1];
+    hbar(svg,lw,y,Math.max(2,v*bw),h,'var(--series-1)');
+    el('text',{x:lw+v*bw+6,y:y+h/2+4,'font-weight':700},svg).textContent=pct(v);
+    const hit=el('rect',{x:0,y:y-g/2,width:W,height:h+g,fill:'transparent'},svg);
+    hit.addEventListener('mousemove',e=>tipOn(e,`${MN[k][L==='ko'?0:1]}<br>${D.miss[k]||0} ${T('건 /','of')} ${tot}`));hit.addEventListener('mouseleave',tipOff)});
+}
+function chart3(){
+  const svg=document.getElementById('c3');svg.innerHTML='';const W=width(svg);const ks=Object.keys(D.hotels);
+  const lw=Math.min(230,W*.4),bw=W-lw-60,h=18,g=22;
+  const CITY={arden:['서울 · 출장','Seoul · business'],pinewood:['제주 · 가족','Jeju · family'],haeum:['부산 · 커플','Busan · couples']};
+  ks.forEach((k,i)=>{const hh=D.hotels[k],y=8+i*(2*h+2+g);
+    el('text',{x:0,y:y+h-2,'font-weight':600},svg).textContent=hh.name;
+    el('text',{x:0,y:y+2*h+0,class:'muted'},svg).textContent=CITY[k][L==='ko'?0:1];
+    hbar(svg,lw,y,Math.max(2,hh.before*bw),h,'var(--neutral)');
+    el('text',{x:lw+hh.before*bw+6,y:y+h-4},svg).textContent=pct(hh.before);
+    hbar(svg,lw,y+h+2,Math.max(2,hh.after*bw),h,'var(--series-1)');
+    el('text',{x:lw+hh.after*bw+6,y:y+2*h-2,'font-weight':700},svg).textContent=pct(hh.after);
+    const hit=el('rect',{x:0,y:y-g/2,width:W,height:2*h+g,fill:'transparent'},svg);
+    hit.addEventListener('mousemove',e=>tipOn(e,`<b>${hh.name}</b><br>${T('개선 전','Before')} ${pct(hh.before)} → ${T('후','after')} ${pct(hh.after)}`));hit.addEventListener('mouseleave',tipOff)});
+  document.getElementById('hnote').textContent=T('최대치가 80%인 이유: 도시별 질문 10개 중 2개는 호텔이 실제로 갖추지 않은 조건(예: 서울 루프탑 바)을 물어, 빠지는 것이 정답이기 때문입니다.',
+    'Why the ceiling is 80%: in each city, 2 of 10 questions ask for something the hotel truly lacks (e.g. a rooftop bar in Seoul), so missing them is correct.');
+}
+function mark(v,fit){if(!fit)return `<span class="pill">${T('해당 없음','not a fit')}</span>`;return v>=.5?'<span class="y">✓</span>':v>0?'<span class="p">△</span>':'<span class="x">✗</span>'}
+function table(){
+  const C={seoul:['서울','Seoul'],jeju:['제주','Jeju'],busan:['부산','Busan']};
+  let h=`<tr><th>#</th><th>${T('도시','City')}</th><th>${T('손님 질문 (대표 표현)','Guest question (one of 3 phrasings)')}</th><th class="c">${T('개선 전','Before')}</th><th class="c">${T('개선 후','After')}</th></tr>`;
+  D.questions.forEach(q=>{h+=`<tr><td>${q.qid.slice(1)}</td><td>${C[q.city][L==='ko'?0:1]}</td><td>${q.q}</td><td class="c">${mark(q.before,q.fit)}</td><td class="c">${mark(q.after,q.fit)}</td></tr>`});
+  document.getElementById('qt').innerHTML=h;
+}
+function paid(){
+  const hs=Object.values(D.hotels);const ad=Math.max(...hs.map(h=>h.ad)),ota=Math.max(...hs.map(h=>h.ota));
+  document.getElementById('paid').innerHTML=`<h2>${T('광고 자리와 OTA 앱 자리는?','What about ad slots and OTA app cards?')}</h2>
+  <p class="note">${T('답변 아래 스폰서 광고(입찰)와 OTA 앱 카드(평점순)는 따로 집계했습니다.','The sponsored slot (auction) and the OTA app card (by rating) were tracked separately from the answer.')}</p>
+  <p>${T(`타깃 호텔 3곳의 광고 자리 노출 <b>${pct(ad)}</b>, OTA 앱 카드 노출 <b>${pct(ota)}</b> — 개선 전후 모두 같습니다. 두 자리는 입찰가가 높은 OTA나 평점이 더 높은 경쟁 호텔이 가져갔습니다. 광고비 없이 호텔이 직접 바꿀 수 있는 자리는 <b>답변 속 일반 추천</b>뿐이었습니다.`,
+  `The 3 targets got <b>${pct(ad)}</b> of sponsored slots and <b>${pct(ota)}</b> of OTA app cards, before and after alike. OTAs with bigger bids and competitors with higher ratings took those slots. The only place a hotel could move without ad spend was <b>the organic answer</b>.`)}</p>`;
+}
+function llm(){
+  const box=document.getElementById('llm');
+  if(!D.llm){box.innerHTML=`<h2>${T('실제 LLM 교차 검증','Real-LLM cross-check')}</h2><p class="note">${T('같은 검색 결과를 실제 LLM(Claude)에게 주고 답변을 직접 쓰게 하는 검증을 준비했습니다. 결과가 나오면 여기에 추가됩니다.','Prepared: the same retrieved pages go to a real LLM (Claude), which writes the answer itself. Results will appear here.')}</p>`;return}
+  box.innerHTML=`<h2>${T('실제 LLM 교차 검증','Real-LLM cross-check')}</h2><p class="note">${T(`같은 검색 결과를 ${D.llm.model}에게 주고 답변을 직접 쓰게 했습니다 (조건별 ${D.llm.n}개 답변).`,`The same retrieved pages were given to ${D.llm.model}, which wrote each answer itself (${D.llm.n} answers per condition).`)}</p>
+  <div class="hero"><div><div class="n">${pct(D.llm.before)} <small>→</small> ${pct(D.llm.after)}</div><div class="l">${T('LLM 답변 속 타깃 추천 점유율','Target share in LLM-written answers')}</div></div>
+  <div><div class="n">${pct(D.llm.agree)}</div><div class="l">${T('샌드박스 엔진과 추천 여부 일치율','Agreement with the sandbox engine')}</div></div></div>`;
+}
+function method(){
+  const items=L==='ko'?[
+   '가상 세계: 서울·제주·부산 호텔 15곳(타깃 3 + 경쟁 12), 가상 웹페이지 38개(공식 홈페이지·OTA·블로그, 개선 후 44개), 가상 OTA 2곳. 실존 호텔·브랜드 없음.',
+   '타깃 3곳은 실제로는 손님이 찾는 조건을 갖췄지만, 온라인에서는 감성 문구만 있거나 OTA에 옛 정보가 남아 있도록 설정했습니다.',
+   'AI 검색 샌드박스(RAG): BM25 검색(한국어 2-gram + 영어 단어) + 다국어 조건 사전 → 상위 10개 문단을 읽고 → 조건별 근거(명시·상충·없음)와 평판을 따져 최대 3곳 추천.',
+   '측정: 질문 30개 × 표현 3가지 × 무작위 흔들림 10회 = 조건당 900개 답변. 10회 반복 간 표준편차는 최대 2.2pt로 결과가 안정적입니다.',
+   'A/B 조건: 개선 전 / FAQ만 / 구조화 데이터(JSON-LD)만 / 채널 일관성만 / 세 가지 모두.',
+   '한계: 샌드박스 엔진은 ‘명시된 사실을 선호하고, 출처가 엇갈리면 추천을 피한다’는 공개된 AI 검색 동작을 단순화한 모델입니다. ChatGPT 등 실제 서비스의 수치와 같다고 볼 수 없으며, 방향과 우선순위를 보는 실험입니다. 그래서 실제 LLM 교차 검증을 함께 둡니다.',
+   '실제 서비스에서는 모델 학습 기억, 실시간 웹 검색, OTA 연동 데이터가 함께 작용합니다. 이 실험은 그중 ‘웹 검색으로 읽히는 층’만 다룹니다.']:[
+   'Synthetic world: 15 hotels in Seoul, Jeju and Busan (3 targets + 12 competitors), 38 synthetic pages (official site, OTA, blogs; 44 after fixes), 2 fictional OTAs. No real hotels or brands.',
+   'The 3 targets truly offer what guests ask for, but online they have mood copy only or outdated OTA info.',
+   'AI search sandbox (RAG): BM25 retrieval (Korean bigrams + English words) + a multilingual need lexicon → reads the top 10 passages → weighs evidence per need (stated / conflicting / missing) and reputation → names up to 3 hotels.',
+   'Measurement: 30 questions × 3 phrasings × 10 randomised rounds = 900 answers per condition. Across rounds the standard deviation is at most 2.2 pt.',
+   'A/B conditions: before / FAQ only / schema (JSON-LD) only / channel consistency only / all three.',
+   'Limits: the sandbox engine simplifies published AI-search behaviour ("prefer stated facts, avoid recommending when sources disagree"). Its numbers are not ChatGPT\'s; the test shows direction and priority. That is why a real-LLM cross-check sits alongside it.',
+   'Real services also use model memory and live OTA data. This test covers only the layer read through web search.'];
+  document.getElementById('method').innerHTML=items.map(x=>`<li>${x}</li>`).join('');
+}
+document.getElementById('bko').onclick=()=>{L='ko';render()};
+document.getElementById('ben').onclick=()=>{L='en';render()};
+window.addEventListener('resize',()=>{chart1();chart2();chart3()});
+render();
+</script>
+</body>
+</html>

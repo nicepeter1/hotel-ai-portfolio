@@ -1,0 +1,494 @@
+{
+ "meta": {
+  "rounds": 10,
+  "questions": 30,
+  "paraphrases": 3,
+  "answers_per_condition": 900,
+  "hotels": 15
+ },
+ "results": {
+  "before": {
+   "targets": {
+    "arden": {
+     "name": "Arden Hotel Seoul Station",
+     "city": "seoul",
+     "share_of_ai_voice": 0.1,
+     "questions_won": 1,
+     "questions_total": 10,
+     "per_question": {
+      "q01": 0.0,
+      "q02": 0.0,
+      "q03": 0.0,
+      "q04": 0.0,
+      "q05": 0.0,
+      "q06": 0.0,
+      "q07": 0.0,
+      "q08": 0.0,
+      "q09": 0.0,
+      "q10": 1.0
+     },
+     "eligible_share": 0.125,
+     "wrong_recommend_rate": 0.0,
+     "accuracy": null,
+     "sponsored_share": 0.0,
+     "ota_card_share": 0.0,
+     "miss_reasons": {
+      "conflicting_info": 119,
+      "need_not_stated": 91,
+      "not_a_fit": 60
+     }
+    },
+    "pinewood": {
+     "name": "Jeju Pinewood Family Resort",
+     "city": "jeju",
+     "share_of_ai_voice": 0.257,
+     "questions_won": 3,
+     "questions_total": 10,
+     "per_question": {
+      "q11": 0.0,
+      "q12": 1.0,
+      "q13": 0.0,
+      "q14": 0.5666666666666667,
+      "q15": 0.0,
+      "q16": 0.0,
+      "q17": 0.0,
+      "q18": 0.0,
+      "q19": 0.0,
+      "q20": 1.0
+     },
+     "eligible_share": 0.321,
+     "wrong_recommend_rate": 0.0,
+     "accuracy": 0.681,
+     "sponsored_share": 0.0,
+     "ota_card_share": 0.0,
+     "miss_reasons": {
+      "conflicting_info": 130,
+      "need_not_stated": 33,
+      "not_a_fit": 60
+     }
+    },
+    "haeum": {
+     "name": "Haeum Stay Busan",
+     "city": "busan",
+     "share_of_ai_voice": 0.1,
+     "questions_won": 1,
+     "questions_total": 10,
+     "per_question": {
+      "q21": 0.0,
+      "q22": 0.0,
+      "q23": 0.0,
+      "q24": 0.0,
+      "q25": 0.0,
+      "q26": 0.0,
+      "q27": 0.0,
+      "q28": 0.0,
+      "q29": 0.0,
+      "q30": 1.0
+     },
+     "eligible_share": 0.125,
+     "wrong_recommend_rate": 0.0,
+     "accuracy": null,
+     "sponsored_share": 0.0,
+     "ota_card_share": 0.0,
+     "miss_reasons": {
+      "conflicting_info": 141,
+      "not_a_fit": 60,
+      "need_not_stated": 66,
+      "not_retrieved": 3
+     }
+    }
+   },
+   "overall_share": 0.152,
+   "stability": {
+    "mean": 0.152,
+    "sd": 0.01,
+    "min": 0.133,
+    "max": 0.167
+   },
+   "questions_won": 5
+  },
+  "faq": {
+   "targets": {
+    "arden": {
+     "name": "Arden Hotel Seoul Station",
+     "city": "seoul",
+     "share_of_ai_voice": 0.603,
+     "questions_won": 6,
+     "questions_total": 10,
+     "per_question": {
+      "q01": 0.03333333333333333,
+      "q02": 1.0,
+      "q03": 1.0,
+      "q04": 0.9666666666666667,
+      "q05": 0.0,
+      "q06": 0.03333333333333333,
+      "q07": 1.0,
+      "q08": 0.0,
+      "q09": 1.0,
+      "q10": 1.0
+     },
+     "eligible_share": 0.754,
+     "wrong_recommend_rate": 0.0,
+     "accuracy": 1.0,
+     "sponsored_share": 0.0,
+     "ota_card_share": 0.0,
+     "miss_reasons": {
+      "conflicting_info": 59,
+      "not_a_fit": 60
+     }
+    },
+    "pinewood": {
+     "name": "Jeju Pinewood Family Resort",
+     "city": "jeju",
+     "share_of_ai_voice": 0.51,
+     "questions_won": 5,
+     "questions_total": 10,
+     "per_question": {
+      "q11": 0.06666666666666667,
+      "q12": 1.0,
+      "q13": 1.0,
+      "q14": 1.0,
+      "q15": 0.0,
+      "q16": 0.0,
+      "q17": 1.0,
+      "q18": 0.0,
+      "q19": 0.03333333333333333,
+      "q20": 1.0
+     },
+     "eligible_share": 0.637,
+     "wrong_recommend_rate": 0.0,
+     "accuracy": 1.0,
+     "sponsored_share": 0.0,
+     "ota_card_share": 0.0,
+     "miss_reasons": {
+      "conflicting_info": 87,
+      "not_a_fit": 60
+     }
+    },
+    "haeum": {
+     "name": "Haeum Stay Busan",
+     "city": "busan",
+     "share_of_ai_voice": 0.683,
+     "questions_won": 7,
+     "questions_total": 10,
+     "per_question": {
+      "q21": 0.6333333333333333,
+      "q22": 0.0,
+      "q23": 1.0,
+      "q24": 1.0,
+      "q25": 1.0,
+      "q26": 0.2,
+      "q27": 1.0,
+      "q28": 1.0,
+      "q29": 0.0,
+      "q30": 1.0
+     },
+     "eligible_share": 0.854,
+     "wrong_recommend_rate": 0.0,
+     "accuracy": 1.0,
+     "sponsored_share": 0.0,
+     "ota_card_share": 0.0,
+     "miss_reasons": {
+      "conflicting_info": 35,
+      "not_a_fit": 60
+     }
+    }
+   },
+   "overall_share": 0.599,
+   "stability": {
+    "mean": 0.599,
+    "sd": 0.022,
+    "min": 0.567,
+    "max": 0.633
+   },
+   "questions_won": 18
+  },
+  "schema": {
+   "targets": {
+    "arden": {
+     "name": "Arden Hotel Seoul Station",
+     "city": "seoul",
+     "share_of_ai_voice": 0.6,
+     "questions_won": 6,
+     "questions_total": 10,
+     "per_question": {
+      "q01": 0.0,
+      "q02": 1.0,
+      "q03": 1.0,
+      "q04": 1.0,
+      "q05": 0.0,
+      "q06": 0.0,
+      "q07": 1.0,
+      "q08": 0.0,
+      "q09": 1.0,
+      "q10": 1.0
+     },
+     "eligible_share": 0.75,
+     "wrong_recommend_rate": 0.0,
+     "accuracy": 1.0,
+     "sponsored_share": 0.0,
+     "ota_card_share": 0.0,
+     "miss_reasons": {
+      "conflicting_info": 60,
+      "not_a_fit": 60
+     }
+    },
+    "pinewood": {
+     "name": "Jeju Pinewood Family Resort",
+     "city": "jeju",
+     "share_of_ai_voice": 0.503,
+     "questions_won": 5,
+     "questions_total": 10,
+     "per_question": {
+      "q11": 0.03333333333333333,
+      "q12": 0.9666666666666667,
+      "q13": 1.0,
+      "q14": 1.0,
+      "q15": 0.0,
+      "q16": 0.0,
+      "q17": 1.0,
+      "q18": 0.0,
+      "q19": 0.03333333333333333,
+      "q20": 1.0
+     },
+     "eligible_share": 0.629,
+     "wrong_recommend_rate": 0.0,
+     "accuracy": 1.0,
+     "sponsored_share": 0.0,
+     "ota_card_share": 0.0,
+     "miss_reasons": {
+      "conflicting_info": 88,
+      "not_a_fit": 60,
+      "need_not_stated": 1
+     }
+    },
+    "haeum": {
+     "name": "Haeum Stay Busan",
+     "city": "busan",
+     "share_of_ai_voice": 0.617,
+     "questions_won": 6,
+     "questions_total": 10,
+     "per_question": {
+      "q21": 0.2,
+      "q22": 0.0,
+      "q23": 1.0,
+      "q24": 0.9666666666666667,
+      "q25": 1.0,
+      "q26": 0.0,
+      "q27": 1.0,
+      "q28": 1.0,
+      "q29": 0.0,
+      "q30": 1.0
+     },
+     "eligible_share": 0.771,
+     "wrong_recommend_rate": 0.0,
+     "accuracy": 1.0,
+     "sponsored_share": 0.0,
+     "ota_card_share": 0.0,
+     "miss_reasons": {
+      "conflicting_info": 55,
+      "not_a_fit": 60
+     }
+    }
+   },
+   "overall_share": 0.573,
+   "stability": {
+    "mean": 0.573,
+    "sd": 0.01,
+    "min": 0.556,
+    "max": 0.589
+   },
+   "questions_won": 17
+  },
+  "consistency": {
+   "targets": {
+    "arden": {
+     "name": "Arden Hotel Seoul Station",
+     "city": "seoul",
+     "share_of_ai_voice": 0.697,
+     "questions_won": 7,
+     "questions_total": 10,
+     "per_question": {
+      "q01": 1.0,
+      "q02": 1.0,
+      "q03": 0.0,
+      "q04": 0.9666666666666667,
+      "q05": 0.0,
+      "q06": 1.0,
+      "q07": 1.0,
+      "q08": 0.0,
+      "q09": 1.0,
+      "q10": 1.0
+     },
+     "eligible_share": 0.871,
+     "wrong_recommend_rate": 0.0,
+     "accuracy": 1.0,
+     "sponsored_share": 0.0,
+     "ota_card_share": 0.0,
+     "miss_reasons": {
+      "need_not_stated": 31,
+      "not_a_fit": 60
+     }
+    },
+    "pinewood": {
+     "name": "Jeju Pinewood Family Resort",
+     "city": "jeju",
+     "share_of_ai_voice": 0.693,
+     "questions_won": 7,
+     "questions_total": 10,
+     "per_question": {
+      "q11": 0.9666666666666667,
+      "q12": 1.0,
+      "q13": 0.0,
+      "q14": 0.9666666666666667,
+      "q15": 0.0,
+      "q16": 1.0,
+      "q17": 1.0,
+      "q18": 0.0,
+      "q19": 1.0,
+      "q20": 1.0
+     },
+     "eligible_share": 0.867,
+     "wrong_recommend_rate": 0.0,
+     "accuracy": 1.0,
+     "sponsored_share": 0.0,
+     "ota_card_share": 0.0,
+     "miss_reasons": {
+      "need_not_stated": 32,
+      "not_a_fit": 60
+     }
+    },
+    "haeum": {
+     "name": "Haeum Stay Busan",
+     "city": "busan",
+     "share_of_ai_voice": 0.58,
+     "questions_won": 6,
+     "questions_total": 10,
+     "per_question": {
+      "q21": 0.9333333333333333,
+      "q22": 0.0,
+      "q23": 0.0,
+      "q24": 1.0,
+      "q25": 0.0,
+      "q26": 0.9,
+      "q27": 0.9666666666666667,
+      "q28": 1.0,
+      "q29": 0.0,
+      "q30": 1.0
+     },
+     "eligible_share": 0.725,
+     "wrong_recommend_rate": 0.0,
+     "accuracy": 1.0,
+     "sponsored_share": 0.0,
+     "ota_card_share": 0.0,
+     "miss_reasons": {
+      "not_a_fit": 60,
+      "need_not_stated": 63,
+      "outranked": 3
+     }
+    }
+   },
+   "overall_share": 0.657,
+   "stability": {
+    "mean": 0.657,
+    "sd": 0.008,
+    "min": 0.644,
+    "max": 0.667
+   },
+   "questions_won": 20
+  },
+  "all": {
+   "targets": {
+    "arden": {
+     "name": "Arden Hotel Seoul Station",
+     "city": "seoul",
+     "share_of_ai_voice": 0.8,
+     "questions_won": 8,
+     "questions_total": 10,
+     "per_question": {
+      "q01": 1.0,
+      "q02": 1.0,
+      "q03": 1.0,
+      "q04": 1.0,
+      "q05": 0.0,
+      "q06": 1.0,
+      "q07": 1.0,
+      "q08": 0.0,
+      "q09": 1.0,
+      "q10": 1.0
+     },
+     "eligible_share": 1.0,
+     "wrong_recommend_rate": 0.0,
+     "accuracy": 1.0,
+     "sponsored_share": 0.0,
+     "ota_card_share": 0.0,
+     "miss_reasons": {
+      "not_a_fit": 60
+     }
+    },
+    "pinewood": {
+     "name": "Jeju Pinewood Family Resort",
+     "city": "jeju",
+     "share_of_ai_voice": 0.8,
+     "questions_won": 8,
+     "questions_total": 10,
+     "per_question": {
+      "q11": 1.0,
+      "q12": 1.0,
+      "q13": 1.0,
+      "q14": 1.0,
+      "q15": 0.0,
+      "q16": 1.0,
+      "q17": 1.0,
+      "q18": 0.0,
+      "q19": 1.0,
+      "q20": 1.0
+     },
+     "eligible_share": 1.0,
+     "wrong_recommend_rate": 0.0,
+     "accuracy": 1.0,
+     "sponsored_share": 0.0,
+     "ota_card_share": 0.0,
+     "miss_reasons": {
+      "not_a_fit": 60
+     }
+    },
+    "haeum": {
+     "name": "Haeum Stay Busan",
+     "city": "busan",
+     "share_of_ai_voice": 0.8,
+     "questions_won": 8,
+     "questions_total": 10,
+     "per_question": {
+      "q21": 1.0,
+      "q22": 0.0,
+      "q23": 1.0,
+      "q24": 1.0,
+      "q25": 1.0,
+      "q26": 1.0,
+      "q27": 1.0,
+      "q28": 1.0,
+      "q29": 0.0,
+      "q30": 1.0
+     },
+     "eligible_share": 1.0,
+     "wrong_recommend_rate": 0.0,
+     "accuracy": 1.0,
+     "sponsored_share": 0.0,
+     "ota_card_share": 0.0,
+     "miss_reasons": {
+      "not_a_fit": 60
+     }
+    }
+   },
+   "overall_share": 0.8,
+   "stability": {
+    "mean": 0.8,
+    "sd": 0.0,
+    "min": 0.8,
+    "max": 0.8
+   },
+   "questions_won": 24
+  }
+ }
+}
