@@ -125,8 +125,19 @@ def wrap(d, s, f, width):
     return out
 
 
+ME = {"ko": "전유석 (Yousok Joun)", "en": "Peter (Yousok) Joun"}
+LI = "linkedin.com/in/nicepeter"
+
+
+def credit(d, L, a=1.0):
+    s = f"{ME[L]} · {LI}"
+    f = F(22, True)
+    d.text((W - 70 - d.textlength(s, font=f), 64), s, font=f, fill=mix(BG, MUTED, a))
+
+
 def header(d, L, h, s, a=1.0):
     d.text((70, 60), "GEO Lab · No.04", font=F(26, True), fill=mix(BG, MUTED, a))
+    credit(d, L, a)
     d.text((70, 100), h, font=F(56, True), fill=mix(BG, INK, a))
     d.text((72, 182), s, font=F(30), fill=mix(BG, MUTED, a))
 
@@ -164,6 +175,9 @@ def s_title(L, t, dur):
     ctext(d, 670 + 30 * (1 - c), T["title2"], F(84, True), mix(TEAL, ACC, c))
     e = seg(t, 2.4, 3.2)
     ctext(d, 820, T["sub"], F(38), mix(TEAL, (210, 222, 234), e))
+    g = seg(t, 3.0, 3.8)
+    ctext(d, 1150, ME[L], F(32, True), mix(TEAL, (255, 255, 255), g))
+    ctext(d, 1196, LI, F(28), mix(TEAL, ACC, g))
     return im
 
 
@@ -433,13 +447,16 @@ def s_end(L, t, dur):
     ctext(d, 706, T["e2"], F(44, True), mix(TEAL, (255, 255, 255), c))
     e = seg(t, 2.2, 3.0)
     ctext(d, 800, T["e3"], F(32), mix(TEAL, (210, 222, 234), e))
+    g = seg(t, 2.6, 3.4)
+    ctext(d, 880, ME[L], F(40, True), mix(TEAL, (255, 255, 255), g))
+    ctext(d, 938, LI, F(34, True), mix(TEAL, ACC, g))
     f = seg(t, 3.0, 3.8)
     lines = wrap(d, T["e4"], F(26), W - 160)
-    y = 1010
+    y = 1040
     for ln in lines:
         ctext(d, y, ln, F(26), mix(TEAL, (190, 205, 220), f))
         y += 38
-    ctext(d, y + 14, "github.com/nicepeter1/hotel-ai-portfolio", F(28, True), mix(TEAL, ACC, f))
+    ctext(d, y + 10, "github.com/nicepeter1/hotel-ai-portfolio", F(26), mix(TEAL, (190, 205, 220), f))
     ctext(d, 1220, "모든 데이터는 공공 데이터 및 가상 데이터로 만들고 테스트했습니다.", F(24), mix(TEAL, (190, 205, 220), f))
     ctext(d, 1256, "All data is public or synthetic. Built and tested without any guest, hotel or company data.", F(22), mix(TEAL, (190, 205, 220), f))
     return im
