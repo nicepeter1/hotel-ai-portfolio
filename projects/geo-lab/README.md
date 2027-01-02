@@ -21,7 +21,7 @@ This lab measures how often three hotels get named, why they get missed, and whi
 - **Real-LLM cross-check** (claude-sonnet-5-5 writes the answers from the same retrieved pages, 60 answers per condition): **8% → 78%**, 95% agreement with the sandbox. After the fixes: named in 47 of 48 questions the hotels truly fit, 0 of 12 wrong. Before the fixes, the LLM passed outdated OTA info to guests as fact ("seasonal outdoor pool only, closed in winter", "paid parking").
 - Ad slots and OTA app cards: 0% for the targets before and after. Bigger bidders and higher-rated competitors held those. The organic answer was the only place the hotels could move without ad spend.
 
-Dashboard (KO/EN): `web/index.html` · 1-minute process video (4:5): `assets/GEO_Lab_No04_KO.mp4`, `assets/GEO_Lab_No04_EN.mp4`
+Dashboard (KO/EN): `web/index.html` · 75-second process video (4:5, incl. the real LLM run): `assets/GEO_Lab_No04_KO.mp4`, `assets/GEO_Lab_No04_EN.mp4`
 
 ## How it works
 

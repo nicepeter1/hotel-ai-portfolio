@@ -73,8 +73,11 @@ TXT = {
         s5h="③ 고치면 오를까?", s5s="AI 추천 점유율 · 조건별 900개 답변",
         bars=[("before", "개선 전"), ("schema", "구조화 데이터만"), ("faq", "FAQ만"), ("consistency", "OTA 정보 일관성만"), ("all", "세 가지 모두")],
         again="같은 질문, 개선 후", first="1순위 추천", s5foot="세 가지를 모두 고치자, 갖춘 조건의 질문에서는 모두 추천",
+        l_h="실제 LLM 교차 검증", l_s="Claude에게 손님 질문 120개 · 실제 실행 화면 (77배속)",
+        l_c1="LLM 답변 속 추천 점유율", l_c2="샌드박스와 추천 여부 일치",
+        l_foot="개선 전 LLM은 ‘겨울엔 수영장 폐쇄, 유료 주차’라는 OTA의 옛 정보를 손님에게 그대로 전달",
         e1="가장 먼저 할 일은 새 콘텐츠가 아니라", e2="OTA에 남은 틀린 정보 정리", e3="광고·OTA 앱 자리는 전후 모두 0%",
-        e4="RAG 기반 AI 검색 샌드박스 · 4,500개 답변 · 방향과 우선순위를 본 실험",
+        e4="RAG 기반 AI 검색 샌드박스 4,500개 답변 + 실제 LLM 120개 답변 · 방향과 우선순위를 본 실험",
     ),
     "en": dict(
         tag="[WK- Commercial AI Project No.04 | Weekend Commercial AI Project No.04]",
@@ -95,8 +98,11 @@ TXT = {
         s5h="③ Do fixes help?", s5s="Share of AI Voice · 900 answers per condition",
         bars=[("before", "Before"), ("schema", "Schema only"), ("faq", "FAQ only"), ("consistency", "OTA consistency only"), ("all", "All three")],
         again="Same question, after fixes", first="named first", s5foot="With all three fixes: named for every question it truly fits",
+        l_h="Real-LLM cross-check", l_s="120 guest questions to Claude · real run, 77× speed",
+        l_c1="Target share in LLM answers", l_c2="Agreement with the sandbox",
+        l_foot="Before the fixes, the LLM told guests ‘pool closed in winter, paid parking’ from outdated OTA info",
         e1="The first fix isn't new content.", e2="It's cleaning up wrong OTA info.", e3="Ad slots and OTA cards: 0% before and after",
-        e4="RAG-based AI search sandbox · 4,500 answers · direction and priority, not ChatGPT's numbers",
+        e4="4,500 sandbox answers + 120 real-LLM answers · direction and priority, not ChatGPT's numbers",
     ),
 }
 
@@ -439,8 +445,53 @@ def s_end(L, t, dur):
     return im
 
 
+REC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rec_frames")  # sped-up screen recording frames (not in repo)
+LLM = json.load(open(LAB + "/data/llm_check_summary.json"))
+_REC = {}
+
+
+def rec_frame(i):
+    i = max(1, min(240, i))
+    if i not in _REC:
+        _REC.clear() if len(_REC) > 8 else None
+        _REC[i] = Image.open(f"{REC}/r_{i:04d}.png").convert("RGB")
+    return _REC[i]
+
+
+def s_llm(L, t, dur):
+    T = TXT[L]
+    im = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(im)
+    header(d, L, T["l_h"], T["l_s"], seg(t, 0, .6))
+    a = seg(t, 0.3, 0.9)
+    x0, y0 = 70, 250
+    fr = rec_frame(int((t - 0.8) * FPS) + 1 if t > 0.8 else 1)
+    sh = Image.new("RGB", (fr.width + 8, fr.height + 8), mix(BG, (0, 0, 0), .18 * a))
+    im.paste(sh, (x0 - 4 + 6, y0 - 4 + 8))
+    im.paste(Image.blend(Image.new("RGB", fr.size, BG), fr, a), (x0, y0))
+    d = ImageDraw.Draw(im)
+    if 0.8 < t < 8.8:
+        tag = "▶ ×77"
+        tw = d.textlength(tag, font=F(26, True))
+        d.rounded_rectangle((x0 + fr.width - tw - 40, y0 + 44, x0 + fr.width - 14, y0 + 88), 20, fill=ACC)
+        d.text((x0 + fr.width - tw - 27, y0 + 48), tag, font=F(26, True), fill=INK)
+    hl = seg(t, 9.0, 9.5)
+    if hl > 0:  # highlight the summary lines printed by the real run
+        d.rounded_rectangle((x0 + 2, y0 + 294, x0 + 384, y0 + 350), 6, outline=mix((30, 30, 30), ACC, hl), width=4)
+    c = seg(t, 9.4, 10.2)
+    if c > 0:
+        cw = (W - 140 - 24) // 2
+        for i, (big, lab) in enumerate([(f"{pct(LLM['before'])} → {pct(LLM['after'])}", T["l_c1"]), (pct(LLM["agree"]), T["l_c2"])]):
+            x = 70 + i * (cw + 24)
+            card(d, (x, 820, x + cw, 990), c)
+            d.text((x + 26, 836), big, font=F(64, True), fill=mix(BG, BLUE if i == 0 else INK, c))
+            d.text((x + 28, 936), lab, font=F(26), fill=mix(BG, MUTED, c))
+    footer(d, T["l_foot"], seg(t, 11.0, 11.8))
+    return im
+
+
 SCENES = [("title", s_title, 4.5), ("world", s_world, 9.5), ("named", s_named, 13.5),
-          ("why", s_why, 11.5), ("fix", s_fix, 14.5), ("end", s_end, 7.0)]
+          ("why", s_why, 11.5), ("fix", s_fix, 14.5), ("llm", s_llm, 14.5), ("end", s_end, 7.0)]
 
 
 def render_scene(L, name, fn, dur, outdir):

@@ -1,4 +1,4 @@
-# No.04_2/2 — draft. Attach assets/GEO_Lab_No04_KO.mp4 (4:5, 60 s) as the post video.
+# No.04_2/2 — draft. Attach assets/GEO_Lab_No04_KO.mp4 (4:5, 75 s) as the post video.
 
 **[𝗪𝗞- 𝗖𝗼𝗺𝗺𝗲𝗿𝗰𝗶𝗮𝗹 𝗔𝗜 𝗣𝗿𝗼𝗷𝗲𝗰𝘁 𝗡𝗼.𝟬𝟰_𝟮/𝟮 | 주말-커머셜 𝗔𝗜 프로젝트 𝗡𝗼.𝟬𝟰_𝟮/𝟮]**
 📌 AI에게 물으면, 우리 호텔이 나올까? (결론)
