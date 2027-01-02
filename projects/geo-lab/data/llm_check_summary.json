@@ -1,0 +1,7 @@
+{
+ "model": "claude-sonnet-5-5",
+ "before": 0.083,
+ "n": 60,
+ "after": 0.783,
+ "agree": 0.95
+}

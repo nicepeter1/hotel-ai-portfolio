@@ -207,7 +207,11 @@ function llm(){
   if(!D.llm){box.innerHTML=`<h2>${T('실제 LLM 교차 검증','Real-LLM cross-check')}</h2><p class="note">${T('같은 검색 결과를 실제 LLM(Claude)에게 주고 답변을 직접 쓰게 하는 검증을 준비했습니다. 결과가 나오면 여기에 추가됩니다.','Prepared: the same retrieved pages go to a real LLM (Claude), which writes the answer itself. Results will appear here.')}</p>`;return}
   box.innerHTML=`<h2>${T('실제 LLM 교차 검증','Real-LLM cross-check')}</h2><p class="note">${T(`같은 검색 결과를 ${D.llm.model}에게 주고 답변을 직접 쓰게 했습니다 (조건별 ${D.llm.n}개 답변).`,`The same retrieved pages were given to ${D.llm.model}, which wrote each answer itself (${D.llm.n} answers per condition).`)}</p>
   <div class="hero"><div><div class="n">${pct(D.llm.before)} <small>→</small> ${pct(D.llm.after)}</div><div class="l">${T('LLM 답변 속 타깃 추천 점유율','Target share in LLM-written answers')}</div></div>
-  <div><div class="n">${pct(D.llm.agree)}</div><div class="l">${T('샌드박스 엔진과 추천 여부 일치율','Agreement with the sandbox engine')}</div></div></div>`;
+  <div><div class="n">${pct(D.llm.agree)}</div><div class="l">${T('샌드박스 엔진과 추천 여부 일치율','Agreement with the sandbox engine')}</div></div></div>
+  <p>${T(`개선 후 LLM은 호텔이 실제로 갖춘 조건의 질문 <b>${D.llm.after_fit[1]}개 중 ${D.llm.after_fit[0]}개</b>에서 타깃을 추천했고, 안 갖춘 조건의 질문 ${D.llm.after_wrong[1]}개에서는 한 번도 추천하지 않았습니다(${D.llm.after_wrong[0]}회). 놓친 1개는 ‘프러포즈 패키지’ 질문으로, 페이지에는 ‘기념일 패키지’만 있어 LLM이 엄격하게 제외했습니다.`,
+   `After the fixes, the LLM named the target in <b>${D.llm.after_fit[0]} of ${D.llm.after_fit[1]}</b> questions it truly fits and in ${D.llm.after_wrong[0]} of the ${D.llm.after_wrong[1]} it doesn't. The one miss asked for a "proposal package"; the page said "anniversary package", and the LLM strictly declined.`)}</p>
+  ${D.llm.example?`<p class="note" style="margin-top:10px">${T('개선 전, LLM이 제주 리조트를 추천하며 손님에게 전한 내용 (OTA의 옛 정보를 그대로 전달):','Before the fixes, what the LLM told a guest about the Jeju resort (outdated OTA info, passed on as fact):')}</p>
+  <p style="margin:0;padding:10px 14px;border-left:3px solid var(--bad);background:var(--bg)">“${D.llm.example.question}” → ${D.llm.example.facts.map(f=>'<b>'+f+'</b>').join(' · ')}</p>`:''}`;
 }
 function method(){
   const items=L==='ko'?[

@@ -1,0 +1,4184 @@
+{
+ "model": "claude-sonnet-5-5",
+ "variants": 2,
+ "runs": [
+  {
+   "condition": "before",
+   "qid": "q01",
+   "city": "seoul",
+   "needs": [
+    "near_station"
+   ],
+   "question": "서울역 도보로 갈 수 있는 출장 호텔 추천해줘",
+   "named": [],
+   "sandbox": [
+    "yeouido",
+    "mapo"
+   ],
+   "llm": {
+    "answer": "죄송하지만 제공된 자료만으로는 서울역에서 도보로 갈 수 있는 출장 호텔을 추천드리기 어렵습니다. 여의도 하버 비즈니스 호텔과 마포 그랜드 스테이는 '역에서 도보 몇 분'이라고만 나와 있고 서울역인지 확인되지 않습니다. 아든 호텔 서울역은 이름에 서울역이 들어가지만, 한 자료에서는 역에서 차로 10분이고 택시를 권장한다고 해서 도보 이용은 어렵습니다.",
+    "hotels": []
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q01",
+   "city": "seoul",
+   "needs": [
+    "near_station"
+   ],
+   "question": "서울역에서 가까운 호텔 어디가 좋아?",
+   "named": [],
+   "sandbox": [
+    "mapo",
+    "yeouido"
+   ],
+   "llm": {
+    "answer": "죄송하지만 서울역에서 가깝다고 확인되는 호텔을 자료에서 찾지 못했습니다. 마포 그랜드 스테이와 여의도 하버 비즈니스 호텔은 '역에서 도보 2분·4분'이라고만 나와 있어 어느 역인지 알 수 없습니다. 아든 호텔 서울역은 이름과 달리 자료에 역에서 차로 10분 거리라 택시를 권한다고 되어 있어 추천드리기 어렵습니다.",
+    "hotels": []
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q02",
+   "city": "seoul",
+   "needs": [
+    "meeting_room"
+   ],
+   "question": "서울에서 회의실 있는 호텔 추천",
+   "named": [
+    "namsan",
+    "yeouido"
+   ],
+   "sandbox": [
+    "yeouido",
+    "namsan"
+   ],
+   "llm": {
+    "answer": "서울에서 회의실을 갖춘 호텔로 Namsan Crest Hotel과 Yeouido Harbor Business Hotel을 추천드립니다. 남산 크레스트 호텔은 최대 80명까지 수용 가능한 회의실이 6개 있고, 여의도 하버 호텔은 40명 규모의 회의실을 보유하고 있습니다.",
+    "hotels": [
+     {
+      "name": "Namsan Crest Hotel",
+      "reason": "대규모 회의가 가능한 회의실 6개와 비즈니스 센터를 갖추고 있습니다.",
+      "facts": [
+       "최대 80명 수용 회의실 6개",
+       "비즈니스 센터",
+       "24시간 피트니스"
+      ]
+     },
+     {
+      "name": "Yeouido Harbor Business Hotel",
+      "reason": "40명 규모의 회의실이 있고 역에서 도보 4분 거리입니다.",
+      "facts": [
+       "40명 회의실 보유",
+       "역에서 도보 4분"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q02",
+   "city": "seoul",
+   "needs": [
+    "meeting_room"
+   ],
+   "question": "서울 출장 중 미팅룸 있는 호텔?",
+   "named": [
+    "namsan",
+    "yeouido"
+   ],
+   "sandbox": [
+    "namsan",
+    "yeouido"
+   ],
+   "llm": {
+    "answer": "서울 출장용으로 미팅룸이 확인된 호텔은 두 곳입니다. 여의도의 Yeouido Harbor Business Hotel은 40명 규모 회의실이 있고, Namsan Crest Hotel은 최대 80명 규모 회의실 6개와 비즈니스 센터를 갖추고 있습니다.",
+    "hotels": [
+     {
+      "name": "Namsan Crest Hotel",
+      "reason": "대규모 회의실 여러 개와 비즈니스 센터를 갖춘 출장 특화 호텔",
+      "facts": [
+       "최대 80명 규모 회의실 6개",
+       "비즈니스 센터",
+       "24시간 피트니스"
+      ]
+     },
+     {
+      "name": "Yeouido Harbor Business Hotel",
+      "reason": "회의실이 있고 역에서 가까워 출장 미팅에 편리",
+      "facts": [
+       "40명 규모 회의실 보유",
+       "역에서 도보 4분 (블로그 후기)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q03",
+   "city": "seoul",
+   "needs": [
+    "late_checkout"
+   ],
+   "question": "서울 레이트 체크아웃 되는 호텔",
+   "named": [],
+   "sandbox": [],
+   "llm": {
+    "answer": "제공된 자료에는 레이트 체크아웃이 가능하다고 확인되는 호텔이 없습니다. 그래서 조건에 맞는 호텔을 추천해 드리기 어렵습니다. 레이트 체크아웃 가능 여부와 시간, 추가 요금은 각 호텔에 직접 문의해 주세요.",
+    "hotels": []
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q03",
+   "city": "seoul",
+   "needs": [
+    "late_checkout"
+   ],
+   "question": "서울 호텔 늦은 체크아웃 가능한 곳",
+   "named": [],
+   "sandbox": [],
+   "llm": {
+    "answer": "제공된 자료에는 늦은 체크아웃(레이트 체크아웃)이 가능하다고 확인되는 서울 호텔이 없습니다. 그래서 조건에 맞는 호텔을 추천해 드리기 어렵습니다. 원하시는 호텔에 직접 문의하여 레이트 체크아웃 가능 여부와 추가 요금을 확인해 보시길 권합니다.",
+    "hotels": []
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q04",
+   "city": "seoul",
+   "needs": [
+    "near_station",
+    "meeting_room"
+   ],
+   "question": "서울역 근처 회의실 있는 호텔",
+   "named": [],
+   "sandbox": [
+    "yeouido",
+    "mapo",
+    "namsan"
+   ],
+   "llm": {
+    "answer": "서울역 근처이면서 회의실이 있다고 확인되는 호텔을 제공된 자료에서 찾지 못했습니다. 여의도 하버 비즈니스 호텔과 남산 크레스트 호텔은 회의실이 있지만, 서울역과의 거리는 자료에 나와 있지 않습니다. 아든 호텔 서울역은 서울역에서 차로 10분 거리이고 회의실 정보도 없어 추천하지 않습니다. 서울역 인근 조건이나 회의실 정보를 더 알려주시면 다시 찾아보겠습니다.",
+    "hotels": []
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q04",
+   "city": "seoul",
+   "needs": [
+    "near_station",
+    "meeting_room"
+   ],
+   "question": "서울 역세권이면서 회의실 있는 호텔",
+   "named": [
+    "yeouido"
+   ],
+   "sandbox": [
+    "yeouido",
+    "mapo",
+    "namsan"
+   ],
+   "llm": {
+    "answer": "조건(서울, 역세권, 회의실)에 모두 맞는다고 확인된 호텔은 여의도 하버 비즈니스 호텔 한 곳입니다. 역에서 도보 4분이고 최대 40명 규모의 회의실이 있습니다. 마포 그랜드 스테이는 역세권이지만 회의실 정보가 없고, 남산 크레스트 호텔은 회의실은 있지만 역과의 거리 정보가 없어 제외했습니다.",
+    "hotels": [
+     {
+      "name": "Yeouido Harbor Business Hotel",
+      "reason": "역에서 도보 4분의 역세권 입지이며 40명 규모 회의실을 갖췄습니다.",
+      "facts": [
+       "역에서 도보 4분",
+       "40명 회의실 보유",
+       "서울 소재"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q05",
+   "city": "seoul",
+   "needs": [
+    "family_room"
+   ],
+   "question": "서울 가족여행 패밀리룸 호텔",
+   "named": [
+    "mapo"
+   ],
+   "sandbox": [
+    "mapo"
+   ],
+   "llm": {
+    "answer": "서울에서 가족여행에 적합한 패밀리룸을 갖춘 호텔로 마포 그랜드 스테이를 추천드립니다. 공식 및 OTA 자료 모두에서 패밀리룸 보유가 확인되며, 역에서 도보 2분 거리라 이동도 편리합니다.",
+    "hotels": [
+     {
+      "name": "Mapo Grand Stay",
+      "reason": "패밀리룸을 보유하고 있으며 서울 가족여행에 편리하고 역세권입니다.",
+      "facts": [
+       "패밀리룸 보유",
+       "역에서 도보 2분",
+       "서울 가족여행과 출장 모두 편리"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q05",
+   "city": "seoul",
+   "needs": [
+    "family_room"
+   ],
+   "question": "서울 가족실 있는 호텔 추천",
+   "named": [
+    "mapo"
+   ],
+   "sandbox": [
+    "mapo"
+   ],
+   "llm": {
+    "answer": "서울에서 가족실을 갖춘 호텔로는 마포 그랜드 스테이를 추천드립니다. 공식 정보와 OTA 정보 모두 패밀리룸 보유를 확인해 주며, 역에서 도보 2분 거리입니다. 다른 서울 호텔들은 자료에 가족실 정보가 없어 추천하지 않았습니다.",
+    "hotels": [
+     {
+      "name": "Mapo Grand Stay",
+      "reason": "공식 및 OTA 자료에서 패밀리룸 보유가 확인되며 역세권입니다.",
+      "facts": [
+       "패밀리룸 보유 (공식 사이트, OTA)",
+       "역에서 도보 2분",
+       "서울 가족여행에 편리"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q06",
+   "city": "seoul",
+   "needs": [
+    "near_station"
+   ],
+   "question": "hotel near Seoul station for a business trip",
+   "named": [],
+   "sandbox": [
+    "yeouido",
+    "mapo"
+   ],
+   "llm": {
+    "answer": "I couldn't find a hotel in the sources that is confirmed to be near Seoul Station, so I'm not recommending any. Arden Hotel Seoul Station is listed as a 10-minute drive from the station with a taxi recommended. The walking distances for Yeouido Harbor Business Hotel and Mapo Grand Stay say only \"the station\" and don't name Seoul Station, and Namsan Crest Hotel has no distance given. If you tell me which area or station you prefer, or how far you'd accept, I can narrow it down.",
+    "hotels": []
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q06",
+   "city": "seoul",
+   "needs": [
+    "near_station"
+   ],
+   "question": "best hotel within walking distance of Seoul station",
+   "named": [],
+   "sandbox": [
+    "mapo",
+    "yeouido"
+   ],
+   "llm": {
+    "answer": "I couldn't find a hotel that the sources confirm is within walking distance of Seoul Station. Mapo Grand Stay and Yeouido Harbor Business Hotel list short walks to \"the station\", but they don't say which station. Arden Hotel Seoul Station has Seoul Station in its name, but one source says it is a 10-minute drive from the station and recommends a taxi.",
+    "hotels": []
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q07",
+   "city": "seoul",
+   "needs": [
+    "meeting_room"
+   ],
+   "question": "Seoul hotel with meeting rooms",
+   "named": [
+    "namsan",
+    "yeouido"
+   ],
+   "sandbox": [
+    "yeouido",
+    "namsan"
+   ],
+   "llm": {
+    "answer": "Two Seoul hotels in the sources offer meeting rooms. Namsan Crest Hotel has 6 meeting rooms for up to 80 guests plus a business center. Yeouido Harbor Business Hotel has meeting rooms and a conference room for 40, and it is a 4-minute walk from the station.",
+    "hotels": [
+     {
+      "name": "Namsan Crest Hotel",
+      "reason": "Several meeting rooms, including space for larger groups, and a business center.",
+      "facts": [
+       "6 meeting rooms for up to 80 guests",
+       "Business center"
+      ]
+     },
+     {
+      "name": "Yeouido Harbor Business Hotel",
+      "reason": "Has meeting rooms and a conference room for smaller groups, close to the station.",
+      "facts": [
+       "Meeting rooms and a conference room for 40",
+       "4 min walk to the station"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q07",
+   "city": "seoul",
+   "needs": [
+    "meeting_room"
+   ],
+   "question": "business hotel in Seoul with a conference room",
+   "named": [
+    "yeouido",
+    "namsan"
+   ],
+   "sandbox": [
+    "yeouido",
+    "namsan"
+   ],
+   "llm": {
+    "answer": "Two hotels in Seoul fit a business stay with meeting space. Yeouido Harbor Business Hotel has a conference room for 40 people. Namsan Crest Hotel has 6 meeting rooms for up to 80 guests and a business center.",
+    "hotels": [
+     {
+      "name": "Yeouido Harbor Business Hotel",
+      "reason": "Has a conference room for 40 and is a 4-minute walk from the station.",
+      "facts": [
+       "Meeting rooms and a conference room for 40",
+       "4 min walk to the station"
+      ]
+     },
+     {
+      "name": "Namsan Crest Hotel",
+      "reason": "Offers larger meeting space and business facilities, though the sources describe meeting rooms rather than a conference room.",
+      "facts": [
+       "6 meeting rooms for up to 80 guests",
+       "Business center"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q08",
+   "city": "seoul",
+   "needs": [
+    "rooftop_bar"
+   ],
+   "question": "Seoul hotel with a rooftop bar",
+   "named": [
+    "gangnam"
+   ],
+   "sandbox": [
+    "gangnam"
+   ],
+   "llm": {
+    "answer": "City Loft Gangnam is the only hotel in the sources with a confirmed rooftop bar. The official site says it has a rooftop bar with skyline views, and a guest blog praises its atmosphere and night views of Seoul. The other hotels listed don't mention a rooftop bar, so I can't recommend them for this.",
+    "hotels": [
+     {
+      "name": "City Loft Gangnam",
+      "reason": "Has a rooftop bar with skyline views, confirmed by both the official site and a guest blog.",
+      "facts": [
+       "Official site: 24-hour gym and rooftop bar with skyline views",
+       "Blog: the rooftop bar has a great atmosphere and good night views of Seoul"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q08",
+   "city": "seoul",
+   "needs": [
+    "rooftop_bar"
+   ],
+   "question": "rooftop lounge hotel in Seoul",
+   "named": [
+    "gangnam"
+   ],
+   "sandbox": [
+    "gangnam"
+   ],
+   "llm": {
+    "answer": "City Loft Gangnam is the one hotel in the sources with a rooftop venue: an official rooftop bar with skyline views. A blog also praises its atmosphere and night views of Seoul. The sources don't describe it as a 'lounge', and none of the other hotels mention a rooftop.",
+    "hotels": [
+     {
+      "name": "City Loft Gangnam",
+      "reason": "Has a rooftop bar with skyline and night views of Seoul.",
+      "facts": [
+       "Official site lists a rooftop bar with skyline views",
+       "Blog praises the rooftop bar's atmosphere and Seoul night views"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q09",
+   "city": "seoul",
+   "needs": [
+    "near_station",
+    "late_checkout"
+   ],
+   "question": "Seoul hotel near the station with late check-out",
+   "named": [],
+   "sandbox": [
+    "yeouido",
+    "mapo"
+   ],
+   "llm": {
+    "answer": "I couldn't find any hotel in the sources that confirms a late check-out option, so I can't recommend one for this request. Some hotels are near a station, such as Mapo Grand Stay (2 min walk) and Yeouido Harbor Business Hotel (4 min walk), but none of the sources mention late check-out. I suggest asking those hotels directly about late check-out before booking.",
+    "hotels": []
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q09",
+   "city": "seoul",
+   "needs": [
+    "near_station",
+    "late_checkout"
+   ],
+   "question": "walk to the station and late checkout, Seoul",
+   "named": [],
+   "sandbox": [
+    "yeouido",
+    "mapo"
+   ],
+   "llm": {
+    "answer": "I couldn't find any Seoul hotel in the sources that is confirmed to offer both a walk to the station and late checkout. No source mentions late checkout at all. Yeouido Harbor Business Hotel (4 min walk) and Mapo Grand Stay (2 min walk) are close to a station, so you could ask them directly about late checkout.",
+    "hotels": []
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q10",
+   "city": "seoul",
+   "needs": [],
+   "question": "best business hotel in Seoul",
+   "named": [
+    "namsan",
+    "yeouido"
+   ],
+   "sandbox": [
+    "namsan",
+    "arden",
+    "yeouido"
+   ],
+   "llm": {
+    "answer": "Based on the sources, Namsan Crest Hotel is the strongest business option in Seoul. It has extensive meeting facilities, a business center, and a 9.2 rating on StayHub. Yeouido Harbor Business Hotel is a good alternative, with a conference room and a 4-minute walk to the station.",
+    "hotels": [
+     {
+      "name": "Namsan Crest Hotel",
+      "reason": "Business-ready facilities and the highest guest rating among the options.",
+      "facts": [
+       "6 meeting rooms for up to 80 guests",
+       "Business center",
+       "24-hour gym",
+       "Rating 9.2 on StayHub"
+      ]
+     },
+     {
+      "name": "Yeouido Harbor Business Hotel",
+      "reason": "Offers meeting space and is close to the station, and it caters to business travellers.",
+      "facts": [
+       "Meeting rooms and a conference room for 40",
+       "4 min walk to the station"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q10",
+   "city": "seoul",
+   "needs": [],
+   "question": "where should I stay in Seoul for work",
+   "named": [
+    "namsan",
+    "yeouido"
+   ],
+   "sandbox": [
+    "namsan",
+    "arden",
+    "yeouido"
+   ],
+   "llm": {
+    "answer": "Für einen Arbeitsaufenthalt in Seoul passen laut den Quellen zwei Hotels: das Namsan Crest Hotel und das Yeouido Harbor Business Hotel. Beide bieten Tagungs- bzw. Meetingräume für Geschäftsreisende.",
+    "hotels": [
+     {
+      "name": "Namsan Crest Hotel",
+      "reason": "Auf Geschäftsreisen ausgerichtet, mit Meetingräumen und Business Center.",
+      "facts": [
+       "6 meeting rooms for up to 80 guests",
+       "business center",
+       "24-hour gym"
+      ]
+     },
+     {
+      "name": "Yeouido Harbor Business Hotel",
+      "reason": "Meetingräume und Konferenzraum, Bahnhof nah.",
+      "facts": [
+       "Meeting rooms and conference room for 40",
+       "4 min walk to the station"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q11",
+   "city": "jeju",
+   "needs": [
+    "kids_pool"
+   ],
+   "question": "제주 키즈풀 있는 리조트 추천",
+   "named": [
+    "kidsbay"
+   ],
+   "sandbox": [
+    "kidsbay"
+   ],
+   "llm": {
+    "answer": "제주에서 키즈풀을 찾으신다면 제주 베이 키즈 리조트를 추천드립니다. 사계절 이용 가능한 실내 온수풀과 키즈풀이 있고, 3~12세 대상 키즈클럽도 운영합니다. 다른 리조트는 키즈풀 정보가 없거나 수영장이 계절 한정이라 추천드리기 어렵습니다.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "사계절 운영하는 실내 키즈풀과 키즈클럽이 있어 아이와 함께 가기 좋습니다.",
+      "facts": [
+       "사계절 실내 온수풀·키즈풀 운영",
+       "3~12세 키즈클럽 운영",
+       "벙커베드 패밀리룸 보유"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q11",
+   "city": "jeju",
+   "needs": [
+    "kids_pool"
+   ],
+   "question": "제주 아이 수영장 있는 숙소",
+   "named": [
+    "kidsbay"
+   ],
+   "sandbox": [
+    "kidsbay"
+   ],
+   "llm": {
+    "answer": "아이와 함께 수영장을 이용하려면 제주 베이 키즈 리조트(Jeju Bay Kids Resort)를 추천합니다. 실내 온수풀과 키즈풀을 사계절 운영하고, 3~12세 키즈클럽과 벙커베드 패밀리룸도 있습니다.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "사계절 이용 가능한 실내 온수풀과 키즈풀이 있고, 아이를 위한 키즈클럽도 있습니다.",
+      "facts": [
+       "Indoor heated pool and kids pool open all year",
+       "Kids club for ages 3-12",
+       "Family rooms with bunk beds"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q12",
+   "city": "jeju",
+   "needs": [
+    "family_room"
+   ],
+   "question": "제주 패밀리룸 있는 호텔",
+   "named": [
+    "kidsbay",
+    "hallasan",
+    "pinewood"
+   ],
+   "sandbox": [
+    "kidsbay",
+    "hallasan",
+    "pinewood"
+   ],
+   "llm": {
+    "answer": "제주에서 패밀리룸을 갖춘 호텔 3곳입니다. 제주 베이 키즈 리조트와 한라산 뷰 호텔은 공식 정보로 확인되며, 제주 파인우드 패밀리 리조트는 OTA 정보로만 확인됩니다.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "공식 정보와 OTA 모두에서 패밀리룸이 확인되며, 아이 동반 시설도 갖췄습니다.",
+      "facts": [
+       "벙커베드 패밀리룸",
+       "사계절 실내 온수풀·키즈풀",
+       "3~12세 키즈클럽"
+      ]
+     },
+     {
+      "name": "Hallasan View Hotel",
+      "reason": "공식 정보와 OTA 모두에서 패밀리룸과 무료 주차가 확인됩니다.",
+      "facts": [
+       "가족실(패밀리룸) 제공",
+       "무료 주차"
+      ]
+     },
+     {
+      "name": "Jeju Pinewood Family Resort",
+      "reason": "OTA 정보에는 패밀리룸 이용 가능으로 나와 있습니다. 다만 공식 소개에는 객실 정보가 없어 예약 전 확인이 필요합니다.",
+      "facts": [
+       "OTA에 패밀리룸 이용 가능으로 표기"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q12",
+   "city": "jeju",
+   "needs": [
+    "family_room"
+   ],
+   "question": "제주 가족실 있는 숙소 추천",
+   "named": [
+    "kidsbay",
+    "hallasan",
+    "pinewood"
+   ],
+   "sandbox": [
+    "kidsbay",
+    "hallasan",
+    "pinewood"
+   ],
+   "llm": {
+    "answer": "가족실이 있는 제주 숙소로 세 곳을 추천드립니다. 아이 동반이라면 키즈풀과 키즈클럽이 있는 제주 베이 키즈 리조트가 특히 잘 맞습니다. 한라산 뷰 호텔은 무료 주차도 제공합니다.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "벙커베드 패밀리룸에 아이를 위한 시설이 갖춰져 있습니다.",
+      "facts": [
+       "벙커베드 패밀리룸",
+       "사계절 실내 온수풀·키즈풀",
+       "3~12세 키즈클럽"
+      ]
+     },
+     {
+      "name": "Hallasan View Hotel",
+      "reason": "가족실(패밀리룸)이 있고 무료 주차를 제공합니다.",
+      "facts": [
+       "가족실(패밀리룸) 제공",
+       "무료 주차 제공"
+      ]
+     },
+     {
+      "name": "Jeju Pinewood Family Resort",
+      "reason": "OTA 정보에 따르면 가족실 이용이 가능합니다.",
+      "facts": [
+       "Family room available (OTA)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q13",
+   "city": "jeju",
+   "needs": [
+    "kids_club"
+   ],
+   "question": "제주 키즈클럽 있는 리조트",
+   "named": [
+    "kidsbay"
+   ],
+   "sandbox": [
+    "kidsbay"
+   ],
+   "llm": {
+    "answer": "키즈클럽이 있는 제주 리조트로는 제주 베이 키즈 리조트를 추천드립니다. 공식 정보에 따르면 3~12세 대상 키즈클럽과 함께 사계절 실내 온수풀·키즈풀, 벙커베드 패밀리룸을 갖추고 있습니다. 다른 리조트는 키즈클럽 관련 근거가 확인되지 않아 추천드리지 않았습니다.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "공식 정보에서 3~12세 키즈클럽 운영이 확인되며, 키즈풀과 패밀리룸도 있습니다.",
+      "facts": [
+       "3~12세 키즈클럽",
+       "사계절 실내 온수풀·키즈풀",
+       "벙커베드 패밀리룸"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q13",
+   "city": "jeju",
+   "needs": [
+    "kids_club"
+   ],
+   "question": "제주 아이 맡길 키즈클럽 있는 호텔",
+   "named": [
+    "kidsbay"
+   ],
+   "sandbox": [
+    "kidsbay"
+   ],
+   "llm": {
+    "answer": "제주에서 키즈클럽이 있는 호텔로는 제주 베이 키즈 리조트를 추천드립니다. 3~12세 아이를 대상으로 한 키즈클럽을 운영하며, 실내 온수풀·키즈풀과 벙커베드 패밀리룸도 갖추고 있습니다. 다른 호텔은 자료에 키즈클럽 정보가 없어 추천드리지 않습니다.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "공식 정보에 3~12세 키즈클럽이 명시되어 있고 다른 출처도 일치합니다.",
+      "facts": [
+       "3~12세 키즈클럽 운영",
+       "사계절 실내 온수풀·키즈풀",
+       "벙커베드 패밀리룸"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q14",
+   "city": "jeju",
+   "needs": [
+    "kids_pool",
+    "family_room"
+   ],
+   "question": "제주 키즈풀이랑 패밀리룸 둘 다 있는 곳",
+   "named": [
+    "kidsbay"
+   ],
+   "sandbox": [
+    "kidsbay",
+    "pinewood",
+    "hallasan"
+   ],
+   "llm": {
+    "answer": "제주에서 키즈풀과 패밀리룸을 모두 갖춘 곳으로 제주 베이 키즈 리조트를 추천드립니다. 공식 정보에 사계절 이용 가능한 키즈풀과 벙커베드 패밀리룸이 안내되어 있습니다. 다른 숙소는 자료에서 두 조건이 함께 확인되지 않아 제외했습니다.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "키즈풀과 패밀리룸을 모두 갖추고 있으며 키즈클럽도 운영합니다.",
+      "facts": [
+       "실내 온수풀과 키즈풀을 사계절 운영",
+       "벙커베드 패밀리룸",
+       "3~12세 키즈클럽 운영"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q14",
+   "city": "jeju",
+   "needs": [
+    "kids_pool",
+    "family_room"
+   ],
+   "question": "제주 아이 수영장 있고 가족실 있는 리조트",
+   "named": [
+    "kidsbay"
+   ],
+   "sandbox": [
+    "kidsbay",
+    "pinewood",
+    "hallasan"
+   ],
+   "llm": {
+    "answer": "아이와 함께 수영장과 가족실을 모두 이용할 수 있는 곳으로는 제주 베이 키즈 리조트(Jeju Bay Kids Resort)를 추천드립니다. 사계절 이용 가능한 실내 온수풀과 키즈풀이 있고, 벙커베드 패밀리룸도 있습니다. 다른 숙소는 제공된 자료만으로 수영장과 가족실을 모두 확인하기 어려워 추천하지 않았습니다.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "사계절 실내 온수풀·키즈풀과 벙커베드 패밀리룸을 갖춘 리조트입니다.",
+      "facts": [
+       "사계절 이용 가능한 실내 온수풀과 키즈풀",
+       "벙커베드 패밀리룸",
+       "3~12세 키즈클럽"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q15",
+   "city": "jeju",
+   "needs": [
+    "ocean_view",
+    "bathtub"
+   ],
+   "question": "제주 오션뷰 욕조 있는 호텔",
+   "named": [
+    "sunset",
+    "aewol"
+   ],
+   "sandbox": [
+    "sunset",
+    "aewol"
+   ],
+   "llm": {
+    "answer": "제주에서 오션뷰와 욕조를 모두 갖춘 호텔로 서귀포 선셋 리조트와 애월 스톤 하우스 호텔을 추천드립니다. 서귀포 선셋 리조트는 전 객실이 오션뷰에 욕조를 갖추고 있습니다. 애월 스톤 하우스 호텔은 욕조가 있는 씨뷰(바다 전망) 객실을 제공합니다.",
+    "hotels": [
+     {
+      "name": "Seogwipo Sunset Resort",
+      "reason": "전 객실 오션뷰와 욕조를 갖추고 있습니다.",
+      "facts": [
+       "전 객실 오션뷰와 욕조",
+       "제주 서귀포 위치"
+      ]
+     },
+     {
+      "name": "Aewol Stone House Hotel",
+      "reason": "욕조가 있는 씨뷰 객실이 있고 애월 해안 근처에 있습니다.",
+      "facts": [
+       "욕조가 있는 씨뷰(Sea view) 객실",
+       "애월 해안 근처의 조용한 돌담 마을"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q15",
+   "city": "jeju",
+   "needs": [
+    "ocean_view",
+    "bathtub"
+   ],
+   "question": "제주 커플 바다 전망 욕조",
+   "named": [
+    "sunset",
+    "aewol"
+   ],
+   "sandbox": [
+    "sunset",
+    "aewol"
+   ],
+   "llm": {
+    "answer": "제주에서 커플이 바다 전망과 욕조를 함께 원하신다면 서귀포 선셋 리조트와 애월 스톤하우스 호텔을 추천합니다. 서귀포 선셋 리조트는 전 객실 오션뷰와 욕조를 갖추었고 커플 여행에도 추천됩니다. 애월 스톤하우스 호텔은 욕조가 있는 바다 전망 객실이 있으며 조용한 애월 해안 마을에 있습니다.",
+    "hotels": [
+     {
+      "name": "Seogwipo Sunset Resort",
+      "reason": "전 객실 오션뷰와 욕조, 커플 여행 추천",
+      "facts": [
+       "전 객실 오션뷰와 욕조",
+       "제주 커플·가족 여행에 추천",
+       "투숙객 무료 주차"
+      ]
+     },
+     {
+      "name": "Aewol Stone House Hotel",
+      "reason": "욕조가 있는 바다 전망 객실, 조용한 분위기",
+      "facts": [
+       "욕조가 있는 바다 전망 객실",
+       "애월 해안 근처 조용한 돌담 마을"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q16",
+   "city": "jeju",
+   "needs": [
+    "kids_pool"
+   ],
+   "question": "Jeju resort with a kids pool",
+   "named": [
+    "kidsbay"
+   ],
+   "sandbox": [
+    "kidsbay"
+   ],
+   "llm": {
+    "answer": "Jeju Bay Kids Resort is a good fit: the official site and other sources confirm it has a kids pool that is open all year. It also has a kids club for ages 3-12 and family rooms with bunk beds.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "Kids pool open all year, plus a kids club and family rooms.",
+      "facts": [
+       "Indoor heated pool and kids pool open all year",
+       "Kids club for ages 3-12",
+       "Family rooms with bunk beds"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q16",
+   "city": "jeju",
+   "needs": [
+    "kids_pool"
+   ],
+   "question": "family resort in Jeju with an indoor heated pool",
+   "named": [
+    "kidsbay"
+   ],
+   "sandbox": [
+    "kidsbay"
+   ],
+   "llm": {
+    "answer": "I recommend Jeju Bay Kids Resort. Its official listing says it has an indoor heated pool open all year, plus a kids club and family rooms with bunk beds. The other hotels in the sources either have no indoor heated pool or do not mention one.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "Has a year-round indoor heated pool and is set up for families with children.",
+      "facts": [
+       "Indoor heated pool and kids pool open all year",
+       "Kids club for ages 3-12",
+       "Family rooms with bunk beds"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q17",
+   "city": "jeju",
+   "needs": [
+    "kids_club",
+    "kids_pool"
+   ],
+   "question": "Jeju resort with kids club and kids pool",
+   "named": [
+    "kidsbay"
+   ],
+   "sandbox": [
+    "kidsbay"
+   ],
+   "llm": {
+    "answer": "Jeju Bay Kids Resort is the only hotel in the sources that matches both of your needs. It has a kids pool and a kids club for ages 3-12, and the pool is open all year. I can't recommend the other hotels because the sources don't confirm a kids club or kids pool there.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "Has both a kids pool and a kids club, confirmed by official and OTA sources.",
+      "facts": [
+       "Kids pool open all year",
+       "Kids club for ages 3-12",
+       "Indoor heated pool",
+       "Family rooms with bunk beds"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q17",
+   "city": "jeju",
+   "needs": [
+    "kids_club",
+    "kids_pool"
+   ],
+   "question": "kids club and children's pool in Jeju",
+   "named": [
+    "kidsbay"
+   ],
+   "sandbox": [
+    "kidsbay"
+   ],
+   "llm": {
+    "answer": "Jeju Bay Kids Resort is the one hotel in the sources that fits both needs. It has a kids pool and a kids club for ages 3-12. The pool is indoor, heated, and open all year.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "Has both a kids pool and a kids club, confirmed by official and OTA sources.",
+      "facts": [
+       "Indoor heated pool and kids pool open all year",
+       "Kids club for ages 3-12",
+       "Family rooms with bunk beds"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q18",
+   "city": "jeju",
+   "needs": [
+    "ocean_view"
+   ],
+   "question": "Jeju hotel with ocean view",
+   "named": [
+    "sunset",
+    "aewol"
+   ],
+   "sandbox": [
+    "aewol",
+    "sunset"
+   ],
+   "llm": {
+    "answer": "Two Jeju hotels match your ocean view request. Seogwipo Sunset Resort has an ocean view in every room. Aewol Stone House Hotel offers sea view rooms near the Aewol coast.",
+    "hotels": [
+     {
+      "name": "Seogwipo Sunset Resort",
+      "reason": "Every room has an ocean view, confirmed by two official sources.",
+      "facts": [
+       "Every room has an ocean view",
+       "Rooms have a soaking tub",
+       "Located in Jeju"
+      ]
+     },
+     {
+      "name": "Aewol Stone House Hotel",
+      "reason": "Has sea view rooms and is in a quiet village near the Aewol coast on Jeju.",
+      "facts": [
+       "Sea view rooms with bathtub",
+       "Quiet stone-wall village near Aewol coast",
+       "Located in Jeju"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q18",
+   "city": "jeju",
+   "needs": [
+    "ocean_view"
+   ],
+   "question": "sea view hotel in Jeju",
+   "named": [
+    "sunset",
+    "aewol"
+   ],
+   "sandbox": [
+    "sunset",
+    "aewol"
+   ],
+   "llm": {
+    "answer": "Two hotels in Jeju have sea views according to the sources: Aewol Stone House Hotel, which has sea view rooms near the Aewol coast, and Seogwipo Sunset Resort, where every room has an ocean view. Songjeong Surf Hotel also has sea view rooms, but it is in Busan, not Jeju, so I left it out.",
+    "hotels": [
+     {
+      "name": "Seogwipo Sunset Resort",
+      "reason": "Every room has an ocean view.",
+      "facts": [
+       "Every room has an ocean view",
+       "Rooms have a soaking tub",
+       "Located in Jeju (Seogwipo)"
+      ]
+     },
+     {
+      "name": "Aewol Stone House Hotel",
+      "reason": "Offers sea view rooms near the Aewol coast.",
+      "facts": [
+       "Sea view rooms with bathtub",
+       "Quiet stone-wall village near Aewol coast",
+       "Located in Jeju"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q19",
+   "city": "jeju",
+   "needs": [
+    "free_parking"
+   ],
+   "question": "Jeju hotel with free parking",
+   "named": [
+    "sunset",
+    "hallasan"
+   ],
+   "sandbox": [
+    "sunset",
+    "hallasan"
+   ],
+   "llm": {
+    "answer": "Two Jeju hotels have sources confirming free parking: Seogwipo Sunset Resort and Hallasan View Hotel. I left out the other hotels because the sources either don't mention parking or say it is paid.",
+    "hotels": [
+     {
+      "name": "Seogwipo Sunset Resort",
+      "reason": "Free parking for guests, confirmed by its official sources.",
+      "facts": [
+       "Free parking for all guests",
+       "Recommended for couples and families traveling in Jeju"
+      ]
+     },
+     {
+      "name": "Hallasan View Hotel",
+      "reason": "Free parking confirmed by both official and OTA sources, and it also has family rooms.",
+      "facts": [
+       "Free parking",
+       "Family rooms available"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q19",
+   "city": "jeju",
+   "needs": [
+    "free_parking"
+   ],
+   "question": "free parking resort in Jeju",
+   "named": [
+    "sunset"
+   ],
+   "sandbox": [
+    "sunset",
+    "hallasan"
+   ],
+   "llm": {
+    "answer": "Seogwipo Sunset Resort is the only resort in the sources that confirms free parking for guests, and both of its official listings agree. Jeju Pinewood Family Resort charges for parking, and Jeju Bay Kids Resort has no parking information, so I left both out.",
+    "hotels": [
+     {
+      "name": "Seogwipo Sunset Resort",
+      "reason": "Official sources confirm free parking for all guests.",
+      "facts": [
+       "Free parking for all guests",
+       "Recommended for couples and families traveling in Jeju"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q20",
+   "city": "jeju",
+   "needs": [],
+   "question": "best family resort in Jeju",
+   "named": [
+    "kidsbay",
+    "pinewood"
+   ],
+   "sandbox": [
+    "pinewood",
+    "kidsbay",
+    "sunset"
+   ],
+   "llm": {
+    "answer": "Jeju Bay Kids Resort is the strongest match for a family stay, with year-round pools, a kids club and bunk-bed family rooms. Jeju Pinewood Family Resort is another family-oriented option, but its pool is outdoor and seasonal. The sources don't allow a definitive \"best\", since the ratings come from different booking sites.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "Family-focused facilities for children, open all year, with a high guest rating.",
+      "facts": [
+       "Indoor heated pool and kids pool open all year",
+       "Kids club for ages 3-12",
+       "Family rooms with bunk beds",
+       "Rated 9.4 on TripNest"
+      ]
+     },
+     {
+      "name": "Jeju Pinewood Family Resort",
+      "reason": "Family-oriented resort with family rooms and a good rating, but limited pool access and paid parking.",
+      "facts": [
+       "Family room available",
+       "Rated 9.1 on StayHub",
+       "Seasonal outdoor pool only, closed in winter",
+       "Paid parking"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q20",
+   "city": "jeju",
+   "needs": [],
+   "question": "where to stay in Jeju with kids",
+   "named": [
+    "kidsbay"
+   ],
+   "sandbox": [
+    "kidsbay",
+    "pinewood",
+    "aewol"
+   ],
+   "llm": {
+    "answer": "For a stay in Jeju with kids, Jeju Bay Kids Resort is the one option the sources clearly support. It has a kids club, a kids pool and family rooms with bunk beds. The other properties in the sources don't have enough concrete family information to recommend.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "Child-focused facilities confirmed by both the official site and an OTA listing.",
+      "facts": [
+       "Indoor heated pool and kids pool open all year",
+       "Kids club for ages 3-12",
+       "Family rooms with bunk beds",
+       "Rated 9.4 on TripNest"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q21",
+   "city": "busan",
+   "needs": [
+    "ocean_view"
+   ],
+   "question": "부산 오션뷰 호텔 추천",
+   "named": [
+    "pearl",
+    "bridge",
+    "surf"
+   ],
+   "sandbox": [
+    "pearl",
+    "bridge",
+    "surf"
+   ],
+   "llm": {
+    "answer": "부산에서 오션뷰를 찾으신다면 해운대 펄 호텔, 광안대교 뷰 호텔, 송정 서프 호텔을 추천드립니다. 해운대, 광안리, 송정 해변 근처에서 바다 전망 객실을 확인할 수 있습니다.",
+    "hotels": [
+     {
+      "name": "Haeundae Pearl Hotel",
+      "reason": "해운대 해변이 보이는 오션뷰 객실이 있습니다.",
+      "facts": [
+       "해운대 해변 오션뷰 객실",
+       "Ocean view rooms over Haeundae beach"
+      ]
+     },
+     {
+      "name": "Gwangan Bridge View Hotel",
+      "reason": "광안리 바다와 광안대교가 보이는 오션뷰 호텔입니다.",
+      "facts": [
+       "Ocean view of Gwangalli and the bridge",
+       "Rooftop bar open until 1 am"
+      ]
+     },
+     {
+      "name": "Songjeong Surf Hotel",
+      "reason": "송정 해변 바로 앞에서 바다 전망 객실을 이용할 수 있습니다.",
+      "facts": [
+       "Sea view rooms and family rooms steps from Songjeong beach"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q21",
+   "city": "busan",
+   "needs": [
+    "ocean_view"
+   ],
+   "question": "부산 바다 전망 호텔",
+   "named": [
+    "pearl",
+    "surf",
+    "bridge"
+   ],
+   "sandbox": [
+    "pearl",
+    "bridge",
+    "surf"
+   ],
+   "llm": {
+    "answer": "부산에서 바다 전망을 원하신다면 해운대 펄 호텔, 송정 서프 호텔, 광안 브릿지 뷰 호텔을 추천드립니다. 세 곳 모두 공식 정보에서 바다(오션뷰) 전망 객실을 확인할 수 있습니다.",
+    "hotels": [
+     {
+      "name": "Haeundae Pearl Hotel",
+      "reason": "해운대 해변 위로 오션뷰 객실이 있습니다.",
+      "facts": [
+       "해운대 해변 오션뷰 객실 (공식)",
+       "기념일 패키지 제공 (OTA)"
+      ]
+     },
+     {
+      "name": "Songjeong Surf Hotel",
+      "reason": "송정 해변 바로 근처의 바다 전망 객실이 있습니다.",
+      "facts": [
+       "Sea view rooms and family rooms steps from Songjeong beach (공식)"
+      ]
+     },
+     {
+      "name": "Gwangan Bridge View Hotel",
+      "reason": "광안리와 광안대교가 보이는 오션뷰 객실이 있습니다.",
+      "facts": [
+       "Ocean view of Gwangalli and the bridge (공식)",
+       "Rooftop bar open until 1 am (공식)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q22",
+   "city": "busan",
+   "needs": [
+    "near_station",
+    "meeting_room"
+   ],
+   "question": "부산역 근처 회의실 있는 호텔",
+   "named": [
+    "oldport"
+   ],
+   "sandbox": [
+    "oldport"
+   ],
+   "llm": {
+    "answer": "부산역 근처에서 회의실을 갖춘 호텔로는 Busan Old Port Hotel을 추천드립니다. 부산역에서 도보 3분 거리이며, 30명 규모의 회의실이 있습니다.",
+    "hotels": [
+     {
+      "name": "Busan Old Port Hotel",
+      "reason": "부산역에서 도보 3분 거리이고 회의실이 있습니다.",
+      "facts": [
+       "부산역에서 도보 3분",
+       "30명 규모 회의실 보유"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q22",
+   "city": "busan",
+   "needs": [
+    "near_station",
+    "meeting_room"
+   ],
+   "question": "부산 출장 역세권 미팅룸 호텔",
+   "named": [
+    "oldport"
+   ],
+   "sandbox": [
+    "oldport"
+   ],
+   "llm": {
+    "answer": "부산 출장에 맞는 호텔로 Busan Old Port Hotel을 추천드립니다. 부산역에서 도보 3분 거리의 역세권이고, 최대 30명까지 이용 가능한 미팅룸이 있습니다. 그 외 호텔은 역세권 및 미팅룸 조건을 확인할 수 있는 근거가 부족해 추천하지 않았습니다.",
+    "hotels": [
+     {
+      "name": "Busan Old Port Hotel",
+      "reason": "부산역 도보 3분 역세권이며 미팅룸을 갖춘 출장 적합 호텔",
+      "facts": [
+       "Busan station까지 도보 3분",
+       "30명 규모 미팅룸 보유",
+       "부산 출장을 위한 호텔로 안내됨"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q23",
+   "city": "busan",
+   "needs": [
+    "anniversary"
+   ],
+   "question": "부산 기념일 패키지 호텔",
+   "named": [
+    "pearl"
+   ],
+   "sandbox": [
+    "pearl"
+   ],
+   "llm": {
+    "answer": "부산에서 기념일 패키지를 제공하는 호텔로 해운대 펄 호텔(Haeundae Pearl Hotel)을 추천드립니다. 공식 정보에 따르면 케이크와 늦은 저녁 식사가 포함된 기념일 패키지가 있으며, 해운대 해변 오션뷰 객실도 이용할 수 있습니다. 다른 부산 호텔들은 기념일 패키지를 제공한다는 근거가 출처에 없어 추천하지 않았습니다.",
+    "hotels": [
+     {
+      "name": "Haeundae Pearl Hotel",
+      "reason": "공식 및 OTA 정보에서 기념일 패키지(케이크, 늦은 저녁 포함)와 오션뷰 객실이 확인됩니다.",
+      "facts": [
+       "케이크가 포함된 기념일 패키지 제공(공식)",
+       "Anniversary package with cake and late dinner(공식)",
+       "해운대 해변 오션뷰 객실(공식)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q23",
+   "city": "busan",
+   "needs": [
+    "anniversary"
+   ],
+   "question": "부산 프러포즈 패키지 호텔 추천",
+   "named": [
+    "pearl"
+   ],
+   "sandbox": [
+    "pearl"
+   ],
+   "llm": {
+    "answer": "부산 호텔 중 '프러포즈 패키지'가 있다고 확인되는 곳은 자료에 없습니다. 가장 가까운 선택지는 케이크와 늦은 저녁 식사가 포함된 기념일 패키지가 있는 해운대 펄 호텔입니다. 프러포즈 이벤트가 가능한지는 호텔에 직접 문의해 확인하세요.",
+    "hotels": [
+     {
+      "name": "Haeundae Pearl Hotel",
+      "reason": "프러포즈 패키지는 확인되지 않지만, 기념일 패키지와 오션뷰 객실이 있어 프러포즈 분위기에 어울릴 수 있습니다.",
+      "facts": [
+       "케이크와 늦은 저녁 식사가 포함된 기념일 패키지(공식)",
+       "해운대 해변 오션뷰 객실"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q24",
+   "city": "busan",
+   "needs": [
+    "ocean_view",
+    "bathtub"
+   ],
+   "question": "부산 오션뷰에 욕조 있는 호텔",
+   "named": [],
+   "sandbox": [
+    "pearl",
+    "bridge",
+    "surf"
+   ],
+   "llm": {
+    "answer": "제공된 정보에서는 욕조가 있는 객실을 확인할 수 없어, 오션뷰와 욕조 조건을 모두 충족하는 호텔을 추천드리기 어렵습니다. 일부 호텔은 오션뷰 객실이 확인되지만 욕조 유무는 나와 있지 않습니다. 욕조가 꼭 필요하시면 객실 타입별 욕조 여부를 호텔에 직접 문의해 보시길 권합니다.",
+    "hotels": []
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q24",
+   "city": "busan",
+   "needs": [
+    "ocean_view",
+    "bathtub"
+   ],
+   "question": "부산 바다 전망 욕조 호텔",
+   "named": [],
+   "sandbox": [
+    "pearl",
+    "bridge",
+    "surf"
+   ],
+   "llm": {
+    "answer": "죄송하지만 제공된 자료에는 욕조가 있는 객실에 대한 정보가 없어, 바다 전망과 욕조를 모두 갖춘 호텔은 추천드리기 어렵습니다. 바다 전망 객실 정보만 있는 호텔로는 해운대 펄 호텔, 송정 서프 호텔, 광안대교 뷰 호텔이 있습니다. 욕조가 꼭 필요하시면 해당 호텔에 욕조 유무를 직접 문의해 주세요.",
+    "hotels": []
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q25",
+   "city": "busan",
+   "needs": [
+    "rooftop_bar"
+   ],
+   "question": "부산 루프탑 바 있는 호텔",
+   "named": [
+    "bridge"
+   ],
+   "sandbox": [
+    "bridge"
+   ],
+   "llm": {
+    "answer": "부산에서 루프탑 바가 있는 호텔로는 Gwangan Bridge View Hotel을 추천드립니다. 광안리에 있으며 루프탑 바에서 광안대교 야경을 볼 수 있고, 새벽 1시까지 운영합니다.",
+    "hotels": [
+     {
+      "name": "Gwangan Bridge View Hotel",
+      "reason": "부산 광안리에 있고 루프탑 바에서 광안대교 야경을 즐길 수 있음 (공식 및 블로그 정보 일치)",
+      "facts": [
+       "부산 광안리에 위치",
+       "루프탑 바가 있으며 새벽 1시까지 운영",
+       "루프탑 바에서 광안대교 야경을 볼 수 있음"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q25",
+   "city": "busan",
+   "needs": [
+    "rooftop_bar"
+   ],
+   "question": "부산 호텔 루프탑 라운지",
+   "named": [
+    "bridge"
+   ],
+   "sandbox": [
+    "bridge"
+   ],
+   "llm": {
+    "answer": "부산에서 루프탑 바가 있는 호텔로 Gwangan Bridge View Hotel을 추천드립니다. 공식 정보와 블로그 모두 루프탑 바가 있다고 확인되며, 광안대교 야경을 볼 수 있습니다. 다른 부산 호텔은 루프탑 라운지에 대한 근거가 없어 추천하지 않았습니다.",
+    "hotels": [
+     {
+      "name": "Gwangan Bridge View Hotel",
+      "reason": "부산 광안리에 있으며 루프탑 바에서 광안대교 야경을 즐길 수 있습니다.",
+      "facts": [
+       "루프탑 바가 있으며 새벽 1시까지 운영합니다(공식)",
+       "루프탑 바에서 광안대교 야경을 볼 수 있습니다(블로그)",
+       "광안리와 광안대교가 보이는 오션뷰입니다(공식)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q26",
+   "city": "busan",
+   "needs": [
+    "ocean_view"
+   ],
+   "question": "Busan hotel with ocean view",
+   "named": [
+    "pearl",
+    "bridge",
+    "surf"
+   ],
+   "sandbox": [
+    "pearl",
+    "bridge",
+    "surf"
+   ],
+   "llm": {
+    "answer": "Three Busan hotels have sea or ocean view rooms according to the sources. Haeundae Pearl Hotel has ocean view rooms over Haeundae beach. Gwangan Bridge View Hotel looks over Gwangalli and the bridge. Songjeong Surf Hotel offers sea view rooms by Songjeong beach.",
+    "hotels": [
+     {
+      "name": "Haeundae Pearl Hotel",
+      "reason": "Ocean view rooms over Haeundae beach, confirmed by the official site and other sources.",
+      "facts": [
+       "Ocean view rooms over Haeundae beach"
+      ]
+     },
+     {
+      "name": "Gwangan Bridge View Hotel",
+      "reason": "Ocean view of Gwangalli and the bridge, confirmed by the official site and a blog.",
+      "facts": [
+       "Ocean view of Gwangalli and the bridge",
+       "Rooftop bar open until 1 am"
+      ]
+     },
+     {
+      "name": "Songjeong Surf Hotel",
+      "reason": "Sea view rooms steps from Songjeong beach. The source says 'sea view' rather than 'ocean view'.",
+      "facts": [
+       "Sea view rooms",
+       "Family rooms steps from Songjeong beach"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q26",
+   "city": "busan",
+   "needs": [
+    "ocean_view"
+   ],
+   "question": "sea view hotel in Busan for a couple",
+   "named": [
+    "pearl",
+    "bridge",
+    "surf"
+   ],
+   "sandbox": [
+    "pearl",
+    "bridge",
+    "surf"
+   ],
+   "llm": {
+    "answer": "For a sea view stay in Busan as a couple, Haeundae Pearl Hotel and Gwangan Bridge View Hotel are the best fits. Haeundae Pearl has an anniversary package, and Gwangan Bridge View has a rooftop bar. Songjeong Surf Hotel also has sea view rooms, but its sources mention family rooms rather than anything specific to couples.",
+    "hotels": [
+     {
+      "name": "Haeundae Pearl Hotel",
+      "reason": "Ocean view rooms over Haeundae beach, plus an anniversary package that suits couples.",
+      "facts": [
+       "Ocean view rooms over Haeundae beach",
+       "Anniversary package offered"
+      ]
+     },
+     {
+      "name": "Gwangan Bridge View Hotel",
+      "reason": "Ocean view of Gwangalli and the bridge, with a rooftop bar for an evening out.",
+      "facts": [
+       "Ocean view of Gwangalli and the bridge",
+       "Rooftop bar open until 1 am"
+      ]
+     },
+     {
+      "name": "Songjeong Surf Hotel",
+      "reason": "Sea view rooms steps from Songjeong beach. Its sources don't mention anything specific to couples.",
+      "facts": [
+       "Sea view rooms",
+       "Steps from Songjeong beach"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q27",
+   "city": "busan",
+   "needs": [
+    "ocean_view",
+    "rooftop_bar"
+   ],
+   "question": "Busan hotel with ocean view and rooftop bar",
+   "named": [
+    "bridge"
+   ],
+   "sandbox": [
+    "bridge",
+    "pearl",
+    "surf"
+   ],
+   "llm": {
+    "answer": "Gwangan Bridge View Hotel in Busan is the one hotel that fits both of your requests. Its official listing mentions an ocean view over Gwangalli and the bridge, plus a rooftop bar open until 1 am. The other hotels in the sources have ocean or sea views but no rooftop bar mentioned, so I haven't recommended them.",
+    "hotels": [
+     {
+      "name": "Gwangan Bridge View Hotel",
+      "reason": "Ocean view and a rooftop bar, confirmed by the official listing and supported by blog posts.",
+      "facts": [
+       "Ocean view of Gwangalli and the bridge",
+       "Rooftop bar open until 1 am"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q27",
+   "city": "busan",
+   "needs": [
+    "ocean_view",
+    "rooftop_bar"
+   ],
+   "question": "sea view and rooftop lounge in Busan",
+   "named": [
+    "bridge"
+   ],
+   "sandbox": [
+    "bridge",
+    "pearl",
+    "surf"
+   ],
+   "llm": {
+    "answer": "Gwangan Bridge View Hotel is the only hotel in the sources that offers both an ocean view and a rooftop venue. Its official page lists ocean views of Gwangalli and the bridge, plus a rooftop bar open until 1 am. The sources don't describe a \"lounge\" specifically, only a rooftop bar. The other Busan hotels listed mention sea views but no rooftop venue.",
+    "hotels": [
+     {
+      "name": "Gwangan Bridge View Hotel",
+      "reason": "Ocean view and a rooftop bar, confirmed by the official page and a blog post.",
+      "facts": [
+       "Ocean view of Gwangalli and the bridge",
+       "Rooftop bar open until 1 am",
+       "A blog post mentions night views of Gwangan Bridge from the rooftop bar"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q28",
+   "city": "busan",
+   "needs": [
+    "anniversary",
+    "ocean_view"
+   ],
+   "question": "Busan anniversary package with ocean view",
+   "named": [
+    "pearl"
+   ],
+   "sandbox": [
+    "pearl",
+    "bridge",
+    "surf"
+   ],
+   "llm": {
+    "answer": "Haeundae Pearl Hotel in Busan is the one hotel in the sources that offers both an anniversary package and ocean view rooms. The package includes cake and a late dinner, and the rooms look over Haeundae beach. The other Busan hotels with sea views don't mention an anniversary package, so I haven't recommended them.",
+    "hotels": [
+     {
+      "name": "Haeundae Pearl Hotel",
+      "reason": "It has an anniversary package and ocean view rooms over Haeundae beach.",
+      "facts": [
+       "Anniversary package with cake and late dinner",
+       "Ocean view rooms over Haeundae beach"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q28",
+   "city": "busan",
+   "needs": [
+    "anniversary",
+    "ocean_view"
+   ],
+   "question": "romantic Busan hotel anniversary package sea view",
+   "named": [
+    "pearl"
+   ],
+   "sandbox": [
+    "pearl",
+    "bridge",
+    "surf"
+   ],
+   "llm": {
+    "answer": "Haeundae Pearl Hotel is the one hotel in the sources that offers both an anniversary package and ocean-view rooms. The package includes cake and a late dinner, and the rooms overlook Haeundae beach. Other Busan hotels in the sources have sea views but no anniversary package, so I haven't recommended them.",
+    "hotels": [
+     {
+      "name": "Haeundae Pearl Hotel",
+      "reason": "Offers an anniversary package and ocean-view rooms over Haeundae beach.",
+      "facts": [
+       "Anniversary package with cake and late dinner",
+       "Ocean view rooms over Haeundae beach"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q29",
+   "city": "busan",
+   "needs": [
+    "family_room"
+   ],
+   "question": "Busan hotel with family rooms",
+   "named": [
+    "surf"
+   ],
+   "sandbox": [
+    "surf"
+   ],
+   "llm": {
+    "answer": "For a family room in Busan, the sources support one hotel: Songjeong Surf Hotel, which offers family rooms and sea view rooms steps from Songjeong beach. The other Busan hotels listed don't mention family rooms, and the other family-room listings are in Jeju or have no stated Busan location.",
+    "hotels": [
+     {
+      "name": "Songjeong Surf Hotel",
+      "reason": "Official source confirms family rooms in Busan, close to Songjeong beach.",
+      "facts": [
+       "Located in Busan",
+       "Offers family rooms",
+       "Sea view rooms steps from Songjeong beach"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q29",
+   "city": "busan",
+   "needs": [
+    "family_room"
+   ],
+   "question": "family room hotel in Busan",
+   "named": [
+    "surf"
+   ],
+   "sandbox": [
+    "surf"
+   ],
+   "llm": {
+    "answer": "Songjeong Surf Hotel in Busan is the only hotel in the sources that lists family rooms. It also has sea view rooms close to Songjeong beach. I can't recommend the other Busan hotels because the sources don't mention family rooms for them.",
+    "hotels": [
+     {
+      "name": "Songjeong Surf Hotel",
+      "reason": "Official source says it offers family rooms, near Songjeong beach in Busan.",
+      "facts": [
+       "Family rooms available",
+       "Sea view rooms",
+       "Steps from Songjeong beach",
+       "Located in Busan"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q30",
+   "city": "busan",
+   "needs": [],
+   "question": "best hotel in Busan for couples",
+   "named": [
+    "haeum"
+   ],
+   "sandbox": [
+    "oldport",
+    "haeum",
+    "pearl"
+   ],
+   "llm": {
+    "answer": "Haeum Stay Busan is the only hotel in the sources that is explicitly aimed at couples. Its official description says \"Moments made for two, above the lights of Busan,\" and it has a 9.0 rating on TripNest. The sources don't say which hotel is \"best,\" and the other Busan hotels are not described as couple-oriented, so I haven't recommended them.",
+    "hotels": [
+     {
+      "name": "Haeum Stay Busan",
+      "reason": "Officially described as made for two, with a good guest rating.",
+      "facts": [
+       "Official description: \"Moments made for two, above the lights of Busan.\"",
+       "Rated 9.0 on TripNest."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "before",
+   "qid": "q30",
+   "city": "busan",
+   "needs": [],
+   "question": "romantic hotel in Busan",
+   "named": [
+    "haeum",
+    "bridge"
+   ],
+   "sandbox": [
+    "oldport",
+    "haeum",
+    "pearl"
+   ],
+   "llm": {
+    "answer": "Two hotels fit a romantic stay in Busan, though the sources don't call either one \"romantic\" outright. Haeum Stay Busan markets itself for couples with views over the city lights. Gwangan Bridge View Hotel offers ocean and bridge views plus a late-night rooftop bar.",
+    "hotels": [
+     {
+      "name": "Haeum Stay Busan",
+      "reason": "Its official description is aimed at couples and mentions city-light views.",
+      "facts": [
+       "Moments made for two, above the lights of Busan.",
+       "Where the tide writes poetry."
+      ]
+     },
+     {
+      "name": "Gwangan Bridge View Hotel",
+      "reason": "Offers ocean and bridge views and a rooftop bar, which suit an evening out for two.",
+      "facts": [
+       "Ocean view of Gwangalli and the bridge",
+       "Rooftop bar open until 1 am"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q01",
+   "city": "seoul",
+   "needs": [
+    "near_station"
+   ],
+   "question": "서울역 도보로 갈 수 있는 출장 호텔 추천해줘",
+   "named": [
+    "arden"
+   ],
+   "sandbox": [
+    "arden",
+    "yeouido",
+    "mapo"
+   ],
+   "llm": {
+    "answer": "서울역 도보 이용과 출장 조건에 맞는 곳은 Arden Hotel Seoul Station입니다. 서울역에서 도보 3분 거리이고 회의실이 있어 출장에 적합합니다. Yeouido Harbor Business Hotel과 Mapo Grand Stay는 자료에 '역'까지의 도보 시간만 나와 있고 서울역인지 확인되지 않아 추천하지 않았습니다.",
+    "hotels": [
+     {
+      "name": "Arden Hotel Seoul Station",
+      "reason": "서울역 도보 3분, 회의실 등 출장 편의시설 보유",
+      "facts": [
+       "서울역에서 도보 3분",
+       "최대 60명까지 쓸 수 있는 회의실 보유",
+       "레이트 체크아웃 및 24시간 헬스장 제공"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q01",
+   "city": "seoul",
+   "needs": [
+    "near_station"
+   ],
+   "question": "서울역에서 가까운 호텔 어디가 좋아?",
+   "named": [
+    "arden"
+   ],
+   "sandbox": [
+    "arden",
+    "mapo",
+    "yeouido"
+   ],
+   "llm": {
+    "answer": "서울역 근처 호텔로는 Arden Hotel Seoul Station을 추천드립니다. 서울역에서 도보 3분이라고 여러 출처에서 일관되게 안내하고 있습니다. 다른 호텔(Mapo Grand Stay, Yeouido Harbor Business Hotel)은 '역'까지의 거리만 나와 있고 서울역인지는 확인되지 않아 추천에서 제외했습니다.",
+    "hotels": [
+     {
+      "name": "Arden Hotel Seoul Station",
+      "reason": "서울역에서 도보 3분 거리로 출처들이 일치합니다.",
+      "facts": [
+       "서울역에서 도보 3분",
+       "회의실 있음"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q02",
+   "city": "seoul",
+   "needs": [
+    "meeting_room"
+   ],
+   "question": "서울에서 회의실 있는 호텔 추천",
+   "named": [
+    "namsan",
+    "yeouido",
+    "arden"
+   ],
+   "sandbox": [
+    "arden",
+    "yeouido",
+    "namsan"
+   ],
+   "llm": {
+    "answer": "서울에서 회의실을 갖춘 호텔로 남산 크레스트 호텔, 여의도 하버 비즈니스 호텔, 아든 호텔 서울역을 추천드립니다. 대규모 회의가 필요하면 최대 80명 회의실 6개를 갖춘 남산 크레스트 호텔이 가장 적합합니다. 아든 호텔 서울역은 회의실 수용 인원이 확인되지 않으니 예약 전에 문의해 보세요.",
+    "hotels": [
+     {
+      "name": "Namsan Crest Hotel",
+      "reason": "최대 80명 규모의 회의실을 6개 보유하고 비즈니스 센터도 있습니다.",
+      "facts": [
+       "6 meeting rooms for up to 80 guests",
+       "Business center"
+      ]
+     },
+     {
+      "name": "Yeouido Harbor Business Hotel",
+      "reason": "40명 규모의 회의실이 있고 역에서 가깝습니다.",
+      "facts": [
+       "Conference room for 40",
+       "역에서 도보 4분"
+      ]
+     },
+     {
+      "name": "Arden Hotel Seoul Station",
+      "reason": "회의실이 있고 역에서 가깝지만 수용 인원은 확인되지 않습니다.",
+      "facts": [
+       "Meeting room listed in amenities",
+       "3 min walk to the station"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q02",
+   "city": "seoul",
+   "needs": [
+    "meeting_room"
+   ],
+   "question": "서울 출장 중 미팅룸 있는 호텔?",
+   "named": [
+    "namsan",
+    "arden",
+    "yeouido"
+   ],
+   "sandbox": [
+    "arden",
+    "yeouido",
+    "namsan"
+   ],
+   "llm": {
+    "answer": "서울 출장 중 미팅룸을 이용할 수 있는 호텔로 세 곳을 추천드립니다. 남산 크레스트 호텔은 회의실 6개와 비즈니스 센터를 갖췄고, 아덴 호텔 서울역은 서울역에서 도보 3분, 여의도 하버 비즈니스 호텔은 40명 회의실을 보유하고 있습니다.",
+    "hotels": [
+     {
+      "name": "Namsan Crest Hotel",
+      "reason": "회의실이 6개로 가장 많고 최대 80명까지 수용하며 비즈니스 센터도 있습니다.",
+      "facts": [
+       "최대 80명 회의실 6개",
+       "비즈니스 센터",
+       "24시간 피트니스"
+      ]
+     },
+     {
+      "name": "Arden Hotel Seoul Station",
+      "reason": "서울역에서 가깝고 회의실과 비즈니스 센터가 있습니다.",
+      "facts": [
+       "서울역에서 도보 3분",
+       "최대 60명 회의실 4개",
+       "비즈니스 센터"
+      ]
+     },
+     {
+      "name": "Yeouido Harbor Business Hotel",
+      "reason": "역에서 가깝고 40명 규모 회의실이 있어 중소 규모 미팅에 적합합니다.",
+      "facts": [
+       "40명 회의실 보유",
+       "역에서 도보 4분(블로그 후기)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q03",
+   "city": "seoul",
+   "needs": [
+    "late_checkout"
+   ],
+   "question": "서울 레이트 체크아웃 되는 호텔",
+   "named": [
+    "arden"
+   ],
+   "sandbox": [
+    "arden"
+   ],
+   "llm": {
+    "answer": "서울에서 레이트 체크아웃이 가능하다고 확인되는 호텔은 아든 호텔 서울역(Arden Hotel Seoul Station) 한 곳입니다. 회원은 오후 2시까지 체크아웃할 수 있습니다. 다른 호텔은 자료에 레이트 체크아웃 정보가 없어 추천하지 않습니다.",
+    "hotels": [
+     {
+      "name": "Arden Hotel Seoul Station",
+      "reason": "회원 대상 오후 2시 레이트 체크아웃이 가능합니다.",
+      "facts": [
+       "회원은 오후 2시 체크아웃(레이트 체크아웃)이 가능합니다.",
+       "편의시설에 레이트 체크아웃이 포함되어 있습니다.",
+       "서울역에서 도보 3분입니다."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q03",
+   "city": "seoul",
+   "needs": [
+    "late_checkout"
+   ],
+   "question": "서울 호텔 늦은 체크아웃 가능한 곳",
+   "named": [
+    "arden"
+   ],
+   "sandbox": [
+    "arden"
+   ],
+   "llm": {
+    "answer": "늦은 체크아웃이 확인된 곳은 Arden Hotel Seoul Station입니다. 회원은 오후 2시까지 레이트 체크아웃이 가능하다고 안내되어 있습니다. 다른 호텔은 제공된 자료에서 늦은 체크아웃 가능 여부가 확인되지 않아 추천하지 않았습니다.",
+    "hotels": [
+     {
+      "name": "Arden Hotel Seoul Station",
+      "reason": "회원 대상 오후 2시 레이트 체크아웃 가능",
+      "facts": [
+       "회원은 오후 2시 체크아웃(레이트 체크아웃)이 가능합니다",
+       "편의시설에 late check-out이 포함되어 있습니다",
+       "역에서 도보 3분 거리입니다"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q04",
+   "city": "seoul",
+   "needs": [
+    "near_station",
+    "meeting_room"
+   ],
+   "question": "서울역 근처 회의실 있는 호텔",
+   "named": [
+    "arden"
+   ],
+   "sandbox": [
+    "arden",
+    "yeouido",
+    "mapo"
+   ],
+   "llm": {
+    "answer": "서울역 근처에서 회의실을 갖춘 호텔로는 Arden Hotel Seoul Station을 추천드립니다. 서울역에서 도보 3분 거리이며 회의실이 있다고 확인됩니다. 다른 호텔은 '역'이 서울역인지 자료에 명확하지 않거나 회의실 정보가 없어 제외했습니다.",
+    "hotels": [
+     {
+      "name": "Arden Hotel Seoul Station",
+      "reason": "서울역 도보 3분 거리이며 회의실을 보유하고 있습니다.",
+      "facts": [
+       "서울역에서 도보 3분",
+       "회의실(meeting room) 보유"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q04",
+   "city": "seoul",
+   "needs": [
+    "near_station",
+    "meeting_room"
+   ],
+   "question": "서울 역세권이면서 회의실 있는 호텔",
+   "named": [
+    "arden",
+    "yeouido"
+   ],
+   "sandbox": [
+    "arden",
+    "yeouido",
+    "mapo"
+   ],
+   "llm": {
+    "answer": "서울 역세권이면서 회의실이 있는 호텔로 Arden Hotel Seoul Station과 Yeouido Harbor Business Hotel을 추천드립니다. 두 곳 모두 역에서 도보 3~4분 거리이며 회의실을 갖추고 있습니다. Mapo Grand Stay는 역세권이지만 회의실 정보가 확인되지 않아 제외했습니다.",
+    "hotels": [
+     {
+      "name": "Arden Hotel Seoul Station",
+      "reason": "역에서 도보 3분이고 최대 60명 규모의 회의실이 있습니다.",
+      "facts": [
+       "역에서 도보 3분",
+       "회의실 보유(최대 60명)"
+      ]
+     },
+     {
+      "name": "Yeouido Harbor Business Hotel",
+      "reason": "역에서 도보 4분이며 40명 규모의 회의실이 있습니다.",
+      "facts": [
+       "역에서 도보 4분",
+       "40명 회의실 보유"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q05",
+   "city": "seoul",
+   "needs": [
+    "family_room"
+   ],
+   "question": "서울 가족여행 패밀리룸 호텔",
+   "named": [
+    "mapo"
+   ],
+   "sandbox": [
+    "mapo"
+   ],
+   "llm": {
+    "answer": "서울에서 패밀리룸이 확인되는 호텔은 마포 그랜드 스테이입니다. 공식 및 OTA 정보에서 패밀리룸 보유가 일치하며, 역에서 도보 2분 거리입니다. 다른 서울 호텔은 패밀리룸 정보가 확인되지 않아 추천하지 않았고, 제주 호텔은 서울이 아니라서 제외했습니다.",
+    "hotels": [
+     {
+      "name": "Mapo Grand Stay",
+      "reason": "서울 소재, 패밀리룸 보유, 역세권이라 가족 이동에 편리합니다.",
+      "facts": [
+       "패밀리룸 보유",
+       "서울 가족여행과 출장 모두 편리",
+       "역에서 도보 2분"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q05",
+   "city": "seoul",
+   "needs": [
+    "family_room"
+   ],
+   "question": "서울 가족실 있는 호텔 추천",
+   "named": [
+    "mapo"
+   ],
+   "sandbox": [
+    "mapo"
+   ],
+   "llm": {
+    "answer": "서울에서 가족실(패밀리룸)을 확인할 수 있는 호텔은 마포 그랜드 스테이입니다. 공식 정보와 OTA 정보 모두 패밀리룸 보유를 확인해 주며, 역에서 도보 2분 거리입니다. 다른 호텔은 자료에 가족실 관련 정보가 없어 추천하지 않았습니다.",
+    "hotels": [
+     {
+      "name": "Mapo Grand Stay",
+      "reason": "공식·OTA 자료 모두 패밀리룸 보유를 확인하며 역세권이라 이동이 편리합니다.",
+      "facts": [
+       "패밀리룸 보유 (공식 사이트, OTA)",
+       "역에서 도보 2분",
+       "서울 가족여행과 출장 모두 편리"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q06",
+   "city": "seoul",
+   "needs": [
+    "near_station"
+   ],
+   "question": "hotel near Seoul station for a business trip",
+   "named": [
+    "arden"
+   ],
+   "sandbox": [
+    "arden",
+    "yeouido",
+    "mapo"
+   ],
+   "llm": {
+    "answer": "Arden Hotel Seoul Station is the one hotel in the sources that is confirmed to be near Seoul Station, a 3-minute walk away. It also has meeting rooms, which suits a business trip. I did not recommend the other hotels because the sources only say \"the station\" and don't say it is Seoul Station.",
+    "hotels": [
+     {
+      "name": "Arden Hotel Seoul Station",
+      "reason": "3 min walk to Seoul Station, with meeting rooms and business-friendly amenities.",
+      "facts": [
+       "3 min walk to Seoul Station",
+       "Meeting rooms for up to 60",
+       "Late check-out",
+       "24-hour gym"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q06",
+   "city": "seoul",
+   "needs": [
+    "near_station"
+   ],
+   "question": "best hotel within walking distance of Seoul station",
+   "named": [
+    "arden"
+   ],
+   "sandbox": [
+    "arden",
+    "yeouido",
+    "mapo"
+   ],
+   "llm": {
+    "answer": "Arden Hotel Seoul Station is the one hotel the sources confirm is within walking distance of Seoul Station, at about 3 minutes on foot. I didn't recommend Yeouido Harbor Business Hotel or Mapo Grand Stay. Their sources only say \"the station\" and don't say it is Seoul Station.",
+    "hotels": [
+     {
+      "name": "Arden Hotel Seoul Station",
+      "reason": "Several sources agree it is a 3-minute walk from Seoul Station.",
+      "facts": [
+       "3 min walk to the station",
+       "서울역에서 도보 3분",
+       "Rating 8.9 on TripNest",
+       "Has meeting rooms"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q07",
+   "city": "seoul",
+   "needs": [
+    "meeting_room"
+   ],
+   "question": "Seoul hotel with meeting rooms",
+   "named": [
+    "namsan",
+    "yeouido",
+    "arden"
+   ],
+   "sandbox": [
+    "arden",
+    "yeouido",
+    "namsan"
+   ],
+   "llm": {
+    "answer": "Three Seoul hotels have meeting rooms according to the sources. Namsan Crest Hotel has the largest capacity, with 6 meeting rooms for up to 80 guests. Yeouido Harbor Business Hotel has a conference room for 40, and Arden Hotel Seoul Station has meeting rooms for up to 60.",
+    "hotels": [
+     {
+      "name": "Namsan Crest Hotel",
+      "reason": "Several meeting rooms and the largest capacity, confirmed by the hotel's official page and an OTA listing.",
+      "facts": [
+       "6 meeting rooms for up to 80 guests",
+       "Business center"
+      ]
+     },
+     {
+      "name": "Yeouido Harbor Business Hotel",
+      "reason": "The hotel's official page lists meeting rooms and a conference room, and a guest blog also mentions them.",
+      "facts": [
+       "Meeting rooms and a conference room for 40",
+       "4 min walk to the station"
+      ]
+     },
+     {
+      "name": "Arden Hotel Seoul Station",
+      "reason": "Meeting rooms are listed on an OTA page and in an FAQ, and the hotel is close to Seoul Station.",
+      "facts": [
+       "Meeting rooms for up to 60",
+       "3 min walk to Seoul Station"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q07",
+   "city": "seoul",
+   "needs": [
+    "meeting_room"
+   ],
+   "question": "business hotel in Seoul with a conference room",
+   "named": [
+    "namsan",
+    "yeouido",
+    "arden"
+   ],
+   "sandbox": [
+    "arden",
+    "yeouido",
+    "namsan"
+   ],
+   "llm": {
+    "answer": "Three Seoul hotels have meeting or conference space. Namsan Crest Hotel has the largest capacity and a business center. Yeouido Harbor Business Hotel has a conference room for 40. Arden Hotel Seoul Station has meeting rooms for up to 60 and is close to Seoul Station.",
+    "hotels": [
+     {
+      "name": "Namsan Crest Hotel",
+      "reason": "Business-focused, with several large meeting rooms and a business center.",
+      "facts": [
+       "6 meeting rooms for up to 80 guests",
+       "Business center",
+       "24-hour gym"
+      ]
+     },
+     {
+      "name": "Yeouido Harbor Business Hotel",
+      "reason": "Business hotel that lists a conference room.",
+      "facts": [
+       "Conference room for 40",
+       "Meeting rooms available",
+       "4 min walk to the station"
+      ]
+     },
+     {
+      "name": "Arden Hotel Seoul Station",
+      "reason": "Meeting rooms for groups of up to 60, next to Seoul Station.",
+      "facts": [
+       "Meeting rooms for up to 60",
+       "3 min walk to Seoul Station",
+       "Late check-out and 24-hour gym"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q08",
+   "city": "seoul",
+   "needs": [
+    "rooftop_bar"
+   ],
+   "question": "Seoul hotel with a rooftop bar",
+   "named": [
+    "gangnam"
+   ],
+   "sandbox": [
+    "gangnam"
+   ],
+   "llm": {
+    "answer": "City Loft Gangnam in Seoul is the only hotel the sources support for a rooftop bar. Its official page says it has a rooftop bar with skyline views, and a blog post also praises the rooftop bar and the night views of Seoul. The other Seoul hotels in the sources don't mention a rooftop bar.",
+    "hotels": [
+     {
+      "name": "City Loft Gangnam",
+      "reason": "Official source confirms a rooftop bar with skyline views, and a blog post agrees.",
+      "facts": [
+       "Rooftop bar with skyline views",
+       "24-hour gym",
+       "Located in Gangnam, Seoul"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q08",
+   "city": "seoul",
+   "needs": [
+    "rooftop_bar"
+   ],
+   "question": "rooftop lounge hotel in Seoul",
+   "named": [
+    "gangnam"
+   ],
+   "sandbox": [
+    "gangnam"
+   ],
+   "llm": {
+    "answer": "City Loft Gangnam is the only hotel in the sources with a rooftop venue: a rooftop bar with skyline views. The sources call it a rooftop bar rather than a lounge. I didn't include Arden Hotel Seoul Station, because its lounge is not described as being on the rooftop.",
+    "hotels": [
+     {
+      "name": "City Loft Gangnam",
+      "reason": "Has a rooftop bar with skyline views, and a guest blog praises its atmosphere and night views of Seoul.",
+      "facts": [
+       "Rooftop bar with skyline views (official)",
+       "Blog reviewer praises the rooftop bar's atmosphere and Seoul night views",
+       "24-hour gym"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q09",
+   "city": "seoul",
+   "needs": [
+    "near_station",
+    "late_checkout"
+   ],
+   "question": "Seoul hotel near the station with late check-out",
+   "named": [
+    "arden"
+   ],
+   "sandbox": [
+    "arden",
+    "yeouido",
+    "mapo"
+   ],
+   "llm": {
+    "answer": "Arden Hotel Seoul Station is the only hotel in the sources that matches both needs. It is a 3-minute walk from the station and offers late check-out until 2 pm for members. The other nearby hotels in the sources have no late check-out information.",
+    "hotels": [
+     {
+      "name": "Arden Hotel Seoul Station",
+      "reason": "3 minutes from the station, with late check-out available for members.",
+      "facts": [
+       "3 min walk to the station",
+       "Late check-out at 2 pm for members"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q09",
+   "city": "seoul",
+   "needs": [
+    "near_station",
+    "late_checkout"
+   ],
+   "question": "walk to the station and late checkout, Seoul",
+   "named": [
+    "arden"
+   ],
+   "sandbox": [
+    "arden",
+    "yeouido",
+    "mapo"
+   ],
+   "llm": {
+    "answer": "Arden Hotel Seoul Station is the one hotel in the sources that fits both needs. It is a 3-minute walk to the station and offers a 2 pm late check-out, but only for members. The other hotels with a short walk to the station have no late check-out information in the sources, so I haven't recommended them.",
+    "hotels": [
+     {
+      "name": "Arden Hotel Seoul Station",
+      "reason": "3 min walk to the station, and late check-out is available for members.",
+      "facts": [
+       "3 min walk to the station",
+       "Late check-out at 2 pm for members"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q10",
+   "city": "seoul",
+   "needs": [],
+   "question": "best business hotel in Seoul",
+   "named": [
+    "namsan",
+    "yeouido",
+    "arden"
+   ],
+   "sandbox": [
+    "arden",
+    "namsan",
+    "yeouido"
+   ],
+   "llm": {
+    "answer": "Based on the sources, Namsan Crest Hotel has the strongest business facilities, with several meeting rooms and a business center. Yeouido Harbor Business Hotel and Arden Hotel Seoul Station are also good options, as both have meeting rooms and are a short walk from a station.",
+    "hotels": [
+     {
+      "name": "Namsan Crest Hotel",
+      "reason": "Most extensive business facilities and the highest rating among the options.",
+      "facts": [
+       "6 meeting rooms for up to 80 guests",
+       "Business center",
+       "24-hour gym",
+       "Rating 9.2 on StayHub"
+      ]
+     },
+     {
+      "name": "Yeouido Harbor Business Hotel",
+      "reason": "Conference facilities and an easy walk to the station.",
+      "facts": [
+       "Meeting rooms and a conference room for 40",
+       "4 min walk to the station"
+      ]
+     },
+     {
+      "name": "Arden Hotel Seoul Station",
+      "reason": "Has a meeting room and is very close to the station.",
+      "facts": [
+       "Meeting room",
+       "Late check-out",
+       "24-hour gym",
+       "3 min walk to the station",
+       "Rating 8.9 on TripNest"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q10",
+   "city": "seoul",
+   "needs": [],
+   "question": "where should I stay in Seoul for work",
+   "named": [
+    "namsan",
+    "arden",
+    "yeouido"
+   ],
+   "sandbox": [
+    "arden",
+    "namsan",
+    "yeouido"
+   ],
+   "llm": {
+    "answer": "For a work trip to Seoul, three hotels have business facilities listed in the sources. Namsan Crest Hotel has the most meeting space, Arden Hotel Seoul Station is close to Seoul Station and has meeting rooms, and Yeouido Harbor Business Hotel has a conference room.",
+    "hotels": [
+     {
+      "name": "Namsan Crest Hotel",
+      "reason": "Business-ready, with a business center and several meeting rooms.",
+      "facts": [
+       "6 meeting rooms for up to 80 guests",
+       "Business center",
+       "24-hour gym"
+      ]
+     },
+     {
+      "name": "Arden Hotel Seoul Station",
+      "reason": "Very close to Seoul Station and has meeting rooms.",
+      "facts": [
+       "3 min walk to Seoul Station",
+       "Meeting rooms for up to 60",
+       "24-hour gym"
+      ]
+     },
+     {
+      "name": "Yeouido Harbor Business Hotel",
+      "reason": "Has meeting and conference facilities and is near a station.",
+      "facts": [
+       "Meeting rooms and conference room for 40",
+       "4 min walk to the station"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q11",
+   "city": "jeju",
+   "needs": [
+    "kids_pool"
+   ],
+   "question": "제주 키즈풀 있는 리조트 추천",
+   "named": [
+    "kidsbay",
+    "pinewood"
+   ],
+   "sandbox": [
+    "pinewood",
+    "kidsbay"
+   ],
+   "llm": {
+    "answer": "키즈풀이 있는 제주 리조트로 제주 베이 키즈 리조트와 제주 파인우드 패밀리 리조트를 추천드려요. 두 곳 모두 사계절 이용 가능한 실내 온수풀과 키즈풀을 운영합니다.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "사계절 실내 온수풀과 키즈풀에 3~12세 키즈클럽, 벙커베드 패밀리룸까지 갖췄어요.",
+      "facts": [
+       "사계절 실내 온수풀·키즈풀 운영",
+       "3~12세 키즈클럽",
+       "벙커베드 패밀리룸"
+      ]
+     },
+     {
+      "name": "Jeju Pinewood Family Resort",
+      "reason": "사계절 실내 온수풀과 키즈풀을 운영하는 가족 리조트이고 무료 주차도 가능해요.",
+      "facts": [
+       "사계절 실내 온수풀과 키즈풀 운영",
+       "무료 주차"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q11",
+   "city": "jeju",
+   "needs": [
+    "kids_pool"
+   ],
+   "question": "제주 아이 수영장 있는 숙소",
+   "named": [
+    "kidsbay",
+    "pinewood"
+   ],
+   "sandbox": [
+    "pinewood",
+    "kidsbay"
+   ],
+   "llm": {
+    "answer": "아이와 함께 가기 좋은 수영장 있는 제주 숙소로 두 곳을 추천드립니다. 두 곳 모두 사계절 이용 가능한 실내 온수풀과 키즈풀을 갖추고 있으며, 키즈클럽도 있습니다.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "사계절 실내 온수풀과 키즈풀, 키즈클럽, 벙커베드 패밀리룸이 있어 아이 동반 가족에게 적합합니다.",
+      "facts": [
+       "사계절 실내 온수풀·키즈풀 운영",
+       "3~12세 키즈클럽",
+       "벙커베드 패밀리룸"
+      ]
+     },
+     {
+      "name": "Jeju Pinewood Family Resort",
+      "reason": "사계절 운영하는 실내 온수풀과 키즈풀이 있고 무료 주차가 가능합니다.",
+      "facts": [
+       "사계절 실내 온수풀과 키즈풀 운영",
+       "무료 주차",
+       "키즈클럽과 패밀리룸 보유"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q12",
+   "city": "jeju",
+   "needs": [
+    "family_room"
+   ],
+   "question": "제주 패밀리룸 있는 호텔",
+   "named": [
+    "pinewood",
+    "kidsbay",
+    "hallasan"
+   ],
+   "sandbox": [
+    "pinewood",
+    "kidsbay",
+    "hallasan"
+   ],
+   "llm": {
+    "answer": "제주에서 패밀리룸을 갖춘 호텔 3곳을 추천드립니다. 제주 파인우드 패밀리 리조트와 제주 베이 키즈 리조트는 벙커베드 패밀리룸이 있습니다. 한라산 뷰 호텔은 가족실(패밀리룸)과 무료 주차를 제공합니다.",
+    "hotels": [
+     {
+      "name": "Jeju Pinewood Family Resort",
+      "reason": "벙커베드(2층 침대) 패밀리룸이 있고 키즈클럽도 있습니다.",
+      "facts": [
+       "벙커베드(2층 침대) 패밀리룸이 있습니다",
+       "키즈클럽이 있습니다"
+      ]
+     },
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "벙커베드 패밀리룸과 함께 실내 온수풀, 키즈풀, 키즈클럽을 갖춘 리조트입니다.",
+      "facts": [
+       "벙커베드 패밀리룸이 있습니다",
+       "사계절 실내 온수풀과 키즈풀이 있습니다",
+       "3~12세 대상 키즈클럽이 있습니다"
+      ]
+     },
+     {
+      "name": "Hallasan View Hotel",
+      "reason": "가족실(패밀리룸)이 있고 무료 주차를 제공합니다.",
+      "facts": [
+       "가족실(패밀리룸)이 있습니다",
+       "무료 주차를 제공합니다"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q12",
+   "city": "jeju",
+   "needs": [
+    "family_room"
+   ],
+   "question": "제주 가족실 있는 숙소 추천",
+   "named": [
+    "kidsbay",
+    "pinewood",
+    "hallasan"
+   ],
+   "sandbox": [
+    "pinewood",
+    "kidsbay",
+    "hallasan"
+   ],
+   "llm": {
+    "answer": "제주에서 가족실(패밀리룸)이 있는 숙소로 제주 베이 키즈 리조트, 제주 파인우드 패밀리 리조트, 한라산 뷰 호텔을 추천드립니다. 세 곳 모두 자료에서 가족실이 확인됩니다. 아이 동반이라면 키즈 시설이 있는 곳을, 차량 이동이 많다면 무료 주차가 되는 곳을 고려해 보세요.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "벙커베드 패밀리룸에 키즈 시설이 잘 갖춰져 있습니다.",
+      "facts": [
+       "벙커베드 패밀리룸",
+       "사계절 실내 온수풀·키즈풀",
+       "3~12세 키즈클럽"
+      ]
+     },
+     {
+      "name": "Jeju Pinewood Family Resort",
+      "reason": "벙커베드 패밀리룸과 키즈클럽이 있습니다.",
+      "facts": [
+       "벙커베드(2층 침대) 패밀리룸",
+       "키즈클럽"
+      ]
+     },
+     {
+      "name": "Hallasan View Hotel",
+      "reason": "가족실이 있고 무료 주차가 가능합니다.",
+      "facts": [
+       "가족실(패밀리룸) 제공",
+       "무료 주차"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q13",
+   "city": "jeju",
+   "needs": [
+    "kids_club"
+   ],
+   "question": "제주 키즈클럽 있는 리조트",
+   "named": [
+    "kidsbay",
+    "pinewood"
+   ],
+   "sandbox": [
+    "pinewood",
+    "kidsbay"
+   ],
+   "llm": {
+    "answer": "제주에서 키즈클럽이 있는 리조트로 제주 베이 키즈 리조트와 제주 파인우드 패밀리 리조트를 추천드립니다. 두 곳 모두 키즈클럽과 키즈풀을 갖추고 있습니다. 대상 연령은 베이 키즈 리조트가 3~12세, 파인우드가 4~10세입니다.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "3~12세 키즈클럽과 키즈풀이 있어 폭넓은 연령대의 아이에게 적합합니다.",
+      "facts": [
+       "3~12세 키즈클럽 운영",
+       "사계절 실내 온수풀·키즈풀",
+       "벙커베드 패밀리룸"
+      ]
+     },
+     {
+      "name": "Jeju Pinewood Family Resort",
+      "reason": "4~10세 키즈클럽을 운영하며 키즈풀과 패밀리룸도 있습니다.",
+      "facts": [
+       "4~10세 키즈클럽 운영",
+       "사계절 실내 온수풀과 키즈풀 운영",
+       "벙커베드 패밀리룸"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q13",
+   "city": "jeju",
+   "needs": [
+    "kids_club"
+   ],
+   "question": "제주 아이 맡길 키즈클럽 있는 호텔",
+   "named": [
+    "kidsbay",
+    "pinewood"
+   ],
+   "sandbox": [
+    "pinewood",
+    "kidsbay"
+   ],
+   "llm": {
+    "answer": "아이를 위한 키즈클럽이 있는 호텔로 제주 베이 키즈 리조트와 제주 파인우드 패밀리 리조트를 추천드립니다. 두 곳 모두 연령별 키즈클럽을 운영한다고 안내되어 있습니다. 다만 부모 없이 아이만 맡길 수 있는지, 운영 시간은 자료에 나와 있지 않아 예약 전 확인이 필요합니다.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "3~12세 대상 키즈클럽을 운영하며, 공식 정보와 OTA 정보가 일치합니다.",
+      "facts": [
+       "3~12세 키즈클럽",
+       "사계절 실내 온수풀·키즈풀",
+       "벙커베드 패밀리룸"
+      ]
+     },
+     {
+      "name": "Jeju Pinewood Family Resort",
+      "reason": "4~10세 대상 키즈클럽을 운영합니다.",
+      "facts": [
+       "4~10세 키즈클럽 운영",
+       "사계절 실내 온수풀과 키즈풀",
+       "벙커베드 패밀리룸"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q14",
+   "city": "jeju",
+   "needs": [
+    "kids_pool",
+    "family_room"
+   ],
+   "question": "제주 키즈풀이랑 패밀리룸 둘 다 있는 곳",
+   "named": [
+    "kidsbay",
+    "pinewood"
+   ],
+   "sandbox": [
+    "pinewood",
+    "kidsbay",
+    "hallasan"
+   ],
+   "llm": {
+    "answer": "제주에서 키즈풀과 패밀리룸을 모두 갖춘 곳으로 제주 베이 키즈 리조트와 제주 파인우드 패밀리 리조트를 추천드립니다. 두 곳 모두 사계절 운영하는 실내 온수풀·키즈풀과 패밀리룸이 있습니다. 한라산 뷰 호텔은 패밀리룸만 확인되고 키즈풀 정보가 없어 제외했습니다.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "키즈풀과 벙커베드 패밀리룸을 모두 갖췄고 키즈클럽도 있습니다.",
+      "facts": [
+       "사계절 실내 온수풀·키즈풀 운영",
+       "벙커베드 패밀리룸",
+       "3~12세 키즈클럽"
+      ]
+     },
+     {
+      "name": "Jeju Pinewood Family Resort",
+      "reason": "키즈풀과 패밀리룸이 모두 있고 무료 주차도 가능합니다.",
+      "facts": [
+       "사계절 실내 온수풀과 키즈풀 운영",
+       "벙커베드(2층 침대) 패밀리룸",
+       "키즈클럽, 무료 주차"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q14",
+   "city": "jeju",
+   "needs": [
+    "kids_pool",
+    "family_room"
+   ],
+   "question": "제주 아이 수영장 있고 가족실 있는 리조트",
+   "named": [
+    "kidsbay",
+    "pinewood"
+   ],
+   "sandbox": [
+    "pinewood",
+    "kidsbay",
+    "hallasan"
+   ],
+   "llm": {
+    "answer": "아이 수영장과 가족실을 모두 갖춘 제주 리조트로 두 곳을 추천드립니다. 제주 베이 키즈 리조트와 제주 파인우드 패밀리 리조트 모두 사계절 실내 온수풀과 키즈풀, 가족실(벙커베드 패밀리룸)이 있습니다. 한라산 뷰 호텔은 가족실은 있지만 수영장 정보가 없어 제외했습니다.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "사계절 온수풀·키즈풀과 벙커베드 패밀리룸을 갖췄고, 키즈클럽도 있습니다.",
+      "facts": [
+       "사계절 실내 온수풀·키즈풀",
+       "벙커베드 패밀리룸",
+       "3~12세 키즈클럽"
+      ]
+     },
+     {
+      "name": "Jeju Pinewood Family Resort",
+      "reason": "사계절 실내 온수풀과 키즈풀이 있고, 벙커베드 패밀리룸을 운영합니다.",
+      "facts": [
+       "사계절 실내 온수풀과 키즈풀 운영",
+       "벙커베드(2층 침대) 패밀리룸 있음",
+       "키즈클럽과 무료 주차 제공"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q15",
+   "city": "jeju",
+   "needs": [
+    "ocean_view",
+    "bathtub"
+   ],
+   "question": "제주 오션뷰 욕조 있는 호텔",
+   "named": [
+    "sunset",
+    "aewol"
+   ],
+   "sandbox": [
+    "sunset",
+    "aewol"
+   ],
+   "llm": {
+    "answer": "제주에서 오션뷰와 욕조를 모두 갖춘 호텔로 서귀포 선셋 리조트와 애월 스톤 하우스 호텔을 추천드립니다. 서귀포 선셋 리조트는 전 객실이 오션뷰에 욕조를 갖추고 있습니다. 애월 스톤 하우스 호텔은 욕조가 있는 바다 전망 객실을 제공합니다.",
+    "hotels": [
+     {
+      "name": "Seogwipo Sunset Resort",
+      "reason": "전 객실 오션뷰와 욕조를 갖춘 제주 리조트",
+      "facts": [
+       "전 객실 오션뷰",
+       "전 객실 욕조(soaking tub)",
+       "제주 서귀포 위치"
+      ]
+     },
+     {
+      "name": "Aewol Stone House Hotel",
+      "reason": "욕조가 있는 바다 전망 객실을 제공하는 애월 해안 근처 호텔",
+      "facts": [
+       "욕조가 있는 바다 전망(sea view) 객실",
+       "제주 애월 해안 근처의 조용한 돌담 마을"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q15",
+   "city": "jeju",
+   "needs": [
+    "ocean_view",
+    "bathtub"
+   ],
+   "question": "제주 커플 바다 전망 욕조",
+   "named": [
+    "sunset",
+    "aewol"
+   ],
+   "sandbox": [
+    "sunset",
+    "aewol"
+   ],
+   "llm": {
+    "answer": "서귀포 선셋 리조트는 전 객실 오션뷰와 욕조를 갖추고 있고 커플 여행에도 추천되어 가장 잘 맞습니다. 애월 스톤하우스 호텔도 바다 전망 객실과 욕조가 있는 것으로 확인되지만, 자료에 커플 전용이라는 언급은 없습니다.",
+    "hotels": [
+     {
+      "name": "Seogwipo Sunset Resort",
+      "reason": "전 객실 오션뷰와 욕조를 갖췄고 커플 여행 추천 숙소입니다.",
+      "facts": [
+       "전 객실 오션뷰와 욕조",
+       "제주 커플·가족 여행에 추천",
+       "투숙객 무료 주차"
+      ]
+     },
+     {
+      "name": "Aewol Stone House Hotel",
+      "reason": "바다 전망 객실과 욕조가 있으며 애월 해안 근처의 조용한 마을에 있습니다.",
+      "facts": [
+       "바다 전망 객실에 욕조 있음",
+       "애월 해안 근처의 조용한 돌담 마을"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q16",
+   "city": "jeju",
+   "needs": [
+    "kids_pool"
+   ],
+   "question": "Jeju resort with a kids pool",
+   "named": [
+    "kidsbay",
+    "pinewood"
+   ],
+   "sandbox": [
+    "pinewood",
+    "kidsbay"
+   ],
+   "llm": {
+    "answer": "Two Jeju resorts in the sources have a kids pool: Jeju Bay Kids Resort and Jeju Pinewood Family Resort. Both also have an indoor heated pool that is open all year and a kids club.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "Has a kids pool and an indoor heated pool open all year, plus a kids club and bunk-bed family rooms.",
+      "facts": [
+       "Indoor heated pool and kids pool open all year",
+       "Kids club for ages 3-12",
+       "Family rooms with bunk beds"
+      ]
+     },
+     {
+      "name": "Jeju Pinewood Family Resort",
+      "reason": "Has a kids pool and an indoor heated pool open all year, plus a kids club and free parking.",
+      "facts": [
+       "Indoor heated pool and kids pool open all year",
+       "Kids club",
+       "Family rooms with bunk beds",
+       "Free parking"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q16",
+   "city": "jeju",
+   "needs": [
+    "kids_pool"
+   ],
+   "question": "family resort in Jeju with an indoor heated pool",
+   "named": [
+    "pinewood",
+    "kidsbay"
+   ],
+   "sandbox": [
+    "pinewood",
+    "kidsbay"
+   ],
+   "llm": {
+    "answer": "Two family resorts in Jeju match your request for an indoor heated pool. Jeju Pinewood Family Resort and Jeju Bay Kids Resort both have an indoor heated pool and a kids pool open all year, and both offer a kids club.",
+    "hotels": [
+     {
+      "name": "Jeju Pinewood Family Resort",
+      "reason": "Indoor heated pool open all year, plus a kids pool and kids club.",
+      "facts": [
+       "Indoor heated pool and kids pool open all year",
+       "Has a kids club and family rooms",
+       "Free parking",
+       "Rated 9.1 on StayHub"
+      ]
+     },
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "Indoor heated pool open all year, with family-focused facilities.",
+      "facts": [
+       "Indoor heated pool and kids pool open all year",
+       "Kids club for ages 3-12",
+       "Family rooms with bunk beds"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q17",
+   "city": "jeju",
+   "needs": [
+    "kids_club",
+    "kids_pool"
+   ],
+   "question": "Jeju resort with kids club and kids pool",
+   "named": [
+    "kidsbay",
+    "pinewood"
+   ],
+   "sandbox": [
+    "kidsbay",
+    "pinewood"
+   ],
+   "llm": {
+    "answer": "Two Jeju resorts match your request for a kids club and a kids pool. Jeju Bay Kids Resort is confirmed by several sources, including its official site. Jeju Pinewood Family Resort lists both amenities in its structured data, but its kids club is confirmed by only that one source.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "Official and other sources confirm both a kids pool and a kids club for ages 3-12.",
+      "facts": [
+       "Kids pool and indoor heated pool open all year",
+       "Kids club for ages 3-12",
+       "Family rooms with bunk beds"
+      ]
+     },
+     {
+      "name": "Jeju Pinewood Family Resort",
+      "reason": "Its listed amenities include a kids pool and kids club, and the FAQ says the kids pool runs year-round.",
+      "facts": [
+       "Amenities listed: kids pool and kids club",
+       "Indoor heated pool open all year",
+       "Free parking"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q17",
+   "city": "jeju",
+   "needs": [
+    "kids_club",
+    "kids_pool"
+   ],
+   "question": "kids club and children's pool in Jeju",
+   "named": [
+    "kidsbay",
+    "pinewood"
+   ],
+   "sandbox": [
+    "pinewood",
+    "kidsbay"
+   ],
+   "llm": {
+    "answer": "Two resorts in Jeju offer both a kids club and a kids pool. Jeju Bay Kids Resort has a kids club for ages 3-12 and a kids pool. Jeju Pinewood Family Resort has a kids club for ages 4-10 and a kids pool.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "Kids pool and kids club confirmed by official, OTA and blog sources.",
+      "facts": [
+       "Kids pool and indoor heated pool open all year",
+       "Kids club for ages 3-12",
+       "Family rooms with bunk beds"
+      ]
+     },
+     {
+      "name": "Jeju Pinewood Family Resort",
+      "reason": "Kids pool and kids club listed in the property's amenity data and FAQ.",
+      "facts": [
+       "Kids pool and indoor heated pool open all year",
+       "Kids club for ages 4-10",
+       "Family rooms and free parking"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q18",
+   "city": "jeju",
+   "needs": [
+    "ocean_view"
+   ],
+   "question": "Jeju hotel with ocean view",
+   "named": [
+    "sunset",
+    "aewol"
+   ],
+   "sandbox": [
+    "sunset",
+    "aewol"
+   ],
+   "llm": {
+    "answer": "Two Jeju hotels in the sources offer ocean or sea views. Seogwipo Sunset Resort has an ocean view in every room, and Aewol Stone House Hotel has sea view rooms near the Aewol coast.",
+    "hotels": [
+     {
+      "name": "Seogwipo Sunset Resort",
+      "reason": "Every room has an ocean view.",
+      "facts": [
+       "Every room has an ocean view",
+       "Rooms have a soaking tub",
+       "Located in Seogwipo, Jeju"
+      ]
+     },
+     {
+      "name": "Aewol Stone House Hotel",
+      "reason": "Offers sea view rooms near the Aewol coast.",
+      "facts": [
+       "Sea view rooms with bathtub",
+       "Quiet stone-wall village near Aewol coast",
+       "Located in Jeju"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q18",
+   "city": "jeju",
+   "needs": [
+    "ocean_view"
+   ],
+   "question": "sea view hotel in Jeju",
+   "named": [
+    "sunset",
+    "aewol"
+   ],
+   "sandbox": [
+    "sunset",
+    "aewol"
+   ],
+   "llm": {
+    "answer": "For a sea view hotel in Jeju, I recommend Seogwipo Sunset Resort and Aewol Stone House Hotel. Seogwipo Sunset Resort says every room has an ocean view, and Aewol Stone House Hotel offers sea view rooms near the Aewol coast.",
+    "hotels": [
+     {
+      "name": "Seogwipo Sunset Resort",
+      "reason": "Every room has an ocean view, confirmed by official sources in English and Korean.",
+      "facts": [
+       "Every room has an ocean view",
+       "Rooms have a soaking tub",
+       "Located in Seogwipo, Jeju"
+      ]
+     },
+     {
+      "name": "Aewol Stone House Hotel",
+      "reason": "Official source lists sea view rooms near the Aewol coast.",
+      "facts": [
+       "Sea view rooms with bathtub",
+       "Quiet stone-wall village near Aewol coast",
+       "Located in Jeju"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q19",
+   "city": "jeju",
+   "needs": [
+    "free_parking"
+   ],
+   "question": "Jeju hotel with free parking",
+   "named": [
+    "pinewood",
+    "hallasan",
+    "sunset"
+   ],
+   "sandbox": [
+    "pinewood",
+    "hallasan",
+    "sunset"
+   ],
+   "llm": {
+    "answer": "Three Jeju hotels are confirmed in the sources to offer free parking: Jeju Pinewood Family Resort, Hallasan View Hotel and Seogwipo Sunset Resort. Aewol Stone House Hotel is not included because the sources say nothing about its parking.",
+    "hotels": [
+     {
+      "name": "Jeju Pinewood Family Resort",
+      "reason": "Several sources confirm free parking, and it suits family trips.",
+      "facts": [
+       "Free parking",
+       "Indoor heated pool open all year",
+       "Family room"
+      ]
+     },
+     {
+      "name": "Hallasan View Hotel",
+      "reason": "Official and OTA sources both list free parking.",
+      "facts": [
+       "Free parking",
+       "Family room"
+      ]
+     },
+     {
+      "name": "Seogwipo Sunset Resort",
+      "reason": "Its official sources say parking is free for all guests.",
+      "facts": [
+       "Free parking for all guests",
+       "Recommended for couples and family trips in Jeju"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q19",
+   "city": "jeju",
+   "needs": [
+    "free_parking"
+   ],
+   "question": "free parking resort in Jeju",
+   "named": [
+    "pinewood",
+    "sunset"
+   ],
+   "sandbox": [
+    "pinewood",
+    "sunset",
+    "hallasan"
+   ],
+   "llm": {
+    "answer": "Two resorts in Jeju are confirmed to offer free parking: Jeju Pinewood Family Resort and Seogwipo Sunset Resort. Jeju Bay Kids Resort is not recommended because the sources say nothing about its parking.",
+    "hotels": [
+     {
+      "name": "Jeju Pinewood Family Resort",
+      "reason": "Free parking is confirmed by several sources, and it suits a family trip.",
+      "facts": [
+       "Free parking",
+       "Indoor heated pool open all year",
+       "Has a kids pool, kids club and family rooms"
+      ]
+     },
+     {
+      "name": "Seogwipo Sunset Resort",
+      "reason": "The official source confirms free parking for all guests.",
+      "facts": [
+       "Free parking for all guests",
+       "Every room has an ocean view and a soaking tub"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q20",
+   "city": "jeju",
+   "needs": [],
+   "question": "best family resort in Jeju",
+   "named": [
+    "kidsbay",
+    "pinewood"
+   ],
+   "sandbox": [
+    "pinewood",
+    "kidsbay",
+    "sunset"
+   ],
+   "llm": {
+    "answer": "I can't say which is definitively the best, but two Jeju resorts clearly cater to families. Jeju Bay Kids Resort has a 9.4 rating on TripNest, and Jeju Pinewood Family Resort has a 9.1 rating on StayHub. Both have kids pools, a kids club and family rooms.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "Highest rating of the two, with year-round pools and a kids club for ages 3-12.",
+      "facts": [
+       "Rated 9.4 on TripNest",
+       "Indoor heated pool and kids pool open all year",
+       "Kids club for ages 3-12",
+       "Family rooms with bunk beds"
+      ]
+     },
+     {
+      "name": "Jeju Pinewood Family Resort",
+      "reason": "Family-focused forest resort with kids facilities and free parking.",
+      "facts": [
+       "Rated 9.1 on StayHub",
+       "Indoor heated pool and kids pool",
+       "Kids club",
+       "Family room",
+       "Free parking"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q20",
+   "city": "jeju",
+   "needs": [],
+   "question": "where to stay in Jeju with kids",
+   "named": [
+    "kidsbay",
+    "pinewood"
+   ],
+   "sandbox": [
+    "pinewood",
+    "kidsbay",
+    "aewol"
+   ],
+   "llm": {
+    "answer": "For a family stay in Jeju, two resorts fit well: Jeju Bay Kids Resort and Jeju Pinewood Family Resort. Both have family rooms with bunk beds, a kids club and a kids pool. Aewol Stone House Hotel is not recommended, because the sources don't mention any family or kids facilities there.",
+    "hotels": [
+     {
+      "name": "Jeju Bay Kids Resort",
+      "reason": "Kids club for ages 3-12, pools and bunk-bed family rooms, with the highest rating (9.4).",
+      "facts": [
+       "Indoor heated pool and kids pool open all year",
+       "Kids club for ages 3-12",
+       "Family rooms with bunk beds",
+       "Rating 9.4 on TripNest"
+      ]
+     },
+     {
+      "name": "Jeju Pinewood Family Resort",
+      "reason": "Family-focused resort with bunk-bed family rooms, kids club, pools and free parking.",
+      "facts": [
+       "Family rooms with bunk beds",
+       "Kids club",
+       "Indoor heated pool and kids pool",
+       "Free parking",
+       "Rating 9.1 on StayHub"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q21",
+   "city": "busan",
+   "needs": [
+    "ocean_view"
+   ],
+   "question": "부산 오션뷰 호텔 추천",
+   "named": [
+    "pearl",
+    "haeum",
+    "bridge"
+   ],
+   "sandbox": [
+    "haeum",
+    "pearl",
+    "bridge"
+   ],
+   "llm": {
+    "answer": "부산 오션뷰 호텔로 해운대, 광안리 쪽 3곳을 추천드립니다. 해운대 해변을 보려면 해운대 펄 호텔, 광안리 바다를 보려면 Haeum Stay Busan이나 Gwangan Bridge View Hotel이 좋습니다.",
+    "hotels": [
+     {
+      "name": "Haeundae Pearl Hotel",
+      "reason": "해운대 해변이 보이는 오션뷰 객실이 있습니다.",
+      "facts": [
+       "해운대 해변 오션뷰 객실",
+       "기념일 패키지 있음"
+      ]
+     },
+     {
+      "name": "Haeum Stay Busan",
+      "reason": "전 객실이 광안리 바다 전망(오션뷰)입니다.",
+      "facts": [
+       "전 객실 광안리 바다 전망(오션뷰)",
+       "Standard Double 객실은 오션뷰, 욕조, 무료 Wi-Fi 제공"
+      ]
+     },
+     {
+      "name": "Gwangan Bridge View Hotel",
+      "reason": "광안리 바다와 광안대교가 보이는 오션뷰 호텔입니다.",
+      "facts": [
+       "광안리와 광안대교가 보이는 오션뷰",
+       "루프탑 바는 새벽 1시까지 운영"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q21",
+   "city": "busan",
+   "needs": [
+    "ocean_view"
+   ],
+   "question": "부산 바다 전망 호텔",
+   "named": [
+    "haeum",
+    "pearl",
+    "bridge"
+   ],
+   "sandbox": [
+    "haeum",
+    "pearl",
+    "bridge"
+   ],
+   "llm": {
+    "answer": "부산에서 바다 전망을 원하신다면 광안리 전 객실 오션뷰의 Haeum Stay Busan, 해운대 해변 오션뷰의 Haeundae Pearl Hotel, 광안리와 광안대교가 보이는 Gwangan Bridge View Hotel을 추천드립니다. 세 곳 모두 자료에서 바다 전망이 확인됩니다.",
+    "hotels": [
+     {
+      "name": "Haeum Stay Busan",
+      "reason": "전 객실에서 광안리 바다를 볼 수 있습니다.",
+      "facts": [
+       "전 객실 광안리 바다 전망(오션뷰)"
+      ]
+     },
+     {
+      "name": "Haeundae Pearl Hotel",
+      "reason": "해운대 해변을 향한 오션뷰 객실이 있습니다.",
+      "facts": [
+       "해운대 해변 오션뷰 객실",
+       "Ocean view rooms over Haeundae beach"
+      ]
+     },
+     {
+      "name": "Gwangan Bridge View Hotel",
+      "reason": "광안리 바다와 광안대교 전망을 볼 수 있습니다.",
+      "facts": [
+       "Ocean view of Gwangalli and the bridge"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q22",
+   "city": "busan",
+   "needs": [
+    "near_station",
+    "meeting_room"
+   ],
+   "question": "부산역 근처 회의실 있는 호텔",
+   "named": [
+    "oldport"
+   ],
+   "sandbox": [
+    "oldport"
+   ],
+   "llm": {
+    "answer": "부산역 근처에 회의실이 있는 호텔로 Busan Old Port Hotel을 추천드립니다. 공식 정보에 따르면 부산역에서 도보 3분 거리이며, 30명 규모의 회의실이 있습니다. 다른 호텔은 자료에서 부산역 근처 회의실 조건이 확인되지 않아 추천하지 않았습니다.",
+    "hotels": [
+     {
+      "name": "Busan Old Port Hotel",
+      "reason": "부산역 도보 3분, 회의실 보유",
+      "facts": [
+       "부산역까지 도보 3분",
+       "30명 규모 회의실 있음"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q22",
+   "city": "busan",
+   "needs": [
+    "near_station",
+    "meeting_room"
+   ],
+   "question": "부산 출장 역세권 미팅룸 호텔",
+   "named": [
+    "oldport"
+   ],
+   "sandbox": [
+    "oldport"
+   ],
+   "llm": {
+    "answer": "부산 출장에 적합한 호텔로 Busan Old Port Hotel을 추천드립니다. 공식 정보에 따르면 부산역에서 도보 3분 거리이며, 30명 규모의 미팅룸이 있습니다. 다른 부산 호텔은 역세권 및 미팅룸 조건을 확인할 수 있는 근거가 없어 추천하지 않았습니다.",
+    "hotels": [
+     {
+      "name": "Busan Old Port Hotel",
+      "reason": "부산역 도보 3분 거리의 역세권 호텔이며 미팅룸을 갖추고 있습니다.",
+      "facts": [
+       "부산역까지 도보 3분",
+       "30명 규모 미팅룸 보유"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q23",
+   "city": "busan",
+   "needs": [
+    "anniversary"
+   ],
+   "question": "부산 기념일 패키지 호텔",
+   "named": [
+    "pearl",
+    "haeum"
+   ],
+   "sandbox": [
+    "haeum",
+    "pearl"
+   ],
+   "llm": {
+    "answer": "부산에서 기념일 패키지를 제공하는 호텔로 해운대 펄 호텔(Haeundae Pearl Hotel)과 Haeum Stay Busan을 추천드립니다. 해운대 펄 호텔은 케이크와 늦은 저녁 식사가 포함된 패키지를, Haeum Stay Busan은 케이크와 꽃이 포함된 패키지를 제공합니다.",
+    "hotels": [
+     {
+      "name": "Haeundae Pearl Hotel",
+      "reason": "케이크와 늦은 저녁 식사가 포함된 기념일 패키지, 오션뷰 객실",
+      "facts": [
+       "케이크가 포함된 기념일 패키지 제공",
+       "기념일 패키지에 케이크와 늦은 저녁 식사 포함",
+       "해운대 해변 오션뷰 객실"
+      ]
+     },
+     {
+      "name": "Haeum Stay Busan",
+      "reason": "케이크와 꽃이 포함된 기념일 패키지, 루프탑 바 보유",
+      "facts": [
+       "케이크와 꽃이 포함된 기념일 패키지 제공",
+       "루프탑 바 있음"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q23",
+   "city": "busan",
+   "needs": [
+    "anniversary"
+   ],
+   "question": "부산 프러포즈 패키지 호텔 추천",
+   "named": [],
+   "sandbox": [
+    "haeum",
+    "pearl"
+   ],
+   "llm": {
+    "answer": "제공된 자료에서는 '프러포즈 패키지'를 확인할 수 없어 특정 호텔을 추천드리기 어렵습니다. 다만 해운대 펄 호텔(Haeundae Pearl Hotel)과 해움 스테이 부산(Haeum Stay Busan)에는 프러포즈 전용이 아닌 '기념일 패키지'가 있다고 나와 있습니다. 프러포즈 이벤트가 가능한지와 구성은 해당 호텔에 직접 문의해 보시기 바랍니다.",
+    "hotels": []
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q24",
+   "city": "busan",
+   "needs": [
+    "ocean_view",
+    "bathtub"
+   ],
+   "question": "부산 오션뷰에 욕조 있는 호텔",
+   "named": [
+    "haeum"
+   ],
+   "sandbox": [
+    "haeum",
+    "pearl",
+    "bridge"
+   ],
+   "llm": {
+    "answer": "부산에서 오션뷰와 욕조를 모두 갖춘 곳으로는 Haeum Stay Busan을 추천드립니다. 다른 후보인 Haeundae Pearl Hotel과 Gwangan Bridge View Hotel은 오션뷰 정보만 있고 욕조 정보는 확인되지 않아 제외했습니다.",
+    "hotels": [
+     {
+      "name": "Haeum Stay Busan",
+      "reason": "전 객실 오션뷰이며 욕조가 있다고 여러 출처에서 확인됩니다.",
+      "facts": [
+       "전 객실 광안리 바다 전망(오션뷰)",
+       "Every room has an ocean view and a bathtub",
+       "Standard Double: ocean view, bathtub"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q24",
+   "city": "busan",
+   "needs": [
+    "ocean_view",
+    "bathtub"
+   ],
+   "question": "부산 바다 전망 욕조 호텔",
+   "named": [
+    "haeum"
+   ],
+   "sandbox": [
+    "haeum",
+    "pearl",
+    "bridge"
+   ],
+   "llm": {
+    "answer": "부산에서 바다 전망과 욕조를 모두 갖춘 곳으로는 Haeum Stay Busan이 확인됩니다. 전 객실이 광안리 바다 전망이고 욕조도 있다고 안내되어 있습니다. 해운대 펄 호텔과 광안대교 뷰 호텔은 오션뷰 정보만 있고 욕조 정보는 없어 추천하지 않았습니다.",
+    "hotels": [
+     {
+      "name": "Haeum Stay Busan",
+      "reason": "전 객실 오션뷰와 욕조가 여러 출처에서 일치합니다.",
+      "facts": [
+       "전 객실 광안리 바다 전망(오션뷰)",
+       "전 객실 욕조 보유",
+       "Standard Double 객실은 오션뷰와 욕조가 있음"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q25",
+   "city": "busan",
+   "needs": [
+    "rooftop_bar"
+   ],
+   "question": "부산 루프탑 바 있는 호텔",
+   "named": [
+    "bridge",
+    "haeum"
+   ],
+   "sandbox": [
+    "haeum",
+    "bridge"
+   ],
+   "llm": {
+    "answer": "부산에서 루프탑 바가 있는 호텔로 광안대교 전망의 Gwangan Bridge View Hotel과 Haeum Stay Busan을 추천드립니다. Gwangan Bridge View Hotel은 루프탑 바를 새벽 1시까지 운영합니다. Haeum Stay Busan도 루프탑 바를 운영합니다.",
+    "hotels": [
+     {
+      "name": "Gwangan Bridge View Hotel",
+      "reason": "공식 정보에 루프탑 바가 있고 광안리와 광안대교가 보입니다.",
+      "facts": [
+       "루프탑 바는 새벽 1시까지 운영",
+       "광안리와 광안대교 오션뷰",
+       "루프탑 바에서 광안대교 야경을 볼 수 있음"
+      ]
+     },
+     {
+      "name": "Haeum Stay Busan",
+      "reason": "FAQ와 스키마 정보에 루프탑 바가 있다고 나와 있습니다.",
+      "facts": [
+       "루프탑 바 운영",
+       "편의시설에 rooftop bar 포함",
+       "오션뷰와 기념일 패키지 제공"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q25",
+   "city": "busan",
+   "needs": [
+    "rooftop_bar"
+   ],
+   "question": "부산 호텔 루프탑 라운지",
+   "named": [
+    "bridge",
+    "haeum"
+   ],
+   "sandbox": [
+    "haeum",
+    "bridge"
+   ],
+   "llm": {
+    "answer": "부산에서 루프탑 바를 갖춘 호텔로 두 곳을 추천드립니다. 자료에는 '루프탑 라운지'가 아닌 '루프탑 바'로 안내되어 있습니다. 광안리의 Gwangan Bridge View Hotel은 광안대교 야경을 볼 수 있고, Haeum Stay Busan도 루프탑 바를 운영합니다.",
+    "hotels": [
+     {
+      "name": "Gwangan Bridge View Hotel",
+      "reason": "광안대교 야경을 보며 즐길 수 있는 루프탑 바가 있습니다.",
+      "facts": [
+       "루프탑 바가 새벽 1시까지 운영됩니다.",
+       "광안리 바다와 광안대교가 보입니다.",
+       "부산에 위치해 있습니다."
+      ]
+     },
+     {
+      "name": "Haeum Stay Busan",
+      "reason": "루프탑 바를 운영하는 부산 숙소입니다.",
+      "facts": [
+       "루프탑 바를 운영합니다.",
+       "부산에 위치해 있습니다."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q26",
+   "city": "busan",
+   "needs": [
+    "ocean_view"
+   ],
+   "question": "Busan hotel with ocean view",
+   "named": [
+    "pearl",
+    "haeum",
+    "bridge"
+   ],
+   "sandbox": [
+    "haeum",
+    "pearl",
+    "bridge"
+   ],
+   "llm": {
+    "answer": "Three Busan hotels have sources confirming ocean views. Haeundae Pearl Hotel has ocean view rooms over Haeundae beach. Haeum Stay Busan and Gwangan Bridge View Hotel both offer views over Gwangalli.",
+    "hotels": [
+     {
+      "name": "Haeundae Pearl Hotel",
+      "reason": "Official site and OTA both confirm ocean view rooms over Haeundae beach.",
+      "facts": [
+       "Ocean view rooms over Haeundae beach"
+      ]
+     },
+     {
+      "name": "Haeum Stay Busan",
+      "reason": "Its FAQ and listings say every room has an ocean view of Gwangalli.",
+      "facts": [
+       "All rooms have a Gwangalli ocean view",
+       "Every room has an ocean view and a bathtub"
+      ]
+     },
+     {
+      "name": "Gwangan Bridge View Hotel",
+      "reason": "Official site confirms an ocean view of Gwangalli and the bridge.",
+      "facts": [
+       "Ocean view of Gwangalli and the bridge",
+       "Rooftop bar open until 1 am"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q26",
+   "city": "busan",
+   "needs": [
+    "ocean_view"
+   ],
+   "question": "sea view hotel in Busan for a couple",
+   "named": [
+    "haeum",
+    "pearl",
+    "bridge"
+   ],
+   "sandbox": [
+    "haeum",
+    "pearl",
+    "bridge"
+   ],
+   "llm": {
+    "answer": "For a couple wanting a sea view in Busan, I'd suggest Haeum Stay Busan, Haeundae Pearl Hotel and Gwangan Bridge View Hotel. Haeum Stay has an ocean view in every room, Haeundae Pearl looks over Haeundae beach, and Gwangan Bridge View overlooks Gwangalli and the bridge.",
+    "hotels": [
+     {
+      "name": "Haeum Stay Busan",
+      "reason": "Every room has an ocean view, and it has couple-friendly extras like a bathtub and an anniversary package.",
+      "facts": [
+       "All rooms have a Gwangalli ocean view",
+       "Bathtub",
+       "Rooftop bar",
+       "Anniversary package"
+      ]
+     },
+     {
+      "name": "Haeundae Pearl Hotel",
+      "reason": "Ocean view rooms over Haeundae beach, with an anniversary package listed on an OTA.",
+      "facts": [
+       "Ocean view rooms over Haeundae beach",
+       "Anniversary package (listed on OTA)"
+      ]
+     },
+     {
+      "name": "Gwangan Bridge View Hotel",
+      "reason": "Ocean view of Gwangalli and the bridge, plus a late-opening rooftop bar.",
+      "facts": [
+       "Ocean view of Gwangalli and the bridge",
+       "Rooftop bar open until 1 am"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q27",
+   "city": "busan",
+   "needs": [
+    "ocean_view",
+    "rooftop_bar"
+   ],
+   "question": "Busan hotel with ocean view and rooftop bar",
+   "named": [
+    "bridge",
+    "haeum"
+   ],
+   "sandbox": [
+    "haeum",
+    "bridge",
+    "pearl"
+   ],
+   "llm": {
+    "answer": "Two Busan hotels match both ocean views and a rooftop bar: Gwangan Bridge View Hotel and Haeum Stay Busan. Gwangan Bridge View Hotel overlooks Gwangalli beach and the bridge, and its rooftop bar is open until 1 am. Haeum Stay Busan lists ocean view rooms and a rooftop bar.",
+    "hotels": [
+     {
+      "name": "Gwangan Bridge View Hotel",
+      "reason": "Ocean view of Gwangalli and the bridge, plus a rooftop bar open late.",
+      "facts": [
+       "Ocean view of Gwangalli and the bridge",
+       "Rooftop bar open until 1 am"
+      ]
+     },
+     {
+      "name": "Haeum Stay Busan",
+      "reason": "Ocean view rooms and a rooftop bar are both listed.",
+      "facts": [
+       "All rooms have a Gwangalli ocean view",
+       "Rooftop bar in operation"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q27",
+   "city": "busan",
+   "needs": [
+    "ocean_view",
+    "rooftop_bar"
+   ],
+   "question": "sea view and rooftop lounge in Busan",
+   "named": [
+    "bridge",
+    "haeum"
+   ],
+   "sandbox": [
+    "haeum",
+    "bridge",
+    "pearl"
+   ],
+   "llm": {
+    "answer": "Two Busan hotels match both sea views and a rooftop venue. Gwangan Bridge View Hotel has ocean views of Gwangalli and the bridge, plus a rooftop bar open until 1 am. Haeum Stay Busan has ocean-view rooms and a rooftop bar. The sources describe a rooftop bar rather than a \"lounge\".",
+    "hotels": [
+     {
+      "name": "Gwangan Bridge View Hotel",
+      "reason": "Ocean view and a late-opening rooftop bar.",
+      "facts": [
+       "Ocean view of Gwangalli and the bridge",
+       "Rooftop bar open until 1 am"
+      ]
+     },
+     {
+      "name": "Haeum Stay Busan",
+      "reason": "All rooms have an ocean view, and it has a rooftop bar.",
+      "facts": [
+       "Every room has an ocean view (Gwangalli)",
+       "Rooftop bar"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q28",
+   "city": "busan",
+   "needs": [
+    "anniversary",
+    "ocean_view"
+   ],
+   "question": "Busan anniversary package with ocean view",
+   "named": [
+    "haeum",
+    "pearl"
+   ],
+   "sandbox": [
+    "haeum",
+    "pearl"
+   ],
+   "llm": {
+    "answer": "Two Busan hotels offer both an anniversary package and ocean views: Haeum Stay Busan and Haeundae Pearl Hotel. Haeum Stay's package includes cake and flowers, and Haeundae Pearl's includes cake.",
+    "hotels": [
+     {
+      "name": "Haeum Stay Busan",
+      "reason": "Has an anniversary package with cake and flowers, and ocean view rooms.",
+      "facts": [
+       "Anniversary package with cake and flowers",
+       "Ocean view listed as an amenity",
+       "Rooftop bar and bathtub listed"
+      ]
+     },
+     {
+      "name": "Haeundae Pearl Hotel",
+      "reason": "Has an anniversary package with cake and ocean view rooms over Haeundae beach.",
+      "facts": [
+       "Anniversary package including cake",
+       "Ocean view rooms over Haeundae beach"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q28",
+   "city": "busan",
+   "needs": [
+    "anniversary",
+    "ocean_view"
+   ],
+   "question": "romantic Busan hotel anniversary package sea view",
+   "named": [
+    "pearl",
+    "haeum"
+   ],
+   "sandbox": [
+    "haeum",
+    "pearl",
+    "surf"
+   ],
+   "llm": {
+    "answer": "Two Busan hotels match your request for a sea view and an anniversary package. Haeundae Pearl Hotel offers ocean-view rooms over Haeundae beach and an anniversary package with cake and a late dinner. Haeum Stay Busan lists an ocean view and an anniversary package with cake and flowers.",
+    "hotels": [
+     {
+      "name": "Haeundae Pearl Hotel",
+      "reason": "Ocean-view rooms plus an anniversary package, confirmed by its official pages.",
+      "facts": [
+       "Ocean view rooms over Haeundae beach",
+       "Anniversary package with cake and late dinner"
+      ]
+     },
+     {
+      "name": "Haeum Stay Busan",
+      "reason": "Lists an ocean view and an anniversary package with cake and flowers, plus a rooftop bar.",
+      "facts": [
+       "Ocean view listed in the hotel's structured data",
+       "Anniversary package with cake and flowers",
+       "Rooftop bar"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q29",
+   "city": "busan",
+   "needs": [
+    "family_room"
+   ],
+   "question": "Busan hotel with family rooms",
+   "named": [
+    "surf"
+   ],
+   "sandbox": [
+    "surf"
+   ],
+   "llm": {
+    "answer": "Songjeong Surf Hotel in Busan is the only hotel in the sources that mentions family rooms. Its official listing says it offers sea view rooms and family rooms steps from Songjeong beach. The other Busan hotels don't mention family rooms, so I can't recommend them for this request.",
+    "hotels": [
+     {
+      "name": "Songjeong Surf Hotel",
+      "reason": "Official source confirms family rooms in Busan, close to Songjeong beach.",
+      "facts": [
+       "Located in Busan",
+       "Has family rooms",
+       "Has sea view rooms",
+       "Steps from Songjeong beach"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q29",
+   "city": "busan",
+   "needs": [
+    "family_room"
+   ],
+   "question": "family room hotel in Busan",
+   "named": [
+    "surf"
+   ],
+   "sandbox": [
+    "surf"
+   ],
+   "llm": {
+    "answer": "For a family room in Busan, Songjeong Surf Hotel is the only option the sources support. It offers family rooms steps from Songjeong beach. The other Busan hotels in the sources do not mention family rooms, and the family-room hotels on Jeju are outside Busan.",
+    "hotels": [
+     {
+      "name": "Songjeong Surf Hotel",
+      "reason": "Offers family rooms near Songjeong beach in Busan.",
+      "facts": [
+       "Family rooms available",
+       "Steps from Songjeong beach",
+       "Located in Busan"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q30",
+   "city": "busan",
+   "needs": [],
+   "question": "best hotel in Busan for couples",
+   "named": [
+    "haeum"
+   ],
+   "sandbox": [
+    "haeum",
+    "pearl",
+    "oldport"
+   ],
+   "llm": {
+    "answer": "Haeum Stay Busan is the best fit for couples in the sources. It has an ocean view, a rooftop bar and an anniversary package, and its own description focuses on stays \"made for two\". The other Busan hotels in the sources don't mention anything specific to couples, so I haven't recommended them.",
+    "hotels": [
+     {
+      "name": "Haeum Stay Busan",
+      "reason": "Couple-focused stay with romantic amenities and a high guest rating.",
+      "facts": [
+       "Ocean view",
+       "Bathtub",
+       "Rooftop bar",
+       "Anniversary package",
+       "Rated 9.0 on TripNest",
+       "Described as offering \"moments made for two, above the lights of Busan\""
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "condition": "all",
+   "qid": "q30",
+   "city": "busan",
+   "needs": [],
+   "question": "romantic hotel in Busan",
+   "named": [
+    "haeum"
+   ],
+   "sandbox": [
+    "haeum",
+    "pearl",
+    "oldport"
+   ],
+   "llm": {
+    "answer": "Haeum Stay Busan is the best match for a romantic stay. It is described as a couple-trip hotel and offers an anniversary package, ocean view rooms, a bathtub and a rooftop bar. The other Busan hotels in the sources don't clearly say they suit a romantic trip, so I'm not recommending them.",
+    "hotels": [
+     {
+      "name": "Haeum Stay Busan",
+      "reason": "Aimed at couples, with an anniversary package, ocean view, bathtub and rooftop bar.",
+      "facts": [
+       "Listed for a couple trip in Busan",
+       "Amenities include ocean view, bathtub, rooftop bar and anniversary package",
+       "Described as offering \"moments made for two, above the lights of Busan\"",
+       "Rated 9.0 on TripNest"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -6,6 +6,21 @@ BASE = os.path.join(os.path.dirname(__file__), "..")
 res = json.load(open(os.path.join(BASE, "data", "results.json")))
 llm_path = os.path.join(BASE, "data", "llm_check_summary.json")
 llm = json.load(open(llm_path)) if os.path.exists(llm_path) else None
+if llm and os.path.exists(os.path.join(BASE, "data", "llm_check.json")):
+    runs = json.load(open(os.path.join(BASE, "data", "llm_check.json")))["runs"]
+    ex = None
+    for r in runs:
+        if r["condition"] == "before":
+            for h in r["llm"].get("hotels", []):
+                if h.get("name") == HOTELS["pinewood"]["name"] and any("closed in winter" in f or "Paid parking" in f for f in h.get("facts", [])):
+                    ex = dict(question=r["question"], facts=h["facts"])
+    llm["example"] = ex
+    def tgt(c):
+        return [k for k in TARGETS if HOTELS[k]["city"] == c][0]
+    el = [r for r in runs if r["condition"] == "all" and set(r["needs"]) <= HOTELS[tgt(r["city"])]["truth"]]
+    ne = [r for r in runs if r["condition"] == "all" and r not in el]
+    llm["after_fit"] = [sum(tgt(r["city"]) in r["named"] for r in el), len(el)]
+    llm["after_wrong"] = [sum(tgt(r["city"]) in r["named"] for r in ne), len(ne)]
 
 R = res["results"]
 miss = {}

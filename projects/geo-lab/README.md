@@ -18,6 +18,7 @@ This lab measures how often three hotels get named, why they get missed, and whi
 - **① How often?** Before the fixes, 5 of 30. The hotels appeared on generic questions ("best couple hotel in Busan") and were missing on almost every specific one ("ocean view with a bathtub").
 - **② Why missed?** 67% of misses: channels disagreed (outdated OTA info). 33%: the fact was never written down (mood copy only). Even when named, the Jeju resort's answers carried a wrong fact 32% of the time.
 - **③ Do fixes help?** 15% → 80%. The biggest single fix was making OTA info consistent. With all three, each hotel was named for every question it truly fits (80% is the ceiling: 6 of 30 questions ask for something the hotels lack) and was never wrongly named for the rest.
+- **Real-LLM cross-check** (claude-sonnet-5-5 writes the answers from the same retrieved pages, 60 answers per condition): **8% → 78%**, 95% agreement with the sandbox. After the fixes: named in 47 of 48 questions the hotels truly fit, 0 of 12 wrong. Before the fixes, the LLM passed outdated OTA info to guests as fact ("seasonal outdoor pool only, closed in winter", "paid parking").
 - Ad slots and OTA app cards: 0% for the targets before and after. Bigger bidders and higher-rated competitors held those. The organic answer was the only place the hotels could move without ad spend.
 
 Dashboard (KO/EN): `web/index.html` · 1-minute process video (4:5): `assets/GEO_Lab_No04_KO.mp4`, `assets/GEO_Lab_No04_EN.mp4`
@@ -48,7 +49,7 @@ python llm_check.py     # optional: a real LLM writes the answers (needs ANTHROP
 
 - The sandbox engine is a simplified model of published AI-search behaviour: prefer explicitly stated facts,
   avoid recommending when sources disagree. Its numbers are not ChatGPT's. Read it for direction and priority.
-- `llm_check.py` gives the same retrieved pages to a real LLM and lets it write the answer, as a cross-check.
+- `llm_check.py` gives the same retrieved pages to a real LLM and lets it write the answer, as a cross-check (results in `data/llm_check.json`).
 - Real services also draw on model memory and live OTA data. This lab covers only the layer read through web search.
 
 ## Sources
