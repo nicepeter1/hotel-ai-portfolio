@@ -121,6 +121,8 @@ def answer(pages, qid, city, needs, text, rng, temperature=0.25):
     cand = []
     maxmass = max([e["mass"] for e in ev.values()] + [1e-9])
     for h, e in ev.items():
+        if HOTELS[h]["city"] != city:   # never recommend a hotel in another city
+            continue
         if not needs:
             coverage, conflict = 1.0, 0
         else:
