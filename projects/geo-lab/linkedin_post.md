@@ -1,7 +1,7 @@
-# No.04_2/2 — draft. Attach assets/GEO_Lab_No04_KO.mp4 (4:5, 75 s) as the post video.
+# No.04_2/2 — draft. Attach assets/GEO_Lab_No04_EN.mp4 (4:5, 75 s) as the post video.
 
 **[𝗪𝗞- 𝗖𝗼𝗺𝗺𝗲𝗿𝗰𝗶𝗮𝗹 𝗔𝗜 𝗣𝗿𝗼𝗷𝗲𝗰𝘁 𝗡𝗼.𝟬𝟰_𝟮/𝟮 | 주말-커머셜 𝗔𝗜 프로젝트 𝗡𝗼.𝟬𝟰_𝟮/𝟮]**
-📌 AI에게 물으면, 우리 호텔이 나올까? (결론)
+📌 𝗚𝗘𝗢 𝗟𝗮𝗯 | AI에게 물으면, 우리 호텔이 나올까? (결론)
 
 어제 던진 질문 3개, 가상 호텔 3곳 × 손님 질문 30개 × 4,500개 AI 답변으로 답합니다.
 
@@ -20,7 +20,7 @@
 광고 자리와 OTA 앱 자리는 전후 모두 0%. 광고비 없이 움직일 수 있는 곳은 '답변 속 추천'뿐이었습니다.
 
 🧪 RAG 기반 AI 검색 샌드박스 + 조건별 900개 답변 A/B 측정. 실제 서비스의 수치가 아니라 방향과 우선순위를 본 실험입니다.
-🤖 실제 LLM(Claude)에게 같은 자료로 답변을 쓰게 해도 8% → 78% (샌드박스와 95% 일치). 개선 전 LLM은 '겨울엔 수영장 폐쇄, 유료 주차' 같은 OTA의 옛 정보를 손님에게 그대로 전달했습니다.
+🤖 실제 LLM에게 같은 자료로 답변을 쓰게 해도 8% → 78% (샌드박스와 95% 일치). 개선 전 LLM은 '겨울엔 수영장 폐쇄, 유료 주차' 같은 OTA의 옛 정보를 손님에게 그대로 전달했습니다.
 
 어제 ③을 예상해 주신 분들, 맞히셨나요?
 
@@ -30,7 +30,7 @@ I asked 30 guest questions about 3 synthetic hotels across 4,500 AI answers.
 ② 67% of misses: channels disagreed (outdated OTA info). 33%: the fact was never written down.
 ③ Share of AI Voice 15% → 80%. Biggest single fix: consistent OTA info (66%), ahead of FAQ (60%) and schema (57%).
 Ad slots and OTA cards stayed at 0%. The organic answer was the only place to move without ad spend.
-A real LLM (Claude) writing answers from the same pages: 8% → 78%, 95% agreement with the sandbox. Before the fixes it passed outdated OTA info to guests as fact.
+A real LLM writing answers from the same pages: 8% → 78%, 95% agreement with the sandbox. Before the fixes it passed outdated OTA info to guests as fact.
 A sandbox built for direction and priority, not ChatGPT's numbers.
 
 All data is public or synthetic. Built and tested without any guest, hotel or company data.
