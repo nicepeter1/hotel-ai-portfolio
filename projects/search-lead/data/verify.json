@@ -1,0 +1,466 @@
+{
+ "JP 韓国旅行 (Google)": {
+  "base": {
+   "pre_slope_pct": 1.6,
+   "post_slope_pct": -26.9,
+   "change_pct_pts": -28.5,
+   "ci_change_log": [
+    -0.61,
+    -0.03
+   ],
+   "significant": true,
+   "n": 96
+  },
+  "no_outliers": {
+   "pre_slope_pct": 1.6,
+   "post_slope_pct": -26.9,
+   "change_pct_pts": -28.5,
+   "ci_change_log": [
+    -0.62,
+    -0.032
+   ],
+   "significant": true,
+   "n": 96
+  },
+  "break_2024": {
+   "pre_slope_pct": 4.7,
+   "post_slope_pct": -16.1,
+   "change_pct_pts": -20.8,
+   "ci_change_log": [
+    -0.31,
+    0.343
+   ],
+   "significant": false,
+   "n": 96
+  },
+  "placebo_2018": {
+   "pre_slope_pct": 13.1,
+   "post_slope_pct": 2.9,
+   "change_pct_pts": -10.2,
+   "ci_change_log": [
+    -0.14,
+    0.348
+   ],
+   "significant": false,
+   "n": 48
+  }
+ },
+ "JP 韓国 航空券 (Google)": {
+  "base": {
+   "pre_slope_pct": 0.8,
+   "post_slope_pct": -17.1,
+   "change_pct_pts": -17.9,
+   "ci_change_log": [
+    -0.657,
+    0.073
+   ],
+   "significant": false,
+   "n": 96
+  },
+  "no_outliers": {
+   "pre_slope_pct": 0.8,
+   "post_slope_pct": -17.1,
+   "change_pct_pts": -17.9,
+   "ci_change_log": [
+    -0.76,
+    0.076
+   ],
+   "significant": false,
+   "n": 96
+  },
+  "break_2024": {
+   "pre_slope_pct": 3.6,
+   "post_slope_pct": -5.0,
+   "change_pct_pts": -8.6,
+   "ci_change_log": [
+    -0.47,
+    0.137
+   ],
+   "significant": false,
+   "n": 96
+  },
+  "placebo_2018": {
+   "pre_slope_pct": 7.1,
+   "post_slope_pct": -3.5,
+   "change_pct_pts": -10.6,
+   "ci_change_log": [
+    -0.104,
+    0.18
+   ],
+   "significant": false,
+   "n": 48
+  }
+ },
+ "JP ソウル ホテル (Google)": {
+  "base": {
+   "pre_slope_pct": -3.3,
+   "post_slope_pct": -15.2,
+   "change_pct_pts": -11.9,
+   "ci_change_log": [
+    -0.463,
+    0.639
+   ],
+   "significant": false,
+   "n": 96
+  },
+  "no_outliers": {
+   "pre_slope_pct": -3.1,
+   "post_slope_pct": -16.6,
+   "change_pct_pts": -13.5,
+   "ci_change_log": [
+    -0.476,
+    0.273
+   ],
+   "significant": false,
+   "n": 95
+  },
+  "break_2024": {
+   "pre_slope_pct": 6.8,
+   "post_slope_pct": -11.3,
+   "change_pct_pts": -18.1,
+   "ci_change_log": [
+    -0.4,
+    0.83
+   ],
+   "significant": false,
+   "n": 96
+  },
+  "placebo_2018": {
+   "pre_slope_pct": -11.5,
+   "post_slope_pct": -7.5,
+   "change_pct_pts": 4.1,
+   "ci_change_log": [
+    -0.054,
+    0.158
+   ],
+   "significant": false,
+   "n": 48
+  }
+ },
+ "TW 韓國旅遊 (Google)": {
+  "base": {
+   "pre_slope_pct": -13.2,
+   "post_slope_pct": -31.9,
+   "change_pct_pts": -18.7,
+   "ci_change_log": [
+    -0.425,
+    -0.053
+   ],
+   "significant": true,
+   "n": 96
+  },
+  "no_outliers": {
+   "pre_slope_pct": -13.2,
+   "post_slope_pct": -31.9,
+   "change_pct_pts": -18.7,
+   "ci_change_log": [
+    -0.407,
+    -0.064
+   ],
+   "significant": true,
+   "n": 96
+  },
+  "break_2024": {
+   "pre_slope_pct": -5.2,
+   "post_slope_pct": -27.7,
+   "change_pct_pts": -22.5,
+   "ci_change_log": [
+    -0.315,
+    0.137
+   ],
+   "significant": false,
+   "n": 96
+  },
+  "placebo_2018": {
+   "pre_slope_pct": -4.6,
+   "post_slope_pct": -16.7,
+   "change_pct_pts": -12.1,
+   "ci_change_log": [
+    -0.265,
+    -0.051
+   ],
+   "significant": true,
+   "n": 48
+  }
+ },
+ "TW 韓國 機票 (Google)": {
+  "base": {
+   "pre_slope_pct": -6.6,
+   "post_slope_pct": -28.1,
+   "change_pct_pts": -21.5,
+   "ci_change_log": [
+    -0.488,
+    -0.163
+   ],
+   "significant": true,
+   "n": 96
+  },
+  "no_outliers": {
+   "pre_slope_pct": -6.6,
+   "post_slope_pct": -28.1,
+   "change_pct_pts": -21.5,
+   "ci_change_log": [
+    -0.52,
+    -0.166
+   ],
+   "significant": true,
+   "n": 96
+  },
+  "break_2024": {
+   "pre_slope_pct": 4.7,
+   "post_slope_pct": -26.3,
+   "change_pct_pts": -31.1,
+   "ci_change_log": [
+    -0.403,
+    0.024
+   ],
+   "significant": false,
+   "n": 96
+  },
+  "placebo_2018": {
+   "pre_slope_pct": 8.5,
+   "post_slope_pct": -13.9,
+   "change_pct_pts": -22.4,
+   "ci_change_log": [
+    -0.231,
+    0.008
+   ],
+   "significant": false,
+   "n": 48
+  }
+ },
+ "TW 首爾 住宿 (Google)": {
+  "base": {
+   "pre_slope_pct": -5.0,
+   "post_slope_pct": -16.3,
+   "change_pct_pts": -11.3,
+   "ci_change_log": [
+    -0.486,
+    0.003
+   ],
+   "significant": false,
+   "n": 96
+  },
+  "no_outliers": {
+   "pre_slope_pct": -5.0,
+   "post_slope_pct": -16.3,
+   "change_pct_pts": -11.3,
+   "ci_change_log": [
+    -0.523,
+    0.004
+   ],
+   "significant": false,
+   "n": 96
+  },
+  "break_2024": {
+   "pre_slope_pct": 1.4,
+   "post_slope_pct": -17.1,
+   "change_pct_pts": -18.5,
+   "ci_change_log": [
+    -0.388,
+    0.1
+   ],
+   "significant": false,
+   "n": 96
+  },
+  "placebo_2018": {
+   "pre_slope_pct": 15.5,
+   "post_slope_pct": -11.2,
+   "change_pct_pts": -26.7,
+   "ci_change_log": [
+    -0.352,
+    -0.174
+   ],
+   "significant": true,
+   "n": 48
+  }
+ },
+ "KR 제주 여행 (Naver)": {
+  "base": {
+   "pre_slope_pct": -17.6,
+   "post_slope_pct": -21.4,
+   "change_pct_pts": -3.8,
+   "ci_change_log": [
+    -0.356,
+    0.156
+   ],
+   "significant": false,
+   "n": 96
+  },
+  "no_outliers": {
+   "pre_slope_pct": -17.6,
+   "post_slope_pct": -21.4,
+   "change_pct_pts": -3.8,
+   "ci_change_log": [
+    -0.34,
+    0.132
+   ],
+   "significant": false,
+   "n": 96
+  },
+  "break_2024": {
+   "pre_slope_pct": -9.6,
+   "post_slope_pct": -24.7,
+   "change_pct_pts": -15.1,
+   "ci_change_log": [
+    -0.294,
+    0.157
+   ],
+   "significant": false,
+   "n": 96
+  },
+  "placebo_2018": {
+   "pre_slope_pct": -29.5,
+   "post_slope_pct": 2.0,
+   "change_pct_pts": 31.5,
+   "ci_change_log": [
+    0.369,
+    0.669
+   ],
+   "significant": true,
+   "n": 48
+  }
+ },
+ "KR 제주 숙소 (Naver)": {
+  "base": {
+   "pre_slope_pct": 13.7,
+   "post_slope_pct": -13.6,
+   "change_pct_pts": -27.3,
+   "ci_change_log": [
+    -0.39,
+    0.033
+   ],
+   "significant": false,
+   "n": 96
+  },
+  "no_outliers": {
+   "pre_slope_pct": 13.7,
+   "post_slope_pct": -13.6,
+   "change_pct_pts": -27.3,
+   "ci_change_log": [
+    -0.405,
+    0.008
+   ],
+   "significant": false,
+   "n": 96
+  },
+  "break_2024": {
+   "pre_slope_pct": 7.8,
+   "post_slope_pct": -12.9,
+   "change_pct_pts": -20.7,
+   "ci_change_log": [
+    -0.337,
+    0.146
+   ],
+   "significant": false,
+   "n": 96
+  },
+  "placebo_2018": {
+   "pre_slope_pct": 7.3,
+   "post_slope_pct": 26.9,
+   "change_pct_pts": 19.6,
+   "ci_change_log": [
+    -0.079,
+    0.828
+   ],
+   "significant": false,
+   "n": 48
+  }
+ },
+ "KR 제주 항공권 (Naver)": {
+  "base": {
+   "pre_slope_pct": 4.6,
+   "post_slope_pct": 1.7,
+   "change_pct_pts": -2.9,
+   "ci_change_log": [
+    -0.274,
+    0.206
+   ],
+   "significant": false,
+   "n": 96
+  },
+  "no_outliers": {
+   "pre_slope_pct": 4.6,
+   "post_slope_pct": 1.7,
+   "change_pct_pts": -2.9,
+   "ci_change_log": [
+    -0.307,
+    0.216
+   ],
+   "significant": false,
+   "n": 96
+  },
+  "break_2024": {
+   "pre_slope_pct": 4.3,
+   "post_slope_pct": 6.5,
+   "change_pct_pts": 2.2,
+   "ci_change_log": [
+    -0.254,
+    0.105
+   ],
+   "significant": false,
+   "n": 96
+  },
+  "placebo_2018": {
+   "pre_slope_pct": 43.1,
+   "post_slope_pct": 21.4,
+   "change_pct_pts": -21.7,
+   "ci_change_log": [
+    -0.327,
+    0.086
+   ],
+   "significant": false,
+   "n": 48
+  }
+ },
+ "KR 제주 렌트카 (Naver)": {
+  "base": {
+   "pre_slope_pct": 6.6,
+   "post_slope_pct": -2.9,
+   "change_pct_pts": -9.5,
+   "ci_change_log": [
+    -0.345,
+    0.108
+   ],
+   "significant": false,
+   "n": 96
+  },
+  "no_outliers": {
+   "pre_slope_pct": 6.6,
+   "post_slope_pct": -2.9,
+   "change_pct_pts": -9.5,
+   "ci_change_log": [
+    -0.359,
+    0.042
+   ],
+   "significant": false,
+   "n": 96
+  },
+  "break_2024": {
+   "pre_slope_pct": 0.4,
+   "post_slope_pct": -1.9,
+   "change_pct_pts": -2.3,
+   "ci_change_log": [
+    -0.244,
+    0.295
+   ],
+   "significant": false,
+   "n": 96
+  },
+  "placebo_2018": {
+   "pre_slope_pct": 10.2,
+   "post_slope_pct": 22.7,
+   "change_pct_pts": 12.5,
+   "ci_change_log": [
+    -0.027,
+    0.5
+   ],
+   "significant": false,
+   "n": 48
+  }
+ },
+ "_anchor_google_generic_hotel_2019_to_2026": {
+  "JP ホテル": -0.01,
+  "TW 飯店": -0.124
+ }
+}

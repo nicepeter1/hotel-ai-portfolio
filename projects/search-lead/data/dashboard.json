@@ -1,0 +1,383 @@
+{
+ "years": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "charts": {
+  "JP": {
+   "travelers": [
+    0.808,
+    0.813,
+    1.037,
+    1.15,
+    null,
+    null,
+    null,
+    0.815,
+    1.134,
+    1.285,
+    1.49
+   ],
+   "series": {
+    "韓国旅行 (Korea trip)": [
+     0.718,
+     0.859,
+     1.0,
+     1.14,
+     null,
+     null,
+     null,
+     1.003,
+     0.853,
+     0.719,
+     0.781
+    ],
+    "韓国 航空券 (Korea flights)": [
+     0.763,
+     0.858,
+     1.049,
+     1.092,
+     null,
+     null,
+     null,
+     0.971,
+     0.928,
+     0.841,
+     1.163
+    ],
+    "ソウル ホテル (Seoul hotel)": [
+     0.897,
+     0.807,
+     1.076,
+     1.116,
+     null,
+     null,
+     null,
+     1.301,
+     1.45,
+     1.889,
+     1.457
+    ]
+   }
+  },
+  "TW": {
+   "travelers": [
+    0.757,
+    0.841,
+    1.013,
+    1.145,
+    null,
+    null,
+    null,
+    0.873,
+    1.339,
+    1.719,
+    2.218
+   ],
+   "series": {
+    "韓國旅遊 (Korea trip)": [
+     0.955,
+     1.008,
+     1.026,
+     0.966,
+     null,
+     null,
+     null,
+     0.757,
+     0.733,
+     0.675,
+     0.627
+    ],
+    "韓國 機票 (Korea flights)": [
+     0.785,
+     0.979,
+     1.041,
+     0.979,
+     null,
+     null,
+     null,
+     1.298,
+     1.431,
+     1.383,
+     1.265
+    ],
+    "首爾 住宿 (Seoul stay)": [
+     0.754,
+     0.971,
+     1.014,
+     1.014,
+     null,
+     null,
+     null,
+     1.006,
+     1.37,
+     1.517,
+     1.561
+    ]
+   }
+  },
+  "KR": {
+   "travelers": [
+    0.955,
+    1.004,
+    0.978,
+    1.018,
+    null,
+    null,
+    null,
+    0.995,
+    0.969,
+    0.955,
+    0.93
+   ],
+   "series": {
+    "제주 렌트카 (rent-a-car)": [
+     0.835,
+     1.003,
+     0.888,
+     1.11,
+     null,
+     null,
+     null,
+     0.91,
+     0.84,
+     0.841,
+     0.782
+    ],
+    "제주 숙소 (stay)": [
+     0.746,
+     0.874,
+     0.937,
+     1.189,
+     null,
+     null,
+     null,
+     1.324,
+     1.085,
+     0.959,
+     0.788
+    ],
+    "제주 항공권 (flights)": [
+     0.765,
+     1.158,
+     0.821,
+     1.021,
+     null,
+     null,
+     null,
+     1.181,
+     1.047,
+     1.089,
+     1.183
+    ],
+    "제주 여행 (trip)": [
+     1.6,
+     1.209,
+     0.884,
+     0.907,
+     null,
+     null,
+     null,
+     0.729,
+     0.61,
+     0.468,
+     0.333
+    ]
+   }
+  }
+ },
+ "headline": {
+  "JP": [
+   28.8,
+   -33.1,
+   -48.1
+  ],
+  "TW": [
+   91.3,
+   -35.8,
+   -66.4
+  ],
+  "KR": [
+   -8.5,
+   -62.9,
+   -59.4
+  ]
+ },
+ "naver_corr": {
+  "rentcar": {
+   "pre": 0.68,
+   "post": 0.89
+  },
+  "stay": {
+   "pre": 0.46,
+   "post": 0.72
+  },
+  "flight": {
+   "pre": 0.72,
+   "post": 0.64
+  },
+  "trip": {
+   "pre": 0.31,
+   "post": 0.38
+  }
+ },
+ "checks": [
+  {
+   "name": "JP 韓国旅行 (Google)",
+   "t1": true,
+   "t2": true,
+   "placebo_ok": true,
+   "outlier_ok": true,
+   "pre": 1.6,
+   "post": -26.9,
+   "gap": -51.2,
+   "ci": [
+    -86.0,
+    -6.7
+   ]
+  },
+  {
+   "name": "JP 韓国 航空券 (Google)",
+   "t1": false,
+   "t2": false,
+   "placebo_ok": true,
+   "outlier_ok": true,
+   "pre": 0.8,
+   "post": -17.1,
+   "gap": -27.1,
+   "ci": [
+    -71.6,
+    18.4
+   ]
+  },
+  {
+   "name": "JP ソウル ホテル (Google)",
+   "t1": false,
+   "t2": false,
+   "placebo_ok": true,
+   "outlier_ok": true,
+   "pre": -3.3,
+   "post": -15.2,
+   "gap": 49.5,
+   "ci": [
+    -29.0,
+    223.2
+   ]
+  },
+  {
+   "name": "TW 韓國旅遊 (Google)",
+   "t1": true,
+   "t2": false,
+   "placebo_ok": true,
+   "outlier_ok": true,
+   "pre": -13.2,
+   "post": -31.9,
+   "gap": -7.0,
+   "ci": [
+    -57.0,
+    26.0
+   ]
+  },
+  {
+   "name": "TW 韓國 機票 (Google)",
+   "t1": true,
+   "t2": false,
+   "placebo_ok": true,
+   "outlier_ok": true,
+   "pre": -6.6,
+   "post": -28.1,
+   "gap": 18.1,
+   "ci": [
+    -76.6,
+    155.8
+   ]
+  },
+  {
+   "name": "TW 首爾 住宿 (Google)",
+   "t1": false,
+   "t2": false,
+   "placebo_ok": true,
+   "outlier_ok": true,
+   "pre": -5.0,
+   "post": -16.3,
+   "gap": 16.3,
+   "ci": [
+    -79.5,
+    124.3
+   ]
+  },
+  {
+   "name": "KR 제주 여행 (Naver)",
+   "t1": false,
+   "t2": false,
+   "placebo_ok": true,
+   "outlier_ok": true,
+   "pre": -17.6,
+   "post": -21.4,
+   "gap": 92.5,
+   "ci": [
+    -50.5,
+    438.0
+   ]
+  },
+  {
+   "name": "KR 제주 숙소 (Naver)",
+   "t1": false,
+   "t2": true,
+   "placebo_ok": true,
+   "outlier_ok": true,
+   "pre": 13.7,
+   "post": -13.6,
+   "gap": -65.8,
+   "ci": [
+    -79.0,
+    -54.8
+   ]
+  },
+  {
+   "name": "KR 제주 항공권 (Naver)",
+   "t1": false,
+   "t2": false,
+   "placebo_ok": true,
+   "outlier_ok": true,
+   "pre": 4.6,
+   "post": 1.7,
+   "gap": -7.0,
+   "ci": [
+    -95.3,
+    1400.1
+   ]
+  },
+  {
+   "name": "KR 제주 렌트카 (Naver)",
+   "t1": false,
+   "t2": false,
+   "placebo_ok": true,
+   "outlier_ok": true,
+   "pre": 6.6,
+   "post": -2.9,
+   "gap": -45.2,
+   "ci": [
+    -75.9,
+    61.3
+   ]
+  }
+ ],
+ "anchor": {
+  "JP_hotel_generic_2019_2026": -1.0,
+  "TW_hotel_generic_2019_2026": -12.4
+ },
+ "jp_abs": {
+  "y2019": 3016350,
+  "y2026": 3885119
+ }
+}

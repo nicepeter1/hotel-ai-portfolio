@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search Signal Lab · No.05</title>
+<style>
+.viz-root{color-scheme:light;--bg:#f7f7f5;--surface-1:#fff;--border:#e2e2de;--text-primary:#191919;--text-secondary:#666;--grid:#ececea;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;--good:#008a17;--bad:#c23b3c;--accent:#173a5e}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--bg:#111;--surface-1:#191919;--border:#333;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#2a2a2a;
+--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;--series-5:#e24d8b;--good:#0aac23;--bad:#eb6263;--accent:#9ec3ea}}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans JP",sans-serif}
+.viz-root{background:var(--bg);color:var(--text-primary);min-height:100vh;padding:28px 18px 60px}
+.wrap{max-width:980px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:700;background:#f2b84b;color:#191919;padding:4px 10px;border-radius:6px;display:inline-block}
+.lang button,.tabs button{border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);padding:6px 12px;border-radius:8px;cursor:pointer;font:inherit;font-size:14px}
+.lang button.on,.tabs button.on{background:var(--accent);color:var(--surface-1);border-color:var(--accent)}
+h1{font-size:34px;margin:14px 0 6px;line-height:1.2}h2{font-size:22px;margin:0 0 6px}.sub{color:var(--text-secondary);margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:16px}
+.big{font-size:34px;font-weight:800}.lbl{color:var(--text-secondary);font-size:14px;margin-top:4px}
+section{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:18px;margin:16px 0}
+.tabs{display:flex;gap:8px;margin:10px 0 6px;flex-wrap:wrap}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text-secondary);margin:6px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+svg text{font-family:inherit}
+.tip{position:fixed;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;z-index:9}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--border);text-align:left}th{color:var(--text-secondary);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}.ok{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+.note{color:var(--text-secondary);font-size:13px}details{margin-top:8px}summary{cursor:pointer;color:var(--text-secondary);font-size:13px}
+ul{margin:6px 0 0 18px;padding:0}li{margin:4px 0}
+.foot{color:var(--text-secondary);font-size:12px;margin-top:26px;line-height:1.6}
+@media(max-width:700px){.cards{grid-template-columns:1fr}h1{font-size:26px}}
+</style></head>
+<body><div class="viz-root"><div class="wrap">
+<div class="top"><span class="tag">[WK- Commercial AI Project No.05]</span><div class="lang"><button data-l="en" class="on">EN</button> <button data-l="ko">KO</button></div></div>
+<h1 data-t="h1"></h1><p class="sub" data-t="sub"></p>
+<div class="cards" id="cards"></div>
+<section><h2 data-t="c_h"></h2><p class="note" data-t="c_s"></p>
+<div class="tabs" id="tabs"></div><div class="legend" id="legend"></div>
+<div id="chart"></div>
+<details><summary data-t="tbl"></summary><div id="chartTable"></div></details>
+<p class="note" id="chartNote"></p></section>
+<section><h2 data-t="v_h"></h2><p class="note" data-t="v_s"></p><div id="checks"></div><p class="note" id="anchor"></p></section>
+<section><h2 data-t="n_h"></h2><p class="note" data-t="n_s"></p><div id="naver"></div></section>
+<section><h2 data-t="m_h"></h2><ul id="method"></ul><h2 style="margin-top:14px" data-t="l_h"></h2><ul id="limits"></ul></section>
+<div class="foot" id="foot"></div>
+</div><div class="tip" id="tip"></div></div>
+<script>
+const D=__DATA__;
+const T={en:{h1:"Travelers went up. Searches went down.",sub:"Search Signal Lab · Is search volume still a demand signal in the age of AI answers? 131 months of public data, 3 markets.",
+c_h:"Travelers vs searches (index, 2017–19 average = 1.0)",c_s:"COVID years 2020–22 are left out. 2026 uses Jan–Nov. The cards above compare Jan–Nov 2026 with Jan–Nov 2019; this chart uses the 2017–19 average. Hover for values.",tbl:"Show the numbers as a table",
+v_h:"Four checks before claiming anything",v_s:"A result counts only if it passes all four. Bootstrap by calendar year, 2,000 resamples.",
+n_h:"Korea (Naver): some booking searches still track trips",n_s:"Correlation of year-over-year change, search vs Jeju arrivals. Pre-COVID 2017–19 vs 2024.3–2026.11.",
+m_h:"Method",l_h:"Limits",cards:[["+{A}%","Japanese visitors to Korea · Jan–Nov 2026 vs 2019"],["{S}%","Google searches for ‘韓国旅行’ (Korea trip) in Japan"],["{P}%","Searches per traveler · the 1 of 10 series passing all 4 checks"]],
+cols:["Search term","Break after 2023","Below pre-COVID trend","No fake break (2018)","Holds w/o outliers","Trend (pre → post, %/yr)","vs old trend (95% CI)"],
+ncols:["Naver search","2017–19 r","2024–26 r"],nn:{rentcar:"제주 렌트카 (rent-a-car)",stay:"제주 숙소 (stay)",flight:"제주 항공권 (flights)",trip:"제주 여행 (trip)"},
+travelers:"Travelers",notes:{JP:"Japan: the discovery query ‘韓国旅行’ fell while the booking query ‘ソウル ホテル’ rose with travelers. ‘韓国旅行’ is the only series that passes all four checks.",TW:"Taiwan: searches per traveler were already falling before COVID; the 2025–26 level is close to where that old trend points (−7%, not significant).",KR:"Korea (Naver): ‘제주 렌트카’ moves with trips more closely than before (r 0.68 → 0.89). Not all booking searches do: ‘제주 숙소’ per traveler is well below its old trend, and flights correlate less (0.72 → 0.64). The generic ‘제주 여행’ has been shrinking since 2016."},
+anchor:"Google share check: generic ‘ホテル’ searches in Japan changed {J}% (2019 → 2026), ‘飯店’ in Taiwan {W}%. The Korea-specific drop is far larger. This rests on one generic term; ‘weather’ searches rose over the same years.",
+method:["Demand: official monthly arrivals (Korea Tourism statistics for Japan/Taiwan; Airportal domestic arrivals for Jeju), 2016-01 to 2026-11.","Search: Google Trends in Japan and Taiwan (local-language queries); Naver DataLab search-trend API for Korea, fetched from my own Mac.","Core metric: search per traveler, indexed to 2017–19. Tests use monthly data with month-of-year controls; COVID months (2020-02 to 2022-12) excluded.","Test 1: change in yearly slope after 2023. Test 2: recent level (2025–26) vs the 2016–19 trend extended. Placebo: fake break in 2018. Outliers: drop one-off spikes."],
+limits:["10 search series were tested and 1 passed all four checks. With this many tests, treat it as a strong lead, not proof.","The confidence intervals rest on only 4 pre-COVID years and are approximate; the old trend is extended 6–10 years ahead.","This shows timing, not cause. AI answers, short video and travel apps all grew in the same years.","Google Trends is a share of all Google searches, not a count. Naver is count-based.","US and Singapore were excluded: a late-2025 news-driven spike in ‘korea travel’ did not match arrivals.","Air arrivals are a proxy for hotel demand, not hotel bookings."],
+foot:"Sources: Korea Tourism statistics (know.tour.go.kr) · Airportal (airportal.go.kr) · Google Trends · NAVER API HUB search trend. Built by Peter (Yousok) Joun · linkedin.com/in/nicepeter · github.com/nicepeter1/hotel-ai-portfolio<br>All data is public or synthetic. Built and tested without any guest, hotel or company data.<br>모든 데이터는 공공 데이터 및 가상 데이터로 만들고 테스트했습니다."},
+ko:{h1:"여행객은 늘었는데, 검색은 줄었다",sub:"Search Signal Lab · AI가 답하는 시대에도 검색량은 수요 신호일까? 공공 데이터 131개월, 3개 시장.",
+c_h:"여행객 vs 검색량 (지수, 2017~19년 평균 = 1.0)",c_s:"코로나 기간(2020~22)은 제외했어요. 2026년은 1~11월 기준. 위 카드는 2019년 같은 기간 대비, 이 차트는 2017~19년 평균 대비예요. 마우스를 올리면 값이 보여요.",tbl:"표로 보기",
+v_h:"주장하기 전에 한 네 가지 검증",v_s:"네 가지를 모두 통과해야 결론으로 인정해요. 연 단위 부트스트랩 2,000회.",
+n_h:"국내(네이버): 일부 예약 검색은 여전히 여행을 따라간다",n_s:"전년 대비 변화율의 상관계수(검색 vs 제주 도착 여객). 코로나 이전 2017~19 vs 2024.3~2026.11.",
+m_h:"방법",l_h:"한계",cards:[["+{A}%","방한 일본인 · 2026년 1~11월, 2019년 같은 기간 대비"],["{S}%","일본 구글의 ‘韓国旅行(한국 여행)’ 검색"],["{P}%","여행객 1명당 검색 · 10개 중 유일하게 4가지 검증 통과"]],
+cols:["검색어","2023년 이후 꺾임","코로나 이전 추세보다 낮음","가짜 꺾임 없음(2018)","이상치 빼도 유지","추세 (이전 → 이후, %/년)","이전 추세 대비 (95% 신뢰구간)"],
+ncols:["네이버 검색어","2017~19 r","2024~26 r"],nn:{rentcar:"제주 렌트카",stay:"제주 숙소",flight:"제주 항공권",trip:"제주 여행"},
+travelers:"여행객",notes:{JP:"일본: 탐색 검색 ‘韓国旅行(한국 여행)’은 줄었고, 예약 검색 ‘ソウル ホテル(서울 호텔)’은 여행객과 함께 늘었어요. 네 가지 검증을 모두 통과한 건 ‘韓国旅行’뿐이에요.",TW:"대만: 코로나 이전부터 줄던 추세였고, 2025~26년 수준은 그 추세 연장선과 비슷해요(−7%, 유의하지 않음).",KR:"국내(네이버): ‘제주 렌트카’는 예전보다 더 여행과 같이 움직여요(r 0.68 → 0.89). 모든 예약 검색이 그런 건 아니에요. ‘제주 숙소’는 여행객 1명당 검색이 이전 추세보다 크게 낮고, 항공권은 연결이 약해졌어요(0.72 → 0.64). ‘제주 여행’ 같은 일반 검색은 2016년부터 줄어 왔어요."},
+anchor:"구글 비중 점검: 일본의 일반어 ‘ホテル’ 검색 비중은 2019→2026년 {J}%, 대만 ‘飯店’은 {W}%. 한국 관련 검색의 감소가 훨씬 커요. 다만 일반어 하나에 기댄 점검이고, 같은 기간 ‘날씨’ 검색은 늘었어요.",
+method:["수요: 공식 월별 입국·도착 통계(일본·대만은 한국관광통계, 제주는 에어포털 국내선 도착), 2016.01~2026.11.","검색: 일본·대만 구글 트렌드(현지어 검색어), 국내는 네이버 데이터랩 검색어 트렌드 API(내 맥에서 직접 실행).","핵심 지표: 여행객 1명당 검색량, 2017~19년 평균을 1로 지수화. 월별 데이터에 월 효과를 통제하고 코로나 기간(2020.02~2022.12)은 제외.","검정 1: 2023년 이후 연간 기울기 변화. 검정 2: 최근(2025~26) 수준 vs 2016~19 추세 연장. 가짜 꺾임: 2018년. 이상치: 한 달짜리 급등 제외."],
+limits:["검색어 10개를 시험했고 1개가 네 가지 검증을 모두 통과했어요. 시험 수가 많으니 증명이 아니라 강한 단서로 봐야 해요.","신뢰구간은 코로나 이전 4년치에만 기대고 있어 대략적인 값이에요. 이전 추세를 6~10년 앞으로 연장한 비교예요.","시기가 맞물린다는 것이지 원인을 증명한 건 아니에요. AI 답변, 숏폼 영상, 여행 앱이 같은 시기에 함께 컸어요.","구글 트렌드는 검색 횟수가 아니라 구글 전체 검색 중 비중이에요. 네이버는 횟수 기반이에요.","미국·싱가포르는 제외했어요. 2025년 말 뉴스성 급증이 실제 방한객과 맞지 않았어요.","항공 여객은 호텔 수요의 대리 지표이지 호텔 예약 자체는 아니에요."],
+foot:"출처: 한국관광통계(know.tour.go.kr) · 에어포털(airportal.go.kr) · Google Trends · NAVER API HUB 검색어 트렌드. 제작 전유석 (Peter Yousok Joun) · linkedin.com/in/nicepeter · github.com/nicepeter1/hotel-ai-portfolio<br>All data is public or synthetic. Built and tested without any guest, hotel or company data.<br>모든 데이터는 공공 데이터 및 가상 데이터로 만들고 테스트했습니다."}};
+const MK={en:{JP:"Japan (Google)",TW:"Taiwan (Google)",KR:"Korea · Jeju (Naver)"},ko:{JP:"일본 (구글)",TW:"대만 (구글)",KR:"국내 · 제주 (네이버)"}};
+let L="en",M="JP";const css=v=>getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(v).trim();
+const fmt=v=>v==null?"–":v.toFixed(2);
+function render(){const t=T[L];document.documentElement.lang=L;
+document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=t[e.dataset.t]);
+const h=D.headline.JP;document.getElementById('cards').innerHTML=t.cards.map((c,i)=>`<div class="card"><div class="big" style="color:${i==0?'var(--series-1)':'var(--series-2)'}">${c[0].replace('{A}',h[0]).replace('{S}',h[1]).replace('{P}',h[2])}</div><div class="lbl">${c[1]}</div></div>`).join('');
+document.getElementById('tabs').innerHTML=Object.keys(MK[L]).map(k=>`<button data-m="${k}" class="${k==M?'on':''}">${MK[L][k]}</button>`).join('');
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{M=b.dataset.m;render()});
+chart();checks();naver();
+document.getElementById('anchor').textContent=t.anchor.replace('{J}',D.anchor.JP_hotel_generic_2019_2026).replace('{W}',D.anchor.TW_hotel_generic_2019_2026);
+document.getElementById('method').innerHTML=t.method.map(x=>`<li>${x}</li>`).join('');
+document.getElementById('limits').innerHTML=t.limits.map(x=>`<li>${x}</li>`).join('');
+document.getElementById('foot').innerHTML=t.foot;document.getElementById('chartNote').textContent=t.notes[M];}
+function chart(){const t=T[L],C=D.charts[M],Y=D.years;const lines=[[t.travelers,C.travelers,css('--series-1'),4]];
+Object.entries(C.series).forEach(([k,v],i)=>lines.push([k,v,css('--series-'+(i+2)),2.5]));
+const w=Math.min(940,document.getElementById('chart').clientWidth||900),h=380,ml=44,mr=150,mt=16,mb=34;
+const vals=lines.flatMap(l=>l[1]).filter(v=>v!=null);const vmax=Math.max(1.6,Math.ceil(Math.max(...vals)*5)/5);
+const X=i=>ml+(w-ml-mr)*i/(Y.length-1),Yv=v=>mt+(h-mt-mb)*(1-v/vmax);
+let s=`<svg width="${w}" height="${h}" role="img" aria-label="${t.c_h}">`;
+s+=`<rect x="${X(3.5)}" y="${mt}" width="${X(6.5)-X(3.5)}" height="${h-mt-mb}" fill="${css('--grid')}"/>`;
+for(let v=0;v<=vmax+1e-9;v+=0.5){s+=`<line x1="${ml}" x2="${w-mr}" y1="${Yv(v)}" y2="${Yv(v)}" stroke="${css('--grid')}"/><text x="${ml-8}" y="${Yv(v)+4}" text-anchor="end" font-size="12" fill="${css('--text-secondary')}">${v.toFixed(1)}</text>`}
+s+=`<line x1="${ml}" x2="${w-mr}" y1="${Yv(1)}" y2="${Yv(1)}" stroke="${css('--text-secondary')}" stroke-dasharray="3 3" opacity=".5"/>`;
+Y.forEach((y,i)=>{if(y%2==0||y==2026)s+=`<text x="${X(i)}" y="${h-10}" text-anchor="middle" font-size="12" fill="${css('--text-secondary')}">${y}</text>`});
+lines.forEach(([name,v,col,sw])=>{[[0,3],[7,10]].forEach(([a,b])=>{const p=[];for(let i=a;i<=b;i++)if(v[i]!=null)p.push(`${X(i)},${Yv(v[i])}`);s+=`<polyline points="${p.join(' ')}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>`});
+s+=`<circle cx="${X(10)}" cy="${Yv(v[10])}" r="5" fill="${col}" stroke="${css('--surface-1')}" stroke-width="2"/>`});
+// direct end labels, nudged apart
+const ends=lines.map(l=>({n:l[0].split(' (')[0],y:Yv(l[1][10]),v:l[1][10],c:l[2]})).sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<16)ends[i].y=ends[i-1].y+16;
+ends.forEach(e=>s+=`<text x="${X(10)+10}" y="${e.y+4}" font-size="12" fill="${css('--text-primary')}">${e.n} ${fmt(e.v)}</text>`);
+s+=`<line id="xh" y1="${mt}" y2="${h-mb}" stroke="${css('--text-secondary')}" opacity="0"/><rect id="hit" x="${ml}" y="${mt}" width="${w-ml-mr}" height="${h-mt-mb}" fill="transparent"/></svg>`;
+document.getElementById('chart').innerHTML=s;
+document.getElementById('legend').innerHTML=lines.map(l=>`<span><i style="background:${l[2]}"></i>${l[0]}</span>`).join('');
+const tip=document.getElementById('tip'),hit=document.getElementById('hit'),xh=document.getElementById('xh');
+hit.onmousemove=e=>{const r=hit.getBoundingClientRect();const i=Math.round((e.clientX-r.left)/r.width*(Y.length-1));if(i<0||i>=Y.length)return;
+xh.setAttribute('x1',X(i));xh.setAttribute('x2',X(i));xh.setAttribute('opacity',.6);
+tip.style.display='block';tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+10)+'px';
+tip.innerHTML=`<b>${Y[i]}${Y[i]==2026?' (Jan–Nov)':''}</b><br>`+lines.map(l=>`<span style="color:${l[2]}">●</span> ${l[0]}: ${fmt(l[1][i])}`).join('<br>')};
+hit.onmouseleave=()=>{tip.style.display='none';xh.setAttribute('opacity',0)};
+document.getElementById('chartTable').innerHTML=`<table><tr><th></th>${Y.map(y=>`<th class="n">${y}</th>`).join('')}</tr>`+lines.map(l=>`<tr><td>${l[0]}</td>${l[1].map(v=>`<td class="n">${fmt(v)}</td>`).join('')}</tr>`).join('')+`</table>`;}
+function checks(){const t=T[L],m=b=>b?'<span class="ok">✓</span>':'<span class="no">✗</span>';
+document.getElementById('checks').innerHTML=`<table><tr>${t.cols.map((c,i)=>`<th class="${i>4?'n':''}">${c}</th>`).join('')}</tr>`+D.checks.map(c=>{const all=c.t1&&c.t2&&c.placebo_ok&&c.outlier_ok;
+return `<tr style="${all?'background:rgba(0,138,23,.07)':''}"><td>${c.name}</td><td>${m(c.t1)}</td><td>${m(c.t2)}</td><td>${m(c.placebo_ok)}</td><td>${m(c.outlier_ok)}</td><td class="n">${c.pre>0?'+':''}${c.pre} → ${c.post>0?'+':''}${c.post}</td><td class="n">${c.gap>0?'+':''}${c.gap}% (${c.ci[0]} to ${c.ci[1]})</td></tr>`}).join('')+`</table>`;}
+function naver(){const t=T[L];document.getElementById('naver').innerHTML=`<table><tr>${t.ncols.map((c,i)=>`<th class="${i?'n':''}">${c}</th>`).join('')}</tr>`+Object.entries(D.naver_corr).map(([k,v])=>`<tr><td>${t.nn[k]}</td><td class="n">${v.pre.toFixed(2)}</td><td class="n"><b>${v.post.toFixed(2)}</b></td></tr>`).join('')+`</table>`;}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;document.querySelectorAll('.lang button').forEach(x=>x.classList.toggle('on',x==b));render()});
+window.addEventListener('resize',chart);render();
+</script></body></html>

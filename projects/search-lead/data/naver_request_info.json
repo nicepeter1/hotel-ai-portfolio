@@ -1,0 +1,43 @@
+{
+ "topics": {
+  "stay": {
+   "keywords": [
+    "제주 숙소",
+    "제주 호텔",
+    "제주도 숙소",
+    "제주도 호텔"
+   ],
+   "window_months": 131
+  },
+  "flight": {
+   "keywords": [
+    "제주 항공권",
+    "제주도 항공권",
+    "제주 비행기표"
+   ],
+   "window_months": 131
+  },
+  "trip": {
+   "keywords": [
+    "제주 여행",
+    "제주도 여행"
+   ],
+   "window_months": 131
+  },
+  "rentcar": {
+   "keywords": [
+    "제주 렌트카",
+    "제주도 렌트카"
+   ],
+   "window_months": 131
+  },
+  "anchor_weather": {
+   "keywords": [
+    "날씨"
+   ],
+   "window_months": 131
+  }
+ },
+ "endpoint": "naverapihub.apigw.ntruss.com",
+ "note": "one topic per request; each column has its own scale (max=100 within its window chain)"
+}
