@@ -20,7 +20,7 @@ This lab measures how often three hotels get named, why they get missed, and whi
 - **③ Do fixes help?** 15% → 80%. The biggest single fix was making OTA info consistent. With all three, each hotel was named for every question it truly fits (80% is the ceiling: 6 of 30 questions ask for something the hotels lack) and was never wrongly named for the rest.
 - Ad slots and OTA app cards: 0% for the targets before and after. Bigger bidders and higher-rated competitors held those. The organic answer was the only place the hotels could move without ad spend.
 
-Dashboard (KO/EN): `web/index.html`
+Dashboard (KO/EN): `web/index.html` · 1-minute process video (4:5): `assets/GEO_Lab_No04_KO.mp4`, `assets/GEO_Lab_No04_EN.mp4`
 
 ## How it works
 
